@@ -144,7 +144,7 @@ h2 { font-family: var(--display); font-size: 1.15rem; margin: 0; }
   <header>
     <div>
       <h1>Mechanical Aptitude Practice Test</h1>
-      <p class="sub">100 questions on gears, levers, mirrors, fluids, heat and electricity. Take a test of any length, study them as flashcards, or look up the terms.</p>
+      <p class="sub">150 questions on gears, levers, loads, motion, mirrors, fluids, heat and electricity. Take a test of any length, study them as flashcards, or look up the terms.</p>
       <p class="updated" id="updated"><span aria-hidden="true">✓</span> Last updated <time id="updated-date" datetime="2026-12-04">Dec 4, 2026</time></p>
     </div>
     <div class="meta" id="timer">00:00</div>
@@ -179,7 +179,7 @@ const FIG = {
    <text x="80" y="112" class="m">← 3 ft →</text><text x="210" y="47">10 lb ?</text></svg>`
 };
 
-/* ---------- 100-question bank. k = real-life animation ---------- */
+/* ---------- 150-question bank. k = real-life animation ---------- */
 const BANK = [
  // Gears
  {d:"easy",c:"Gears",k:"gears",p:{n:3},fig:"gears3",q:"Gear A turns clockwise. Which way does gear C turn?",o:["Clockwise","Counterclockwise","It does not turn","Back and forth"],a:0,m:"It's easy to think every gear follows gear A. But touching gears always push each other the opposite way, so just count along: 1 ↻, 2 ↺, 3 ↻.",w:"Meshing gears alternate direction. A is clockwise, B is counterclockwise, so C is clockwise again."},
@@ -290,7 +290,65 @@ const BANK = [
  {d:"easy",c:"Balance",k:"stable",q:"You lean far out to the side on a ladder. Why might it tip?",o:["Your weight moves outside the ladder's base","The ladder gets lighter","The ladder gets shorter","The ground pushes it"],a:0,m:"People think ladders tip because they slip. Leaning moves your weight past the edge of the ladder's base.",w:"Once the center of gravity moves past the edge of the base, the ladder tips."},
  {d:"easy",c:"Balance",k:"stable",q:"When you carry a heavy bucket in your right hand, you lean left. Why?",o:["To keep your center of gravity over your feet","To make the bucket lighter","Because your left side is stronger","It doesn't help"],a:0,m:"People think leaning is just a habit. It keeps your weight over your feet so you don't tip.",w:"Leaning shifts your weight back over your feet so you don't tip."},
  {d:"easy",c:"Balance",k:"stable",q:"A truck loaded high with cargo is more likely to roll over on a turn because:",o:["Its center of gravity is higher","It is lighter","Its tires are softer","It goes slower"],a:0,m:"People think a heavier truck is safer. Weight piled up high tips over more easily.",w:"A high center of gravity is easier to push past the wheels' edge."},
- {d:"easy",c:"Balance",k:"stable",q:"Where should the heaviest items go on a rolling shelf cart?",o:["On the bottom shelf","On the top shelf","On the middle shelf","Spread evenly on top"],a:0,m:"People put heavy things on top to keep an eye on them. Heavy on the bottom keeps the cart from tipping.",w:"Weight on the bottom keeps the center of gravity low, so the cart won't tip."}
+ {d:"easy",c:"Balance",k:"stable",q:"Where should the heaviest items go on a rolling shelf cart?",o:["On the bottom shelf","On the top shelf","On the middle shelf","Spread evenly on top"],a:0,m:"People put heavy things on top to keep an eye on them. Heavy on the bottom keeps the cart from tipping.",w:"Weight on the bottom keeps the center of gravity low, so the cart won't tip."},
+ // Loads: carrying, beams, wires
+ {d:"easy",c:"Loads",k:"pole",p:{L:100,len:6,pos:3},q:"Two workers carry a 100 lb load hung from the exact middle of a pole. How much does each one carry?",o:["50 lb each","100 lb each","The front person carries more","25 lb each"],a:0,m:"People think the person in front works harder, or that each one 'feels' the whole load. If the load is centered, the weight just splits in half.",w:"The load is the same distance from both people, so they share it evenly: 100 ÷ 2 = 50 lb each."},
+ {d:"easy",c:"Loads",k:"pole",p:{L:120,len:6,pos:2},q:"Two people carry a load on a pole. The load hangs closer to person A. Who carries more of the weight?",o:["Person A","Person B","They carry the same","Neither, the pole carries it"],a:0,m:"People think the person farther away works harder because they're 'holding it out.' It's the opposite: the closer you are to the load, the more of it you carry.",w:"The load's weight goes mostly to the nearest support. Person A is closer, so A carries more."},
+ {d:"hard",c:"Loads",k:"pole",p:{L:90,len:6,pos:2},q:"A 90 lb load hangs 2 feet from person A on a 6-foot pole. Person B holds the other end. How much does person B carry?",o:["30 lb","60 lb","45 lb","90 lb"],a:0,m:"People give B the bigger share because B is farther from the load. Farther away means less: B only gets the share that matches A's distance, 2 out of 6.",w:"B's share = load × (A's distance to load ÷ pole length) = 90 × 2 ÷ 6 = 30 lb. A carries the other 60 lb."},
+ {d:"medium",c:"Loads",k:"pole",p:{L:200,len:8,pos:2},q:"Two people carry a heavy crate hung from a pole. One of them is much stronger. Where should the crate hang?",o:["Closer to the stronger person","Closer to the weaker person","Exactly in the middle","At the very end"],a:0,m:"People think the strong one should take the far end because it 'looks' harder. Being farther away is actually the easy job, so the crate should be near the strong person.",w:"Whoever is closer to the load carries more. Hang it near the stronger person so they take the bigger share."},
+ {d:"hard",c:"Loads",k:"pole",p:{L:150,len:10,pos:4},q:"A 150 lb load hangs on a 10-foot pole between two people. Person A carries 90 lb. How far from A is the load?",o:["4 feet","6 feet","5 feet","3 feet"],a:0,m:"People guess 6 ft because A carries 60% of the weight. But carrying more means being closer, so A is the short distance, not the long one.",w:"B carries 150 − 90 = 60 lb. B's share = 150 × (distance from A) ÷ 10, so 60 = 15 × distance, and the distance is 4 ft."},
+ {d:"easy",c:"Loads",k:"beam",p:{mode:"edge"},q:"A 2×8 board is laid across a gap to hold weight. It will bend the least when it is set:",o:["On its narrow edge (standing tall)","Flat on its wide side","Diagonally","It bends the same either way"],a:0,m:"People think flat is sturdier because it 'sits' better. Height is what fights bending. That's why floor joists and rafters stand on edge.",w:"A board standing on edge is deeper top to bottom, and depth is what resists bending. Laid flat, the same board sags easily."},
+ {d:"medium",c:"Loads",k:"beam",p:{mode:"span"},q:"The same shelf board holds the same weight in the middle. Which setup makes it sag the most?",o:["Supports 6 feet apart","Supports 4 feet apart","Supports 2 feet apart","They all sag the same"],a:0,m:"People think a board has one fixed strength. The longer the gap between supports, the more it bends, and it gets worse fast: twice the span is about 8 times the sag.",w:"The farther apart the supports, the more the board bends under the same weight."},
+ {d:"medium",c:"Loads",k:"beam",p:{mode:"middle"},q:"A board rests on a support at each end. Where should you stand to make it bend the most?",o:["In the middle","Near one end","Right over a support","It bends the same anywhere"],a:0,m:"People think the ends are weaker because they're 'the edge.' The ends sit right on the supports. The middle is farthest from both supports, so it bends most.",w:"Weight in the middle is farthest from both supports, so the board bends the most there."},
+ {d:"easy",c:"Loads",k:"beam",p:{mode:"truss"},q:"Which shape makes the strongest, most rigid frame?",o:["Triangle","Square","Rectangle","Circle"],a:0,m:"People pick the square because boxes look solid. A square can fold into a diamond when pushed. A triangle can't change shape unless a side breaks.",w:"A triangle's shape is locked by its three sides. That's why roof trusses, bridges and towers use triangles."},
+ {d:"hard",c:"Loads",k:"tension",p:{},q:"A heavy sign hangs from two wires that meet above it. The wires have the LEAST tension when they are:",o:["Close to straight up and down","At a medium angle","Stretched nearly flat","The tension is the same at any angle"],a:0,m:"People think flatter, spread-out wires share the load better. Flat wires mostly pull sideways against each other, so the tension shoots way up.",w:"Straight up and down, each wire holds only half the weight. The flatter the wires, the harder each one has to pull."},
+ {d:"medium",c:"Loads",k:"tension",p:{mode:"clothes"},q:"Why can't you pull a clothesline perfectly straight when wet clothes hang on it?",o:["It would take a huge, almost endless pull","The rope is too stretchy","The clothes are too heavy to lift","Friction in the knots"],a:0,m:"People think you just need a stronger person or a tighter knot. The flatter the line, the more force it takes to hold the weight. Perfectly flat would take endless force.",w:"A nearly flat line can only push up a tiny bit, so it needs enormous tension. That's why every loaded line sags."},
+ {d:"easy",c:"Loads",k:"tension",p:{mode:"two",w:100},q:"A 100 lb weight hangs from two ropes that both go straight up. How much does each rope hold?",o:["50 lb","100 lb","200 lb","25 lb"],a:0,m:"People think each rope 'holds the weight,' so 100 lb each. Two straight ropes split it in half.",w:"Two straight ropes share the weight evenly: 100 ÷ 2 = 50 lb each."},
+ // Motion
+ {d:"easy",c:"Motion",k:"spin",p:{mode:"rim"},q:"A coin sits near the center of a turntable and another sits near the edge. As it spins faster, which coin flies off first?",o:["The coin near the edge","The coin near the center","Both at the same time","Neither ever flies off"],a:0,m:"People think both coins spin the same, so they'd fly off together. The edge coin travels a bigger circle in the same time, so it's moving faster and needs more grip.",w:"The farther from the center, the faster something moves and the harder it is to hold in the circle. The edge coin goes first."},
+ {d:"medium",c:"Motion",k:"spin",p:{mode:"sling"},q:"You swing a ball on a string in a circle and the string breaks. Which way does the ball go?",o:["Straight ahead in the direction it was moving at that moment","Straight out, away from the center","It keeps curving in a circle","Straight in, toward the center"],a:0,m:"People think it flies straight outward because they felt the string pulling outward. Once nothing holds it, the ball just keeps going the way it was already moving, straight along the edge of the circle.",w:"With the string gone, nothing turns the ball anymore, so it travels in a straight line along the direction it was moving (a tangent)."},
+ {d:"easy",c:"Motion",k:"spin",p:{mode:"speed"},q:"Two kids ride a merry-go-round, one at the outer edge and one near the center. Who is moving faster?",o:["The kid at the edge","The kid near the center","They move at the same speed","Whoever is heavier"],a:0,m:"People say 'same speed' because both go around once in the same time. The edge kid covers a much bigger circle in that time, so they're going faster.",w:"Both make one turn in the same time, but the edge kid travels a bigger circle, so they move faster."},
+ {d:"easy",c:"Motion",k:"fall",p:{mode:"heavy"},q:"A bowling ball and a baseball are dropped from the same height at the same time. Ignoring air, which hits the ground first?",o:["They land at the same time","The bowling ball","The baseball","It depends on the height"],a:0,m:"People expect heavier things to fall faster. Gravity speeds up everything at the same rate. Only air drag on light, fluffy things (like a feather) makes a difference.",w:"Without air resistance, everything falls at the same rate, so they land together."},
+ {d:"hard",c:"Motion",k:"fall",p:{mode:"thrown"},q:"At the same moment, one ball is dropped and an identical ball is thrown straight out sideways from the same height. Which hits the ground first?",o:["They hit at the same time","The dropped ball","The thrown ball","It depends on how hard it's thrown"],a:0,m:"People think the thrown ball 'floats' longer because it's moving. Sideways speed has nothing to do with falling. Gravity pulls both down at exactly the same rate.",w:"Falling only depends on height. Both start at the same height, so they land together. The thrown one just lands farther away."},
+ {d:"easy",c:"Motion",k:"inertia",p:{mode:"brake"},q:"A bus stops suddenly. Standing passengers lurch:",o:["Forward","Backward","Sideways","They don't move"],a:0,m:"Some people think the brakes 'push' you back. The bus stops, but your body keeps moving forward until something stops it.",w:"Your body wants to keep moving at the bus's old speed (inertia), so when the bus stops you keep going forward."},
+ {d:"medium",c:"Motion",k:"inertia",p:{mode:"cloth"},q:"You yank a tablecloth out very fast and the dishes on it barely move. Why?",o:["The dishes' inertia resists the sudden movement","The cloth is too slippery to grab them","The dishes are glued down by air pressure","The table pushes them up"],a:0,m:"People think it's a magic trick or a special cloth. Heavy objects resist sudden changes in motion. A quick pull doesn't give friction enough time to get them moving.",w:"Objects at rest want to stay at rest (inertia). A fast yank only rubs them for a split second, not long enough to drag them along."},
+ {d:"easy",c:"Motion",k:"friction",p:{},q:"Which is the easiest way to move a heavy crate across a floor?",o:["Roll it on round logs or pipes","Drag it flat on the floor","Push it on its corner","They're all the same"],a:0,m:"People think dragging is fine if you're strong enough. Rolling replaces sliding friction with rolling, which takes far less force. That's the whole idea of wheels.",w:"Rolling has much less friction than sliding, so rollers make the crate far easier to move."},
+ {d:"medium",c:"Motion",k:"friction",p:{mode:"area"},q:"A brick is slid across the floor on its wide face, then on its narrow edge. How does the friction compare?",o:["About the same","Much more on the wide face","Much more on the narrow edge","There's no friction on the narrow edge"],a:0,m:"People think more contact area means more friction. Friction depends mostly on how heavy the object is and what the surfaces are, not on how much area touches.",w:"Same brick, same weight, same surfaces, so about the same friction. Spreading the weight over more area doesn't change it."},
+ // Mechanisms
+ {d:"easy",c:"Mechanisms",k:"cam",p:{lobes:1},q:"An egg-shaped cam turns under a rod that rests on top of it. During one full turn of the cam, the rod:",o:["Rises and falls once","Rises and falls twice","Spins around","Stays still"],a:0,m:"People think the rod spins with the cam. The rod only rides up and down on the cam's edge: one bump, one lift per turn.",w:"The cam has one bump, so each full turn lifts the rod once and lets it drop once. This is how engine valves open and close."},
+ {d:"medium",c:"Mechanisms",k:"cam",p:{mode:"crank"},q:"In an engine or a piston compressor, what do the crankshaft and connecting rod do?",o:["Change back-and-forth motion into turning motion (and back)","Change heat into electricity","Make the piston spin","Keep the piston from moving"],a:0,m:"People think the crank just holds the parts together. Its job is to turn the piston's straight-line pushing into spinning, or a motor's spinning into pumping.",w:"The crank and connecting rod link straight-line piston motion to the spinning shaft. Compressors run it the other way: spin in, pumping out."},
+ {d:"hard",c:"Mechanisms",k:"cam",p:{lobes:2,turns:3},q:"A cam has two bumps on it. If the cam makes 3 full turns, how many times does the rod resting on it rise?",o:["6","3","2","9"],a:0,m:"People count turns (3) or bumps (2) instead of multiplying. Every turn, each bump lifts the rod once: 2 lifts per turn × 3 turns.",w:"2 bumps per turn × 3 turns = 6 lifts."},
+ {d:"medium",c:"Mechanisms",k:"spring",p:{mode:"one",w:10,s:1},q:"A spring stretches 1 inch when a 10 lb weight hangs on it. How far does it stretch with 30 lb?",o:["3 inches","1 inch","30 inches","10 inches"],a:0,m:"People overthink it or guess the spring 'maxes out.' Within its range, a spring stretches the same amount for every pound: triple the weight, triple the stretch.",w:"Stretch grows evenly with weight. 30 lb is 3 × 10 lb, so the stretch is 3 × 1 inch = 3 inches."},
+ {d:"hard",c:"Mechanisms",k:"spring",p:{mode:"series"},q:"Two identical springs are hooked end to end, one below the other, with a weight on the bottom. Compared to one spring alone, the total stretch is:",o:["Twice as much","Half as much","The same","Four times as much"],a:0,m:"People think two springs must be 'stronger.' In a chain, each spring holds the whole weight and stretches the full amount, so the stretches add up.",w:"Each spring carries the full weight and stretches the same as one spring alone. Two of them in a row stretch twice as far."},
+ {d:"hard",c:"Mechanisms",k:"spring",p:{mode:"parallel"},q:"Two identical springs hang side by side and hold up one weight together. Compared to one spring alone, the stretch is:",o:["Half as much","Twice as much","The same","A quarter as much"],a:0,m:"People mix this up with the chain of springs. Side by side, they share the weight, so each one only carries half and stretches half as much.",w:"Side by side, each spring holds half the weight, so the stretch is cut in half."},
+ {d:"medium",c:"Mechanisms",k:"rack",p:{},q:"A gear sits on top of a flat toothed bar (a rack). The gear turns clockwise. Which way does the rack move?",o:["Left","Right","Up","It doesn't move"],a:0,m:"People think 'clockwise means right' because the top of the gear moves right. But the rack touches the bottom of the gear, and the bottom moves left.",w:"On a clockwise gear the bottom teeth move left. The rack is pushed by the bottom teeth, so it slides left."},
+ // Gears & pulleys
+ {d:"easy",c:"Gears",k:"gears",p:{n:5},q:"Five gears are meshed in a row. The first turns clockwise. Which way does the fifth one turn?",o:["Clockwise","Counterclockwise","It does not turn","It depends on the gear sizes"],a:0,m:"People lose count or think the size matters. Count only: odd-numbered gears match the first one. Gear 5 is odd, so it's clockwise.",w:"1 clockwise, 2 counter, 3 clockwise, 4 counter, 5 clockwise. Odd gears match the first."},
+ {d:"hard",c:"Gears",k:"ratio",p:{a:15,b:45,rpm:90},q:"A 15-tooth gear turning at 90 rpm drives a 45-tooth gear. How fast does the 45-tooth gear turn?",o:["30 rpm","90 rpm","270 rpm","45 rpm"],a:0,m:"People multiply (90 × 3 = 270) because 45 is 3 times 15. The driven gear is the bigger one, so it's slower: divide.",w:"The big gear has 3 times the teeth, so it turns 3 times slower: 90 ÷ 3 = 30 rpm."},
+ {d:"medium",c:"Gears",k:"ratio",p:{a:12,b:48},q:"A winch motor needs to pull a very heavy load. Its small gear should drive:",o:["A much bigger gear on the drum","A gear the same size","A smaller gear on the drum","No gear, directly"],a:0,m:"People think a bigger gear would be harder for the motor. Driving a big gear slows things down, and that trade gives the drum much more pulling force.",w:"Small driving big = slower, but with more turning force. That's how winches and low gears get their strength."},
+ {d:"easy",c:"Gears",k:"ratio",p:{a:40,b:10,turns:1},q:"On a bike, the front sprocket has 40 teeth and the back one has 10. One full pedal turn spins the back wheel how many times?",o:["4 times","1 time","10 times","1/4 of a turn"],a:0,m:"People think one pedal turn = one wheel turn. The chain pulls 40 teeth past a 10-tooth sprocket, so the back wheel spins 4 times.",w:"40 teeth of chain go by, and the back sprocket has 10 teeth: 40 ÷ 10 = 4 turns."},
+ {d:"medium",c:"Pulleys",k:"pulley",p:{n:3,load:150},q:"A 150 lb load is held up by 3 rope segments in a block and tackle. How hard do you have to pull?",o:["50 lb","150 lb","450 lb","75 lb"],a:0,m:"People think the pull has to match the weight. Every rope segment holding the load takes an equal share: 150 ÷ 3.",w:"3 segments share the load, so each carries 150 ÷ 3 = 50 lb, and that's your pull."},
+ {d:"hard",c:"Pulleys",k:"pulley",p:{n:2,load:80},q:"With a pulley setup that has 2 rope segments holding the load, you lift an 80 lb load 3 feet. How much rope do you pull?",o:["6 feet","3 feet","1.5 feet","40 feet"],a:0,m:"People expect 3 ft of rope for 3 ft of lift. Easier pulling always costs more rope: 2 segments means double the rope.",w:"Each foot of lift shortens both segments by a foot, so you pull 2 × 3 = 6 ft of rope (with only 40 lb of force)."},
+ // Fluids
+ {d:"medium",c:"Fluids",k:"siphon",p:{mode:"siphon"},q:"You use a hose as a siphon to drain a tank. For it to keep flowing, the outlet end of the hose must be:",o:["Lower than the water level in the tank","Higher than the tank","At the same height as the water","Anywhere, as long as it's full"],a:0,m:"People think the hose has to point downhill the whole way. It can go up and over the rim, as long as the end comes out lower than the water surface in the tank.",w:"Water flows as long as the outlet is below the water level in the tank. The falling water on the long side pulls the rest along."},
+ {d:"easy",c:"Fluids",k:"siphon",p:{mode:"float"},q:"In a toilet tank (or a boiler feeder), what shuts the water off when the tank is full?",o:["A float that rises with the water and closes a valve","A timer","Pressure from the toilet bowl","The flush handle"],a:0,m:"People think it's on a timer. A float rides up on the water and its arm pushes the valve shut. Same idea in many HVAC condensate pumps and water feeders.",w:"As the water rises it lifts the float. At the full level, the float's arm closes the fill valve."},
+ {d:"hard",c:"Fluids",k:"hydraulic",p:{ratio:10,force:20},q:"A hydraulic jack has a small piston of 1 square inch and a big piston of 10 square inches. You push 20 lb on the small piston. How much can the big piston lift?",o:["200 lb","20 lb","2 lb","30 lb"],a:0,m:"People think you can't get more force out than you put in, or they divide by mistake. The same pressure acts on 10 times the area, so you get 10 times the force.",w:"20 lb on 1 sq in = 20 psi. 20 psi × 10 sq in = 200 lb."},
+ {d:"medium",c:"Fluids",k:"float",p:{mode:"salt"},q:"The same block of wood floats in fresh water and then in salt water. Where does it float higher?",o:["In salt water","In fresh water","The same in both","It sinks in salt water"],a:0,m:"People think water is water. Salt water is heavier per gallon, so it pushes up harder and the block doesn't need to sink as deep.",w:"Salt water is denser, so the block pushes aside less of it to be held up. It floats higher."},
+ {d:"easy",c:"Fluids",k:"float",p:{mode:"ship"},q:"A solid steel ball sinks, but a ship made of steel floats. Why?",o:["The ship's hollow shape pushes aside a lot of water","Ship steel is lighter than normal steel","The engine holds it up","Salt water makes steel float"],a:0,m:"People think ships are made of special light metal. It's the shape: a hollow hull pushes aside a huge amount of water, and that water pushes back up.",w:"Things float when they push aside water that weighs as much as they do. A hollow hull pushes aside far more water than a solid ball."},
+ // Heat & electricity
+ {d:"easy",c:"Heat",k:"expand",p:{},q:"Why do power lines sag more on hot summer days?",o:["The metal wire expands and gets longer","The wire carries more electricity","Hot air pushes them down","The poles lean in the heat"],a:0,m:"People think sagging means something's broken or heavier. Heat makes metal grow a little longer, and a longer wire between the same poles hangs lower.",w:"Metal expands when heated. The wire gets longer, so it sags more between the poles."},
+ {d:"medium",c:"Heat",k:"gas",p:{},q:"After a long highway drive, your tire pressure reads higher than it did that morning. Why?",o:["The air inside got hotter","The tire got smaller","Air leaked in","The gauge is wrong when warm"],a:0,m:"People think the tire gained air or the gauge is off. The air inside heats up from the road and flexing, and hot air in a closed space pushes harder.",w:"Heating a gas in a closed container raises its pressure. Same reason refrigerant tanks shouldn't sit in the sun."},
+ {d:"medium",c:"Electricity",k:"circuit",p:{mode:"parallel"},q:"Two identical bulbs are hooked to the same battery. In which setup do they glow brightest?",o:["In parallel (each on its own path)","In series (one after the other)","Both setups are the same","Only one will light either way"],a:0,m:"People think series is 'stronger' because it looks like one big circuit. In series the bulbs split the battery's voltage. In parallel each bulb gets the full voltage.",w:"In parallel, each bulb gets the full battery voltage and glows brightly. In series they share it and glow dimmer."},
+ // Levers
+ {d:"hard",c:"Levers",k:"balance",p:{L:[40,3],R:[30,4]},q:"A 40 lb weight hangs 3 feet left of center, and a 30 lb weight hangs 4 feet right of center. What happens?",o:["It balances","The left side goes down","The right side goes down","It spins around"],a:0,m:"People see 40 lb vs 30 lb and say the heavier side drops. Distance counts just as much as weight: multiply them.",w:"Left: 40 × 3 = 120. Right: 30 × 4 = 120. Equal, so it balances."},
+ {d:"hard",c:"Levers",k:"balance",p:{L:[200,1],R:[50,4]},q:"A wheelbarrow carries 200 lb, 1 foot from the wheel's axle. The handles are 4 feet from the axle. About how hard do you lift?",o:["50 lb","200 lb","800 lb","100 lb"],a:0,m:"People think they're lifting the whole 200 lb. The wheel is the fulcrum, and your hands are 4 times farther from it than the load is.",w:"Weight × distance must match: 200 × 1 = 200, so you need 200 ÷ 4 = 50 lb at the handles."},
+ {d:"easy",c:"Levers",k:"lever",p:{},q:"To crack a hard nut with a nutcracker, where should you put the nut?",o:["As close to the hinge as possible","At the very tips","In the middle","It doesn't matter"],a:0,m:"People put it at the tips because that's where they'd 'bite.' The closer the nut is to the hinge, the more your squeeze gets multiplied.",w:"The hinge is the fulcrum. Put the nut close to it and your hands far from it to get the most force."},
+ // Balance & ramps
+ {d:"medium",c:"Balance",k:"stable",p:{},q:"A forklift is carrying a load. Raising the load high while turning makes the forklift:",o:["More likely to tip over","Less likely to tip over","Turn faster","No different"],a:0,m:"People think the forklift's weight keeps it planted no matter what. A raised load moves the center of weight up, and turning shoves it sideways past the wheels.",w:"Lifting the load raises the center of gravity. Higher weight is much easier to push past the edge of the wheels in a turn."},
+ {d:"easy",c:"Balance",k:"stable",p:{},q:"A tall, thin water heater is easier to knock over than a short, wide one of the same weight. Why?",o:["Its center of weight is higher and its base is narrower","It weighs less","It holds less water","Tall things are made of weaker metal"],a:0,m:"People think only weight matters. Shape matters more: a high center of weight over a small base tips with a smaller push. That's why water heaters get strapped.",w:"A high center of gravity over a narrow base only needs a small tilt to move past the edge, so it tips easily."},
+ {d:"medium",c:"Ramps",k:"ramp",p:{h:4,lens:[16],w:200},q:"A 200 lb cart is pushed up a 16-foot ramp to a 4-foot loading dock. Ignoring friction, about how much push is needed?",o:["50 lb","200 lb","800 lb","12.5 lb"],a:0,m:"People guess the full 200 lb, or multiply. The ramp spreads the 4 ft lift over 16 ft of pushing, so it's a quarter of the weight.",w:"Push × ramp length = weight × height. 200 × 4 ÷ 16 = 50 lb."},
+ {d:"easy",c:"Mechanisms",k:"rack",p:{mode:"steer"},q:"Which part turns a spinning motion into a straight, sliding motion (like in a car's steering or a sliding gate)?",o:["A rack and pinion","Two meshed gears","A belt and two pulleys","An idler gear"],a:0,m:"People pick two gears because gears are everywhere. Gears, belts and idlers all just make other things spin. A rack is a straight gear, so the spin becomes a slide.",w:"The pinion (round gear) spins and pushes the rack (straight toothed bar) in a straight line."},
+ {d:"medium",c:"Motion",k:"spin",p:{mode:"sling"},q:"In a washing machine's spin cycle, how does the water get out of the clothes?",o:["The water keeps moving straight and flies out through the drum's holes","The drum squeezes the clothes","Heat dries the water","The water is sucked out by a pump in the drum"],a:0,m:"People think the spin 'squeezes' or 'pulls' water outward. The drum walls keep turning the clothes, but the water slips through the holes and just keeps going straight, away from the clothes.",w:"The drum holds the clothes in a circle, but the water can pass through the holes, so it flies off in a straight line and leaves the clothes behind."}
 ];
 
 /* ---------- animations (canvas 360x200), one per concept ---------- */
@@ -416,9 +474,9 @@ const ANIM = {
    const wA = Math.min(2.4, 6 * b / a);
    let tt = t; if (P.turns) { const per = P.turns * TAU / wA; tt = Math.min(t % (per + 1.5), per); }
    gear(c, x1, 88, ra, a, tt * wA); gear(c, x2, 88, rb, b, -tt * wA * a / b + Math.PI / b);
-   if (P.turns) { txt(c, `${a} teeth: ${(tt * wA / TAU).toFixed(1)} turns`, x1, 194, COL.accent, 12); txt(c, `${b} teeth: ${(tt * wA * a / b / TAU).toFixed(1)} turns`, x2, 194, COL.cold, 12); }
-   else if (P.rpm) { txt(c, `${a} teeth: ${P.rpm} rpm`, x1, 194, COL.accent, 12); txt(c, `${b} teeth: ${P.rpm * a / b} rpm`, x2, 194, COL.cold, 12); }
-   else { txt(c, `${a} teeth (driver)`, x1, 194, COL.accent, 12); txt(c, `${b} teeth: slower, more force`, x2, 194, COL.cold, 12); } } },
+   if (P.turns) { txt(c, `${a} teeth: ${(tt * wA / TAU).toFixed(1)} turns`, 8, 194, COL.accent, 12, "left"); txt(c, `${b} teeth: ${(tt * wA * a / b / TAU).toFixed(1)} turns`, 352, 194, COL.cold, 12, "right"); }
+   else if (P.rpm) { txt(c, `${a} teeth: ${P.rpm} rpm`, 8, 194, COL.accent, 12, "left"); txt(c, `${b} teeth: ${P.rpm * a / b} rpm`, 352, 194, COL.cold, 12, "right"); }
+   else { txt(c, `${a} teeth (driver)`, 8, 194, COL.accent, 12, "left"); txt(c, `${b} teeth: slower, more force`, 352, 194, COL.cold, 12, "right"); } } },
  belt: { cap: P => P.mode === "grow" ? "Adjustable motor sheave: a bigger motor pulley pushes more belt each turn, so the blower pulley spins faster."
    : P.mode === "loose" ? "A loose belt can't grip. The motor pulley spins, the belt slips and squeals, and the blower lags behind."
    : (P.d1 || 2) === (P.d2 || 6) ? `Same size pulleys on a straight belt turn the same way at the same speed: ${P.rpm || 900} rpm on both.`
@@ -728,7 +786,186 @@ const ANIM = {
      circ(c, 36, y, 22, "#3b4046"); for (let k = 0; k < 5; k++) { const a = t * 11 + k * TAU / 5; c.fillStyle = "#b8bfc6"; c.beginPath(); c.ellipse(36 + 10 * Math.cos(a), y + 10 * Math.sin(a), 9, 4, a, 0, TAU); c.fill(); }
      txt(c, label, 205, y - h / 2 - 12, COL.fg, 12); txt(c, cfm, 300, y + h / 2 + 22, COL.ok, 12); txt(c, psi, 120, y + h / 2 + 22, COL.accent, 12); };
    duct(36, 16, S.a, 230, "small duct", "less air: 400 CFM", "high pressure, fast");
-   duct(140, 50, S.b, 70, "large duct", "more air: 1,200 CFM", "low pressure, slow"); } }
+   duct(140, 50, S.b, 70, "large duct", "more air: 1,200 CFM", "low pressure, slow"); } },
+ pole: { cap: P => { const L = P.L || 100, n = P.len || 6, p = P.pos ?? n / 2, a = +(L * (n - p) / n).toFixed(1), b = +(L * p / n).toFixed(1);
+   return `${L} lb hung ${p} ft from person A on a ${n} ft pole: A carries ${a} lb, B carries ${b} lb. ` + (a === b ? "Load in the middle = an even split." : "Whoever is closer to the load carries more."); },
+  draw(c, t, dt, S, P) { const L = P.L || 100, n = P.len || 6, p = P.pos ?? n / 2, xa = 58, xb = 302, bob = Math.sin(t * 5) * 1.5, py = 104 + bob;
+   const a = L * (n - p) / n, b = L * p / n, lx = xa + (xb - xa) * p / n;
+   band(c, 0, 186, 360, 14, ["#8f9a73", "#6b7552"]);
+   person(c, xa, 186, 112, "#3f6fb5"); person(c, xb, 186, 112, "#d0583a");
+   woodBar(c, xa - 14, py - 5, xb - xa + 28, 9);
+   rope(c, lx, py + 4, lx, 138 + bob, 2.5); crate(c, lx, 176 + bob, 46, 38, `${L} lb`);
+   [[xa, a, "A", "#3f6fb5"], [xb, b, "B", "#d0583a"]].forEach(([x, v, nm, col]) => { arrow(c, x, 40, x, 70, col, 2 + 8 * v / L); txt(c, `${nm} carries ${+v.toFixed(1)} lb`, x + (nm === "A" ? 30 : -30), 26, col, 13); });
+   txt(c, `${p} ft`, (xa + lx) / 2, py - 10, COL.muted, 11); txt(c, `${+(n - p).toFixed(1)} ft`, (lx + xb) / 2, py - 10, COL.muted, 11); } },
+ beam: { cap: P => ({ edge: "Same 2×8 board, same weight: laid flat it bends a lot, stood on its edge it barely moves. Depth fights bending, which is why floor joists stand on edge.",
+     span: "Same board, same weight, three different gaps. Twice the span sags about 8 times as much.",
+     middle: "Slide a weight along a board resting on two supports: it bends the most in the middle, farthest from both supports.",
+     truss: "Push the side of a square frame and it folds flat. A triangle can't change shape without breaking a side, so it stays rigid." })[P.mode],
+  draw(c, t, dt, S, P) { const m = P.mode, f = .5 - .5 * Math.cos(t * 1.3);
+   const board = (x1, x2, y, d, sag, at = .5) => { const pts = []; for (let k = 0; k <= 30; k++) { const u = k / 30, s = u < at ? Math.sin(Math.PI / 2 * u / at) : Math.sin(Math.PI / 2 * (1 - u) / (1 - at)); pts.push([x1 + (x2 - x1) * u, y + sag * s]); }
+     const g = c.createLinearGradient(0, y, 0, y + d + sag); MAT.wood.forEach((s, i) => g.addColorStop(i / 4, s)); c.fillStyle = g; c.beginPath(); pts.forEach(([x, yy], i) => i ? c.lineTo(x, yy) : c.moveTo(x, yy)); for (let k = 30; k >= 0; k--) c.lineTo(pts[k][0], pts[k][1] + d); c.closePath(); c.fill(); c.strokeStyle = "#4a2d14"; c.lineWidth = 1.2; c.stroke(); };
+   const post = (x, y, h) => band(c, x - 7, y, 14, h, MAT.steel, false);
+   if (m === "truss") { const sq = 40 * f, bar = (a, b) => { ln(c, a[0], a[1], b[0], b[1], "#6f777f", 8); ln(c, a[0], a[1], b[0], b[1], "#c9ced3", 2); };
+     band(c, 0, 172, 360, 28, ["#9aa0a6", "#7b8188"]);
+     const A = [50, 170], B = [150, 170], C = [150 + sq, 70], D = [50 + sq, 70]; [[A, B], [B, C], [C, D], [D, A]].forEach(([a, b]) => bar(a, b)); [A, B, C, D].forEach(p => circ(c, p[0], p[1], 5, "#3b4046"));
+     arrow(c, 6 + sq, 70, 40 + sq, 70, COL.bad, 4);
+     const E = [210, 170], F = [330, 170], G = [270 + f * 1.5, 70]; [[E, F], [F, G], [G, E]].forEach(([a, b]) => bar(a, b)); [E, F, G].forEach(p => circ(c, p[0], p[1], 5, "#3b4046"));
+     arrow(c, 220, 70, 254, 70, COL.bad, 4);
+     txt(c, "square: folds", 100, 40, COL.bad, 13); txt(c, "triangle: holds", 270, 40, COL.ok, 13); return; }
+   if (m === "edge") { [[46, 8, 28, "laid flat: sags a lot", COL.bad], [124, 26, 2.5, "on edge: barely bends", COL.ok]].forEach(([y, d, sg, l, col]) => { const s = sg * f;
+       post(40, y + d, 30); post(320, y + d, 30); board(30, 330, y, d, s); kettlebell(c, 180, y + s, 12, "50"); txt(c, l, 330, y - 16, col, 12, "right"); });
+     return; }
+   if (m === "span") { [[2, 44], [4, 100], [6, 152]].forEach(([ft, y]) => { const w = ft * 40, x1 = 180 - w / 2, x2 = 180 + w / 2, s = 30 * (ft / 6) ** 3 * f;
+       post(x1 + 4, y + 8, 14); post(x2 - 4, y + 8, 14); board(x1 - 6, x2 + 6, y, 8, s); kettlebell(c, 180, y + s, 9, "");
+       txt(c, `${ft} ft gap`, 20, y + 6, COL.fg, 12, "left"); txt(c, `sag ${Math.round(100 * (ft / 6) ** 3)}%`, 340, y + 6, ft === 6 ? COL.bad : COL.muted, 12, "right"); });
+     return; }
+   const at = .08 + .84 * f, s = 44 * 4 * at * (1 - at), x = 40 + 280 * at;
+   band(c, 0, 186, 360, 14, ["#9aa0a6", "#7b8188"]); post(40, 100, 86); post(320, 100, 86); board(30, 330, 90, 10, s, at);
+   kettlebell(c, x, 90 + s, 14, "80"); txt(c, `bend: ${Math.round(100 * 4 * at * (1 - at))}%`, 180, 30, at > .4 && at < .6 ? COL.bad : COL.fg, 14);
+   txt(c, "most bend = weight in the middle", 180, 50, COL.muted, 11); } },
+ tension: { cap: P => P.mode === "two" ? `Two ropes going straight up share the ${P.w || 100} lb evenly: ${(P.w || 100) / 2} lb each.`
+     : P.mode === "clothes" ? "Pull a loaded clothesline tighter and the tension skyrockets. A perfectly straight line would need endless force, so it always sags a little."
+     : "A 100 lb sign on two wires: when the wires hang steeply, each holds a little over 50 lb. As they spread flatter, each wire's pull climbs past 100, then 200, then 500 lb.",
+  draw(c, t, dt, S, P) { const W = P.w || 100, cl = P.mode === "clothes";
+   band(c, 0, 0, 360, 14, MAT.steel);
+   const sign = (x, y) => { if (cl) { c.fillStyle = "#3f6fb5"; c.beginPath(); c.moveTo(x - 22, y + 4); c.lineTo(x + 22, y + 4); c.lineTo(x + 30, y + 14); c.lineTo(x + 20, y + 20); c.lineTo(x + 16, y + 44); c.lineTo(x - 16, y + 44); c.lineTo(x - 20, y + 20); c.lineTo(x - 30, y + 14); c.closePath(); c.fill(); txt(c, "wet", x, y + 30, "#fff", 11); return; }
+     band(c, x - 38, y + 6, 76, 30, MAT.alum); c.strokeStyle = "#5d646c"; c.lineWidth = 2; c.strokeRect(x - 38, y + 6, 76, 30); txt(c, `${W} lb`, x, y + 26, "#1d2a3a", 13); ln(c, x, y, x, y + 6, "#5d646c", 2); };
+   if (P.mode === "two") { const y = 110 + Math.sin(t * 2) * 2; rope(c, 150, 14, 150, y + 6); rope(c, 210, 14, 210, y + 6); band(c, 130, y + 6, 100, 34, MAT.alum); c.strokeStyle = "#5d646c"; c.lineWidth = 2; c.strokeRect(130, y + 6, 100, 34); txt(c, `${W} lb`, 180, y + 28, "#1d2a3a", 14);
+     txt(c, `${W / 2} lb`, 120, 70, COL.accent, 14); txt(c, `${W / 2} lb`, 240, 70, COL.accent, 14); return; }
+   let f = Math.min(1, (t % 6) / 4.5); f = f * f * (3 - 2 * f); const th = .8 + f * .66, T = W / (2 * Math.cos(th)), hy = Math.min(150, 14 + 150 / Math.tan(th)), hot = T > 150;
+   [30, 330].forEach(x => cl ? rope(c, x, 14, 180, hy, 3) : ln(c, x, 14, 180, hy, "#5d646c", 2.5)); circ(c, 180, hy, 3, "#3b4046"); sign(180, hy);
+   txt(c, `wires ${Math.round(90 - th * 180 / Math.PI)}° from flat`, 12, 192, COL.fg, 12, "left"); txt(c, `each wire pulls ${Math.round(T)} lb`, 348, 192, hot ? COL.bad : COL.ok, 13, "right"); } },
+ spin: { cap: P => ({ rim: "Speed up a turntable: the coin near the edge is moving faster and needs more grip to stay on, so it flies off first.",
+     sling: "Let go of a spinning ball (or water in a spin cycle) and it flies off straight along the way it was moving at that instant, not straight outward.",
+     speed: "One turn of a merry-go-round: the kid at the edge travels a much bigger circle in the same time, so they're moving much faster." })[P.mode],
+  draw(c, t, dt, S, P) { const m = P.mode;
+   if (m === "sling") { const cx = 140, cy = 80, r = 60, w = 3, ph = t % 5, rel = ph > 2.5;
+     const a = rel ? Math.PI / 2 : Math.PI / 2 + w * (2.5 - ph), bx = rel ? cx + w * r * (ph - 2.5) : cx + r * Math.cos(a), by = rel ? cy + r : cy + r * Math.sin(a);
+     circ(c, cx, cy, r, null, "rgba(140,150,160,.35)", 1.5); circ(c, cx, cy, 11, MAT.skin);
+     if (!rel) rope(c, cx, cy, bx, by, 2); else { rope(c, cx, cy, cx + 12, cy + 18, 2);
+       c.save(); c.setLineDash([5, 5]); ln(c, cx, cy + r, 350, cy + r, COL.ok, 2); ln(c, cx, cy + r, cx, 196, COL.bad, 2); c.restore();
+       txt(c, "✓ straight ahead", 300, cy + r - 10, COL.ok, 12); txt(c, "✗ not straight out", cx + 8, 190, COL.bad, 12, "left"); }
+     circ(c, bx, by, 10, "#d43a2f", "#7a1a14", 2); txt(c, rel ? "string breaks!" : "spinning", 290, 28, rel ? COL.bad : COL.fg, 13); return; }
+   const cx = 120, cy = 100, R = 86;
+   if (m === "speed") { const a = t * 1.1; circ(c, cx, cy, R, "#9aa3ab", "#5d646c", 3); for (let k = 0; k < 6; k++) { const q = a + k * TAU / 6; ln(c, cx, cy, cx + R * Math.cos(q), cy + R * Math.sin(q), "#d3d8dc", 4); } circ(c, cx, cy, 10, "#5d646c");
+     [[28, "#3f6fb5", "center kid"], [74, "#d0583a", "edge kid"]].forEach(([r, col, l], i) => { const q = a + i * 2; c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, r, q - 1.4, q); c.stroke(); circ(c, cx + r * Math.cos(q), cy + r * Math.sin(q), 9, col, "#fff", 2); });
+     txt(c, "one turn each:", 290, 50, COL.muted, 12); txt(c, "center: 19 ft", 290, 80, "#3f6fb5", 13); txt(c, "edge: 50 ft", 290, 104, "#d0583a", 13); txt(c, "edge kid is", 290, 140, COL.fg, 12); txt(c, "~2.6× faster", 290, 158, COL.bad, 14); return; }
+   const T = t % 6, a = .5 * T + .6 * T * T, T0 = 3.2, flown = T > T0;
+   circ(c, cx, cy, R, "#16181b"); for (let r = 30; r < R; r += 7) circ(c, cx, cy, r, null, "rgba(255,255,255,.07)", 1); circ(c, cx, cy, 26, "#c0392b"); circ(c, cx, cy, 4, "#d3d8dc");
+   const coin = (x, y) => circ(c, x, y, 8, "#d9b26a", "#8a6b39", 1.5);
+   coin(cx + 22 * Math.cos(a + 2), cy + 22 * Math.sin(a + 2));
+   if (!flown) coin(cx + 72 * Math.cos(a), cy + 72 * Math.sin(a));
+   else { const a0 = .5 * T0 + .6 * T0 * T0, v = (.5 + 1.2 * T0) * 72, d = v * (T - T0); coin(cx + 72 * Math.cos(a0) - Math.sin(a0) * d, cy + 72 * Math.sin(a0) + Math.cos(a0) * d); }
+   txt(c, `speed: ${(.5 + 1.2 * T).toFixed(1)}×`, 290, 40, COL.fg, 13); txt(c, flown ? "edge coin flew off!" : "speeding up…", 290, 70, flown ? COL.bad : COL.muted, 12);
+   txt(c, "center coin: slow", 290, 120, COL.ok, 12); txt(c, "edge coin: fast", 290, 140, COL.bad, 12); } },
+ fall: { cap: P => P.mode === "thrown" ? "Dropped and thrown sideways at the same moment: gravity pulls both down at the same rate, so they hit the ground together. The thrown one just lands farther away."
+     : "Bowling ball and baseball dropped together: gravity speeds up everything at the same rate, so (without air drag) they land at the same time.",
+  draw(c, t, dt, S, P) { const T = t % 3.4, f = Math.min(1, T / 1.6), gy = 186, landed = f >= 1;
+   band(c, 0, gy, 360, 14, ["#8f9a73", "#6b7552"]);
+   const ball = (x, y, kind) => { if (kind === "bowl") { const g = c.createRadialGradient(x - 5, y - 5, 2, x, y, 16); g.addColorStop(0, "#5f6fa8"); g.addColorStop(1, "#141a33"); circ(c, x, y, 15, g); circ(c, x - 4, y - 6, 2, "#0a0d1a"); circ(c, x + 3, y - 7, 2, "#0a0d1a"); }
+     else { circ(c, x, y, 8, "#f4f1e8", "#c9c3b4", 1); c.strokeStyle = "#c0392b"; c.lineWidth = 1.2; c.beginPath(); c.arc(x - 9, y, 7, -.8, .8); c.stroke(); c.beginPath(); c.arc(x + 9, y, 7, Math.PI - .8, Math.PI + .8); c.stroke(); } };
+   if (P.mode === "thrown") { band(c, 0, 34, 70, 8, MAT.wood); const y = 26 + (gy - 8 - 26) * f * f;
+     for (let k = 1; k <= 4; k++) { const g = k / 4; if (g > f) break; const gy2 = 26 + (gy - 8 - 26) * g * g; circ(c, 78, gy2, 7, "rgba(160,170,180,.35)"); circ(c, 78 + 220 * g, gy2, 7, "rgba(160,170,180,.35)"); c.save(); c.setLineDash([3, 4]); ln(c, 78, gy2, 78 + 220 * g, gy2, COL.muted, 1); c.restore(); }
+     ball(78, y, "base"); ball(78 + 220 * f, y, "base"); txt(c, "dropped", 78, 60, COL.fg, 11); txt(c, "thrown →", 150, 22, COL.fg, 11);
+     if (landed) txt(c, "same time ✓", 220, 120, COL.ok, 15); return; }
+   band(c, 70, 16, 220, 8, MAT.steel); const y1 = 40 + (gy - 15 - 40) * f * f, y2 = 40 + (gy - 8 - 40) * f * f;
+   ball(130, y1, "bowl"); ball(230, y2, "base"); txt(c, "16 lb", 130, 12 + 0, COL.muted, 11); txt(c, "5 oz", 230, 12, COL.muted, 11);
+   if (landed) txt(c, "land together ✓", 180, 110, COL.ok, 15); } },
+ inertia: { cap: P => P.mode === "cloth" ? "Yank the cloth fast and the dishes' inertia keeps them in place: friction only tugs them for a split second."
+     : "The bus brakes, but the standing passenger's body keeps moving forward at the old speed until something stops it. That's inertia.",
+  draw(c, t, dt, S, P) {
+   if (P.mode === "cloth") { const T = t % 4, f = Math.max(0, Math.min(1, (T - 1) / .35)), off = 420 * f * f;
+     band(c, 0, 186, 360, 14, ["#b98b5a", "#8c6238"]); band(c, 70, 112, 220, 10, MAT.wood); band(c, 84, 122, 10, 64, MAT.wood); band(c, 266, 122, 10, 64, MAT.wood);
+     c.fillStyle = "#c0392b"; c.fillRect(70 + off, 108, 220, 5); c.fillRect(290 + off, 108, 6, 40);
+     const wob = f > 0 && f < 1 ? Math.sin(t * 60) * .8 : 0;
+     [[120, 26], [200, 30]].forEach(([x, w]) => { c.fillStyle = "#f4f6f7"; c.beginPath(); c.ellipse(x + wob, 104, w, 5, 0, 0, TAU); c.fill(); c.strokeStyle = "#aab2ba"; c.lineWidth = 1; c.stroke(); });
+     band(c, 248 + wob, 82, 20, 24, ["#dfe6ec", "#b8c4ce"]); txt(c, T < 1 ? "ready…" : "YANK!", 180, 40, T < 1 ? COL.muted : COL.bad, 15); txt(c, "dishes stay put", 180, 64, COL.ok, 12); return; }
+   const T = t % 5, brake = T > 2 && T < 3.2, stop = T >= 3.2, sp = T <= 2 ? 1 : brake ? 1 - (T - 2) / 1.2 : 0;
+   S.x = ((S.x || 0) + sp * dt * 220) % 40; const lean = brake ? .38 * Math.sin(Math.PI * Math.min(1, (T - 2) / 1.2) * .5) : stop ? .38 * Math.max(0, 1 - (T - 3.2) / .6) : 0;
+   band(c, 0, 178, 360, 22, ["#55595e", "#3c3f43"]); for (let x = -S.x; x < 360; x += 40) ln(c, x, 190, x + 20, 190, "#e9c46a", 3);
+   c.fillStyle = "#e9b949"; c.beginPath(); c.roundRect(30, 46, 300, 118, 14); c.fill(); c.fillStyle = "#f5f0e1"; c.fillRect(44, 60, 272, 92); band(c, 30, 140, 300, 6, ["#c99a2e", "#e9b949"]);
+   c.save(); c.translate(180, 152); c.rotate(lean); person(c, 0, 0, 84, "#3f6fb5"); c.restore();
+   tire(c, 90, 164, 16, -S.x / 16); tire(c, 270, 164, 16, -S.x / 16);
+   txt(c, stop ? "stopped" : brake ? "BRAKES!" : "driving →", 180, 34, brake ? COL.bad : COL.fg, 14); if (brake || stop) txt(c, "body keeps going →", 290, 100, COL.bad, 11); } },
+ friction: { cap: P => P.mode === "area" ? "Same brick, wide face or narrow edge: same weight, same surfaces, about the same friction. Contact area barely matters."
+     : "Same pull on two identical crates: dragged flat, sliding friction holds it back; on rollers it rolls far more easily.",
+  draw(c, t, dt, S, P) { let f = Math.min(1, (t % 5) / 3.5);
+   const brick = (x, y, w, h) => { band(c, x, y, w, h, ["#b5523b", "#8e3b28"]); c.strokeStyle = "#6e2c1e"; c.lineWidth = 1; c.strokeRect(x, y, w, h); };
+   if (P.mode === "area") { [[70, 70, 22, "wide face down"], [160, 22, 70, "narrow edge down"]].forEach(([gy, w, h, l], i) => { const y = i ? 168 : 80, x = 20 + 200 * f * (2 - f) / 1.6;
+       band(c, 0, y, 360, 8, ["#9aa0a6", "#7b8188"]); brick(x, y - h, w, h); arrow(c, x - 34, y - h / 2, x - 4, y - h / 2, COL.accent, 3); txt(c, l, 340, y - 30, COL.fg, 12, "right"); });
+     txt(c, "same push, same slide", 180, 194, COL.ok, 12); return; }
+   [[86, false, "dragged flat: hard"], [176, true, "on rollers: easy"]].forEach(([gy, roll, l]) => { const d = roll ? 220 * f : 70 * f, x = 30 + d;
+     band(c, 0, gy, 360, 8, ["#9aa0a6", "#7b8188"]); const lift = roll ? 14 : 0;
+     if (roll) [x + 8, x + 30, x + 52].forEach(rx => { circ(c, rx, gy - 7, 7, MAT.wood[1], "#4a2d14", 1.5); ln(c, rx, gy - 7, rx + 6 * Math.cos(d / 7), gy - 7 + 6 * Math.sin(d / 7), "#4a2d14", 1.5); });
+     crate(c, x + 30, gy - lift, 60, 44, "300 lb"); rope(c, x + 60, gy - lift - 22, x + 100, gy - lift - 22, 2.5); arrow(c, x + 100, gy - lift - 22, x + 122, gy - lift - 22, COL.accent, 3);
+     if (!roll && f > 0 && f < 1) for (let k = 0; k < 3; k++) circ(c, x + 4 + k * 8, gy - 2, 2, "rgba(140,120,90,.6)");
+     txt(c, l, 350, gy - 52, roll ? COL.ok : COL.bad, 12, "right"); }); } },
+ cam: { cap: P => P.mode === "crank" ? "Engine or compressor: the crank and connecting rod tie the piston's back-and-forth motion to the spinning shaft."
+     : `A cam with ${P.lobes || 1} bump${(P.lobes || 1) > 1 ? "s" : ""}: each turn lifts the rod ${P.lobes || 1} time${(P.lobes || 1) > 1 ? "s" : ""}.` + (P.turns ? ` ${P.turns} turns × ${P.lobes} = ${P.turns * P.lobes} lifts.` : ""),
+  draw(c, t, dt, S, P) {
+   if (P.mode === "crank") { const a = t * 2, cx = 90, cy = 100, r = 36, L = 116, pinX = cx + r * Math.cos(a), pinY = cy + r * Math.sin(a), px = cx + r * Math.cos(a) + Math.sqrt(L * L - (r * Math.sin(a)) ** 2);
+     band(c, 190, 74, 160, 52, MAT.steel); c.fillStyle = "#2b2f34"; c.fillRect(196, 80, 160, 40);
+     const g = c.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 46); g.addColorStop(0, "#d3d8dc"); g.addColorStop(1, "#5d646c"); circ(c, cx, cy, 46, g, "#3b4046", 2);
+     band(c, px, 82, 34, 36, ["#c9ced3", "#8d959e", "#c9ced3"], true); ln(c, px + 4, 82, px + 4, 118, "#5d646c", 2); ln(c, px + 10, 82, px + 10, 118, "#5d646c", 2);
+     ln(c, pinX, pinY, px + 8, cy, "#7d858d", 9); ln(c, pinX, pinY, px + 8, cy, "#c9ced3", 3); circ(c, pinX, pinY, 6, "#3b4046"); circ(c, px + 8, cy, 5, "#3b4046"); circ(c, cx, cy, 8, "#3b4046");
+     txt(c, "crank spins ↻", cx, 172, COL.accent, 12); txt(c, "piston slides ↔", 270, 150, COL.accent, 12); return; }
+   const lobes = P.lobes || 1, turns = P.turns || 0, w = 3, cyc = turns ? turns * TAU / w + 1.5 : 1e9, T = t % cyc, a = Math.min(T * w, turns ? turns * TAU : 1e9), cx = 110, cy = 140;
+   const rad = q => 34 + 26 * Math.max(0, Math.cos(lobes * q)) ** 3;
+   c.beginPath(); for (let k = 0; k <= 90; k++) { const q = k / 90 * TAU, rr = rad(q); c.lineTo(cx + rr * Math.cos(q + a), cy + rr * Math.sin(q + a)); }
+   const g = c.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 60); g.addColorStop(0, "#e6eaee"); g.addColorStop(1, "#6b737b"); c.fillStyle = g; c.fill(); c.strokeStyle = "#3b4046"; c.lineWidth = 1.5; c.stroke(); circ(c, cx, cy, 6, "#3b4046");
+   const h = rad(-Math.PI / 2 - a), top = cy - h; band(c, cx - 6, top - 96, 12, 90, MAT.steel, false); circ(c, cx, top - 5, 6, "#8d959e", "#3b4046", 1.5);
+   band(c, cx - 22, 30, 12, 8, MAT.steel); band(c, cx + 10, 30, 12, 8, MAT.steel);
+   S.h = S.h || []; S.h.push(h); if (S.h.length > 150) S.h.shift(); c.strokeStyle = COL.accent; c.lineWidth = 2; c.beginPath(); S.h.forEach((v, i) => c.lineTo(200 + i, 150 - (v - 34) * 2.4)); c.stroke(); ln(c, 200, 154, 350, 154, COL.muted, 1);
+   txt(c, "rod height", 275, 170, COL.muted, 11);
+   const done = Math.floor(a / TAU + 1e-6), lifts = Math.floor(a * lobes / TAU + .25 + 1e-6);
+   txt(c, `turns: ${done}${turns ? " of " + turns : ""}`, 275, 30, COL.fg, 13); txt(c, `rod lifts: ${Math.min(lifts, turns ? turns * lobes : 1e9)}`, 275, 52, COL.accent, 13); } },
+ spring: { cap: P => P.mode === "series" ? "Springs end to end: each one holds the full weight and stretches the full amount, so together they stretch twice as far."
+     : P.mode === "parallel" ? "Springs side by side: they split the weight, so each stretches only half as much."
+     : `${P.w || 10} lb stretches the spring ${P.s || 1} in, so ${(P.w || 10) * 2} lb stretches it ${(P.s || 1) * 2} in and ${(P.w || 10) * 3} lb stretches it ${(P.s || 1) * 3} in. Stretch grows evenly with weight.`,
+  draw(c, t, dt, S, P) {
+   const coil = (x, y1, y2) => { c.strokeStyle = "#8d959e"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, y1); const n = 14; for (let k = 1; k < n; k++) c.lineTo(x + (k % 2 ? 9 : -9), y1 + 6 + (y2 - y1 - 12) * k / n); c.lineTo(x, y2 - 6); c.lineTo(x, y2); c.stroke(); };
+   band(c, 0, 0, 360, 14, MAT.steel);
+   if (P.mode === "one") { const k = Math.floor(t / 1.6) % 4, W = (P.w || 10) * k, s = 22 * k, y2 = 70 + s;
+     coil(120, 14, y2); if (k) kettlebell(c, 120, y2 + 6 + 10 + 8 * k, 8 + 4 * k, `${W}`); else ln(c, 120, y2, 120, y2 + 6, "#5d646c", 2);
+     band(c, 200, 60, 26, 100, ["#e9c46a", "#d9a93a"]); for (let i = 0; i <= 4; i++) { ln(c, 200, 70 + i * 22, 212, 70 + i * 22, "#5b4510", 1.5); txt(c, `${i}"`, 236, 74 + i * 22, COL.fg, 11, "left"); }
+     ln(c, 130, y2, 214, y2, COL.accent, 1.5); txt(c, `${W} lb → ${(P.s || 1) * k} in`, 300, 30, COL.accent, 13); return; }
+   let f = Math.min(1, (t % 4) / 2); f = f * f * (3 - 2 * f); const s = 30 * f;
+   coil(90, 14, 58 + s); kettlebell(c, 90, 58 + s + 28, 12, "W"); txt(c, "one spring", 90, 190, COL.fg, 12);
+   if (P.mode === "series") { coil(250, 14, 58 + s); coil(250, 58 + s, 102 + 2 * s); kettlebell(c, 250, 102 + 2 * s + 28, 12, "W"); txt(c, `2× the stretch`, 310, 60, COL.bad, 12); }
+   else { coil(230, 14, 58 + s / 2); coil(280, 14, 58 + s / 2); band(c, 216, 58 + s / 2, 78, 6, MAT.steel); kettlebell(c, 255, 58 + s / 2 + 34, 12, "W"); txt(c, "½ the stretch", 255, 190, COL.ok, 12); }
+   ln(c, 60, 58, 300, 58, "rgba(140,150,160,.5)", 1); } },
+ rack: { cap: P => P.mode === "steer" ? "Rack and pinion (car steering, sliding gates): the round gear spins and pushes the straight toothed bar sideways."
+     : "A gear turning clockwise on top of a rack: its bottom teeth move left, so the rack slides left.",
+  draw(c, t) { const T = t % 6, a = Math.min(T, 4.5) * .55, r = 48, sh = -r * a, pitch = TAU * r / 16;
+   gear(c, 180, 92, r, 16, a); band(c, 40 + sh, 146, 300, 26, MAT.steel);
+   c.fillStyle = "#98a0a9"; for (let x = 40 + sh; x < 340 + sh; x += pitch) { c.beginPath(); c.moveTo(x, 146); c.lineTo(x + pitch * .25, 136); c.lineTo(x + pitch * .55, 136); c.lineTo(x + pitch * .8, 146); c.fill(); }
+   txt(c, "↻ clockwise", 180, 20, COL.accent, 13); arrow(c, 300 + sh * .1, 188, 240 + sh * .1, 188, COL.bad, 3); txt(c, "rack slides left", 120, 192, COL.bad, 12); } },
+ siphon: { cap: P => P.mode === "float" ? "Toilet tank or boiler water feeder: the float rides up with the water, and at the full line its arm pushes the fill valve shut."
+     : "Siphon: the hose can go up and over the rim, but as long as its outlet sits below the tank's water level, the water keeps flowing.",
+  draw(c, t, dt, S, P) {
+   if (P.mode === "float") { const T = t % 7, lv = 180 - 100 * Math.min(1, T / 4.5), shut = T >= 4.5;
+     band(c, 50, 24, 260, 166, ["#eef1f4", "#cfd6dc"]); c.fillStyle = "#f8fafb"; c.fillRect(60, 30, 240, 152); waterFill(c, 60, lv, 240, 182 - lv);
+     band(c, 86, 60, 10, 122, MAT.alum, false); band(c, 80, 50, 22, 14, ["#3d6ea8", "#24507f"]);
+     if (!shut) { c.save(); c.setLineDash([4, 4]); c.lineDashOffset = -t * 40; ln(c, 108, 58, 116, lv, "#5aa9e6", 3); c.restore(); }
+     const bx = 230, by = lv - 6; ln(c, 98, 56, bx, by, "#7d858d", 4); circ(c, bx, by, 16, "#e8eef3", "#8d959e", 2);
+     ln(c, 60, 80, 300, 80, COL.muted, 1); txt(c, "full line", 290, 76, COL.muted, 10, "right");
+     txt(c, shut ? "valve SHUT ✓" : "filling…", 180, 18, shut ? COL.ok : COL.fg, 13); return; }
+   const T = t % 8, f = Math.min(1, T / 6.5), lv = 52 + 50 * f;
+   band(c, 26, 120, 10, 70, MAT.steel, false); band(c, 120, 120, 10, 70, MAT.steel, false);
+   c.fillStyle = "rgba(200,215,228,.25)"; c.fillRect(20, 40, 116, 80); waterFill(c, 22, lv, 112, 118 - lv); steelWall(c, [[20, 36], [20, 120], [136, 120], [136, 36]], 4);
+   band(c, 0, 190, 360, 10, ["#9aa0a6", "#7b8188"]);
+   c.fillStyle = "rgba(200,215,228,.3)"; c.beginPath(); c.moveTo(232, 140); c.lineTo(302, 140); c.lineTo(296, 190); c.lineTo(238, 190); c.fill(); waterFill(c, 238, 188 - 40 * f, 58, 40 * f); steelWall(c, [[232, 138], [238, 190], [296, 190], [302, 138]], 3);
+   c.strokeStyle = "#2f6b3a"; c.lineWidth = 8; c.beginPath(); c.moveTo(110, 112); c.lineTo(110, 30); c.quadraticCurveTo(150, 4, 180, 34); c.lineTo(262, 150); c.stroke();
+   if (lv < 110) { c.strokeStyle = "#7cc4f2"; c.lineWidth = 3; c.setLineDash([6, 6]); c.lineDashOffset = -t * 40; c.stroke(); c.setLineDash([]); }
+   c.save(); c.setLineDash([4, 4]); ln(c, 136, lv, 340, lv, COL.accent, 1.5); c.restore(); txt(c, "water level", 330, lv - 6, COL.accent, 11, "right"); txt(c, "outlet is lower → flows", 300, 128, COL.ok, 12, "right"); } },
+ float: { cap: P => P.mode === "ship" ? "A solid steel ball pushes aside only a little water and sinks. The same steel shaped into a hollow hull pushes aside lots of water, and that water holds it up."
+     : "Salt water is heavier than fresh water, so it pushes up harder: the same block floats higher in salt water.",
+  draw(c, t, dt, S, P) { const tank = (x, col) => { c.fillStyle = "rgba(200,215,228,.25)"; c.fillRect(x, 50, 140, 130); const g = c.createLinearGradient(0, 90, 0, 180); g.addColorStop(0, col[0]); g.addColorStop(1, col[1]); c.fillStyle = g; c.fillRect(x, 90, 140, 90); ln(c, x, 91, x + 140, 91, "rgba(255,255,255,.6)", 1.5); steelWall(c, [[x, 46], [x, 180], [x + 140, 180], [x + 140, 46]], 4); };
+   tank(30, ["rgba(120,190,240,.85)", "rgba(40,110,190,.9)"]); tank(190, ["rgba(110,200,205,.85)", "rgba(30,120,140,.9)"]); const bob = Math.sin(t * 2) * 1.5;
+   if (P.mode === "ship") { const f = Math.min(1, (t % 5) / 2.5), by = 82 + 88 * f * f; const g = c.createRadialGradient(95, by - 5, 2, 100, by, 14); g.addColorStop(0, "#e6eaee"); g.addColorStop(1, "#4f565e"); circ(c, 100, by, 12, g);
+     c.fillStyle = "#7d858d"; c.beginPath(); c.moveTo(220, 78 + bob); c.lineTo(300, 78 + bob); c.lineTo(286, 102 + bob); c.lineTo(234, 102 + bob); c.closePath(); c.fill(); c.strokeStyle = "#3b4046"; c.lineWidth = 2; c.stroke();
+     txt(c, "solid ball: sinks", 100, 30, COL.bad, 12); txt(c, "hollow hull: floats", 260, 30, COL.ok, 12); return; }
+   [[100, 64, "fresh water", 12], [260, 50, "salt water", 22]].forEach(([x, sub, l, above]) => { const top = 91 - above + bob; band(c, x - 34, top, 68, 36, MAT.wood); c.strokeStyle = "#4a2d14"; c.lineWidth = 1.5; c.strokeRect(x - 34, top, 68, 36); txt(c, l, x, 30, COL.fg, 12); txt(c, above > 15 ? "floats higher" : "sits deeper", x, 196, above > 15 ? COL.ok : COL.muted, 12); }); } }
 };
 
 let raf = null;
@@ -1102,7 +1339,57 @@ const EMPH = [
  "Why might it tip",
  "you lean left",
  "more likely to roll over",
- "the heaviest items"
+ "the heaviest items",
+ "exact middle|each one carry",
+ "closer to person A|Who carries more",
+ "2 feet from person A|person B carry",
+ "much stronger|Where should the crate hang",
+ "Person A carries 90 lb|How far from A",
+ "bend the least",
+ "sag the most",
+ "bend the most",
+ "most rigid",
+ "LEAST tension",
+ "pull a clothesline perfectly straight",
+ "both go straight up|each rope hold",
+ "near the edge|flies off first",
+ "string breaks|Which way does the ball go",
+ "Who is moving faster",
+ "same height at the same time|which hits the ground first",
+ "dropped|thrown straight out sideways|Which hits the ground first",
+ "stops suddenly",
+ "very fast|barely move",
+ "easiest way to move",
+ "wide face|narrow edge",
+ "one full turn of the cam",
+ "crankshaft and connecting rod",
+ "two bumps|3 full turns",
+ "1 inch|10 lb|30 lb",
+ "end to end|total stretch",
+ "side by side",
+ "turns clockwise|Which way does the rack move",
+ "Which way does the fifth one turn",
+ "15-tooth|90 rpm|45-tooth gear turn",
+ "very heavy load|small gear should drive",
+ "40 teeth|10|One full pedal turn",
+ "3 rope segments|How hard",
+ "2 rope segments|3 feet|How much rope",
+ "outlet end|must be",
+ "shuts the water off",
+ "1 square inch|10 square inches|20 lb|How much can the big piston lift",
+ "Where does it float higher",
+ "sinks|floats",
+ "sag more on hot summer days",
+ "higher than it did that morning",
+ "glow brightest",
+ "3 feet left|4 feet right|What happens",
+ "1 foot from the wheel|4 feet from the axle|how hard do you lift",
+ "where should you put the nut",
+ "Raising the load high while turning",
+ "tall, thin|short, wide",
+ "16-foot ramp|4-foot|how much push",
+ "spinning motion into a straight, sliding motion",
+ "how does the water get out"
 ];
 let assisted = (() => { try { return localStorage.getItem("mat-assist") === "1"; } catch { return false; } })();
 function emph(text) {
