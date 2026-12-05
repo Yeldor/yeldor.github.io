@@ -110,6 +110,20 @@ mark.hl { background: var(--hl); color: var(--hl-ink); border-radius: 4px; paddi
 .diffbtn.d-easy[aria-checked="true"], .diffbtn.d-easy[aria-pressed="true"] { background: #2e8b57; border-color: #2e8b57; color: #fff; }
 .diffbtn.d-medium[aria-checked="true"], .diffbtn.d-medium[aria-pressed="true"] { background: #c98a12; border-color: #c98a12; color: #fff; }
 .diffbtn.d-hard[aria-checked="true"], .diffbtn.d-hard[aria-pressed="true"] { background: #c0392b; border-color: #c0392b; color: #fff; }
+.tsearch { font: inherit; width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); }
+.tsearch:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.tlist { display: grid; gap: 10px; }
+.term { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; min-width: 0; }
+.term.open { border-color: var(--accent); }
+.term h3 { font-family: var(--display); font-size: 1.15rem; margin: 0; }
+.term .thead { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.term p { margin: 0; }
+.term .plain { font-size: 1.02rem; }
+.term .like { color: var(--muted); }
+.term .like strong { color: var(--fg); font-family: var(--display); }
+.tlinks { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
+.tlinks span { font-family: var(--display); font-weight: 700; font-size: 0.8rem; color: var(--muted); }
+.tlink { font: inherit; font-size: 0.85rem; padding: 3px 10px; border-radius: 999px; border: 1.5px dashed var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
 .tabs { display: flex; gap: 4px; border-bottom: 1.5px solid var(--line); }
 .tab { font-family: var(--display); font-weight: 700; font-size: 0.95rem; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1.5px; padding: 8px 14px; color: var(--muted); cursor: pointer; }
 .tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
@@ -130,12 +144,12 @@ h2 { font-family: var(--display); font-size: 1.15rem; margin: 0; }
   <header>
     <div>
       <h1>Mechanical Aptitude Practice Test</h1>
-      <p class="sub">100 questions on gears, levers, mirrors, fluids, heat and electricity. Take a test of any length or study them as flashcards.</p>
+      <p class="sub">100 questions on gears, levers, mirrors, fluids, heat and electricity. Take a test of any length, study them as flashcards, or look up the terms.</p>
       <p class="updated" id="updated"><span aria-hidden="true">✓</span> Last updated <time id="updated-date" datetime="2026-12-04">Dec 4, 2026</time></p>
     </div>
     <div class="meta" id="timer">00:00</div>
   </header>
-  <nav class="tabs" aria-label="Mode"><button class="tab" data-tab="test" aria-selected="true">Practice test</button><button class="tab" data-tab="cards" aria-selected="false">Flashcards</button></nav>
+  <nav class="tabs" aria-label="Mode"><button class="tab" data-tab="test" aria-selected="true">Practice test</button><button class="tab" data-tab="cards" aria-selected="false">Flashcards</button><button class="tab" data-tab="terms" aria-selected="false">WTF Terms</button></nav>
   <div class="assist"><button class="switch" id="assist" role="switch" aria-checked="false" aria-labelledby="assist-lbl"></button><span id="assist-lbl"><strong>Assisted mode</strong></span><span class="hint">Flashes the words that tell you what the question is really asking.</span></div>
   <div class="bar"><i id="prog" style="width:0%"></i></div>
   <main id="app"></main>
@@ -730,6 +744,118 @@ function startAnim(canvas, key, P = {}) {
 function stopAnim() { if (raf) cancelAnimationFrame(raf); raf = null; }
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", readColors);
 
+const TERMS = [
+ {t:"Fulcrum", c:"Levers", k:"balance", plain:"The fixed point a bar pivots on.", like:"The middle post of a seesaw. Also the rock you wedge under a pry bar."},
+ {t:"Lever", c:"Levers", k:"lever", plain:"A stiff bar that pivots on a fulcrum to move something heavy with less force.", like:"A crowbar, a bottle opener, a wheelbarrow, scissors."},
+ {t:"Load", c:"Levers", k:"lever", plain:"The thing you're trying to lift or move. Its weight is the resistance.", like:"The rock under the crowbar, or the kid on the other end of the seesaw."},
+ {t:"Effort", c:"Levers", k:"lever", plain:"The push or pull you put in.", like:"Your hands pushing down on the crowbar."},
+ {t:"Torque", c:"Levers", k:"wrench", plain:"Turning force. Push × distance from the pivot.", like:"Why a long wrench breaks a stuck bolt loose and a short one doesn't."},
+ {t:"Mechanical advantage", c:"Levers", k:"pulley", plain:"How many times a machine multiplies your force. You always pay it back in distance.", like:"4 ropes on a pulley = 4× advantage: pull 25 lb to lift 100 lb, but pull 4 ft of rope per foot of lift."},
+ {t:"Balance point (equilibrium)", c:"Levers", k:"balance", plain:"When both sides of a lever have the same weight × distance, nothing moves.", like:"A heavy adult close to the middle balancing a light kid far out."},
+ {t:"Gear", c:"Gears", k:"gears", plain:"A wheel with teeth that grips another toothed wheel to pass turning motion along.", like:"The toothed wheels inside a drill, a clock or a bike's back wheel."},
+ {t:"Teeth", c:"Gears", k:"ratio", plain:"The bumps around a gear's edge. Counting them tells you speed: more teeth = slower turning.", like:"A 30-tooth gear turns once for every 3 turns of a 10-tooth gear."},
+ {t:"Mesh / meshing", c:"Gears", k:"gears", plain:"When two gears' teeth lock together. Meshing gears always turn opposite ways.", like:"Two hands rubbing together: one goes up while the other goes down."},
+ {t:"Gear ratio", c:"Gears", k:"ratio", plain:"Teeth on the driven gear ÷ teeth on the driving gear. Tells you how much slower (and stronger) the output is.", like:"Low gear on a bike: pedals spin a lot, wheel turns slow, hills get easy."},
+ {t:"Driver / driven", c:"Gears", k:"ratio", plain:"The driver is the gear (or pulley) the motor turns. The driven one gets turned by it.", like:"Your bike pedals are the driver; the back wheel is driven."},
+ {t:"Idler gear", c:"Gears", k:"gears", p:{mode:"idler"}, plain:"A gear placed between two others just to flip the direction back.", like:"A middleman who passes the message along without changing it, except it reverses the turn."},
+ {t:"Shaft", c:"Gears", k:"gears", p:{mode:"shaft"}, plain:"The rod a gear or pulley is locked onto. Everything on one shaft spins together.", like:"The axle running through a wheel."},
+ {t:"Worm gear", c:"Gears", k:"ratio", p:{worm:true,b:30}, plain:"A screw-shaped gear that turns a toothed wheel very slowly with huge force.", like:"The tuning pegs on a guitar, or a gate opener."},
+ {t:"RPM", c:"Gears", k:"belt", p:{d1:2,d2:6,rpm:1500}, plain:"Revolutions per minute: how many full turns something makes in one minute.", like:"A blower spinning at 500 rpm turns all the way around 500 times a minute."},
+ {t:"Clockwise / counterclockwise", c:"Gears", k:"gears", plain:"Clockwise turns the same way as clock hands (↻). Counterclockwise is the other way (↺).", like:"Tightening a screw is clockwise: \"righty tighty, lefty loosey.\""},
+ {t:"Pulley", c:"Pulleys", k:"pulley", p:{load:100,n:1}, plain:"A wheel with a groove that a rope or belt runs over.", like:"The wheel at the top of a flagpole."},
+ {t:"Fixed pulley", c:"Pulleys", k:"pulley", p:{load:100,n:1}, plain:"A pulley bolted in place. It only changes the direction you pull. No force saved.", like:"A flagpole pulley: pull down, flag goes up, same effort."},
+ {t:"Movable pulley", c:"Pulleys", k:"pulley", p:{load:100,n:2}, plain:"A pulley that rides up with the load. Two rope segments share the weight, so you pull half.", like:"Hanging a heavy bag from a pulley on a rope, then pulling one end up."},
+ {t:"Block and tackle", c:"Pulleys", k:"pulley", p:{load:200,n:4}, plain:"Two sets of pulleys with rope wound between them. More ropes holding the load = less pull needed.", like:"What riggers and sailors use to hoist heavy things by hand."},
+ {t:"Rope segments (supporting ropes)", c:"Pulleys", k:"pulley", p:{load:200,n:4}, plain:"The pieces of rope actually holding up the load. Divide the weight by this number to get your pull.", like:"Four friends each holding a corner of a table: each carries a quarter."},
+ {t:"Belt drive", c:"Pulleys", k:"belt", p:{d1:2,d2:6,rpm:1500}, plain:"A rubber belt looped around two pulleys so one turns the other.", like:"The belt between a furnace motor and blower, or a car's serpentine belt."},
+ {t:"Sheave", c:"Pulleys", k:"belt", p:{mode:"grow",d2:6,rpm:1500}, plain:"Another word for a pulley wheel, especially the grooved one on a motor shaft.", like:"An adjustable motor sheave lets you change blower speed in an HVAC unit."},
+ {t:"Diameter", c:"Pulleys", k:"wheels", plain:"The distance straight across a circle through the middle.", like:"A 2-foot wheel is 2 feet across."},
+ {t:"Circumference", c:"Pulleys", k:"wheels", plain:"The distance around the edge of a circle. About 3.14 × the diameter.", like:"How far a wheel rolls in one full turn."},
+ {t:"Inclined plane", c:"Ramps", k:"ramp", plain:"A ramp. A slope that lets you raise something with less force by pushing it farther.", like:"A loading ramp, a wheelchair ramp, a road up a hill."},
+ {t:"Wedge", c:"Ramps", k:"ramp", plain:"Two ramps back to back that split or lift things apart.", like:"An axe head, a doorstop, a knife edge."},
+ {t:"Screw threads", c:"Ramps", k:"ramp", plain:"A ramp wrapped around a post. More threads per inch = gentler ramp = easier but more turns.", like:"A jar lid or a bolt: you turn it a lot to move it a little."},
+ {t:"Center of gravity", c:"Balance", k:"stable", plain:"The one point where an object's weight acts, like all its weight is packed into that spot.", like:"The balance point when you hold a broom on one finger."},
+ {t:"Base of support", c:"Balance", k:"stable", plain:"The area under an object that's touching the ground. Wider = harder to tip.", like:"Standing with your feet apart on a moving bus."},
+ {t:"Stability", c:"Balance", k:"stable", plain:"How hard something is to tip over. Low and wide = stable. Tall and narrow = tippy.", like:"A dresser vs. a tall bookshelf."},
+ {t:"Reflection", c:"Light", k:"reflect", p:{angle:30}, plain:"Light bouncing off a surface.", like:"Seeing yourself in a mirror or a shiny car door."},
+ {t:"Angle of incidence / reflection", c:"Light", k:"reflect", p:{angle:30}, plain:"The angle light hits at, and the angle it bounces off at. They are always equal.", like:"A pool ball banking off the rail at the same angle it came in."},
+ {t:"Normal (the dashed line)", c:"Light", k:"reflect", p:{angle:50}, plain:"An imaginary line sticking straight out of a mirror at 90°. Angles are measured from it.", like:"A flagpole standing straight up from a mirror lying on the ground."},
+ {t:"Convex", c:"Light", k:"curved", plain:"Curved outward, bulging toward you. Makes things look smaller but shows a wider view.", like:"A car's passenger side mirror, or a store security mirror."},
+ {t:"Concave", c:"Light", k:"curved", plain:"Curved inward, like a cave. Makes close things look bigger and focuses light.", like:"A makeup or shaving mirror, a flashlight reflector, the inside of a spoon."},
+ {t:"Refraction", c:"Light", k:"refract", plain:"Light bending when it passes from one material into another, like air into water.", like:"A straw that looks broken in a glass of water."},
+ {t:"Periscope", c:"Light", k:"reflect", p:{mode:"periscope"}, plain:"A tube with two angled mirrors that lets you see over or around things.", like:"What submarines use to look above the water."},
+ {t:"Pressure", c:"Fluids & Air", k:"tank", plain:"How hard something pushes on each bit of area.", like:"Why water sprays harder from the bottom of a bucket with holes."},
+ {t:"PSI", c:"Fluids & Air", k:"gas", plain:"Pounds per square inch, the usual unit for pressure.", like:"Car tires are about 35 psi. Refrigerant gauges read in psi too."},
+ {t:"Hydraulic", c:"Fluids & Air", k:"hydraulic", p:{ratio:30,force:100,load:3000}, plain:"Using a trapped liquid (usually oil) to pass force from one piston to another.", like:"A car jack, a shop lift, a barber chair, brakes."},
+ {t:"Piston", c:"Fluids & Air", k:"hydraulic", p:{ratio:5,push:10}, plain:"A solid plug that slides inside a cylinder, pushing on (or getting pushed by) fluid.", like:"The part you pump down on a bike pump."},
+ {t:"Water level (communicating vessels)", c:"Fluids & Air", k:"utube", plain:"Connected containers of water always settle at the same height.", like:"A teapot spout matching the pot, or a builder's clear water hose."},
+ {t:"Flow rate", c:"Fluids & Air", k:"flow", plain:"How much liquid or air passes a point per minute.", like:"Gallons per minute out of a faucet."},
+ {t:"CFM", c:"Fluids & Air", k:"ducts", plain:"Cubic feet per minute: how much air a fan or duct actually moves. More CFM = more air, not faster air.", like:"A big duct moves more CFM than a small one, even though the small one blows harder."},
+ {t:"Static pressure", c:"Fluids & Air", k:"ducts", plain:"The resistance air pushes against in ducts and filters. Small ducts and dirty filters raise it.", like:"Blowing through a coffee stirrer vs. a big straw."},
+ {t:"Duct", c:"Fluids & Air", k:"airflow", plain:"The metal tubes that carry air from the furnace or AC to the rooms.", like:"The air highways hidden in your walls and ceiling."},
+ {t:"Conduction", c:"Heat", k:"conduct", plain:"Heat moving through a solid by touch, from the hot part to the cold part.", like:"A metal spoon getting hot in a pot of soup."},
+ {t:"Convection", c:"Heat", k:"convect", plain:"Heat moving by air or water flowing: warm rises, cool sinks.", like:"The upstairs being hotter than the basement."},
+ {t:"Radiation (radiant heat)", c:"Heat", k:"radiate", plain:"Heat traveling as invisible waves, no air needed.", like:"Feeling the sun or a campfire on your face from a distance."},
+ {t:"Conductor (heat)", c:"Heat", k:"conduct", plain:"A material heat moves through easily. Metals, especially copper.", like:"A cast iron pan handle that gets too hot to hold."},
+ {t:"Insulator / insulation", c:"Heat", k:"conduct", plain:"A material that slows heat (or electricity) down. Wood, foam, plastic, rubber, fiberglass.", like:"The foam sleeve on an AC line set, or the pink stuff in your attic."},
+ {t:"Thermal expansion", c:"Heat", k:"expand", plain:"Most materials get slightly bigger when hot and shrink when cold.", like:"A stuck jar lid loosening under hot water. Power lines sagging in summer."},
+ {t:"Evaporation", c:"Heat", k:"evap", plain:"Liquid turning into vapor. It soaks up heat while it does it, which cools whatever it leaves.", like:"Sweat drying on your skin and cooling you off."},
+ {t:"Refrigerant", c:"HVAC", k:"gas", plain:"The special fluid in an AC that boils at low temperatures to carry heat out of the house.", like:"R-410A, in the pink cylinders."},
+ {t:"Evaporator coil", c:"HVAC", k:"evap", plain:"The indoor coil where refrigerant boils and pulls heat out of the house air.", like:"The cold, sweaty coil above the furnace."},
+ {t:"Condenser", c:"HVAC", k:"pulley", p:{load:150,n:3,label:"condenser"}, plain:"The outdoor AC unit. It dumps the heat taken from inside into the outside air.", like:"The big metal box with a fan on top beside the house."},
+ {t:"Suction line", c:"HVAC", k:"conduct", plain:"The bigger, cold copper line carrying refrigerant vapor back to the outdoor unit. Always insulated.", like:"The fat, foam-wrapped pipe going out to the condenser."},
+ {t:"Blower", c:"HVAC", k:"airflow", plain:"The fan inside the furnace or air handler that pushes air through the ducts.", like:"A squirrel-cage fan, often driven by a belt."},
+ {t:"Air filter", c:"HVAC", k:"airflow", plain:"A pleated screen that catches dust before air reaches the blower and coil.", like:"The thing you're supposed to change every 1 to 3 months."},
+ {t:"Circuit", c:"Electricity", k:"circuit", p:{mode:"switch"}, plain:"A complete loop electricity can flow around: power source, wire, device, back again.", like:"A racetrack. Break it anywhere and the cars stop."},
+ {t:"Series circuit", c:"Electricity", k:"circuit", p:{mode:"series"}, plain:"Everything on one single path. One break stops it all.", like:"Old holiday lights where one dead bulb kills the whole string."},
+ {t:"Parallel circuit", c:"Electricity", k:"circuit", p:{mode:"parallel"}, plain:"Each device has its own path. One can fail and the others keep going.", like:"House wiring: a dead lamp doesn't turn off the fridge."},
+ {t:"Open circuit", c:"Electricity", k:"circuit", p:{mode:"switch"}, plain:"A circuit with a gap in it. No current flows. Confusingly, this means OFF.", like:"An open drawbridge: nothing can cross."},
+ {t:"Closed circuit", c:"Electricity", k:"circuit", p:{mode:"switch"}, plain:"A complete loop with no gaps. Current flows. This means ON.", like:"A closed drawbridge: traffic flows."},
+ {t:"Voltage (volts)", c:"Electricity", k:"circuit", p:{mode:"battery"}, plain:"The push behind electricity.", like:"Water pressure in a hose. More volts = harder push."},
+ {t:"Current (amps)", c:"Electricity", k:"circuit", p:{mode:"fuse"}, plain:"How much electricity is flowing.", like:"How much water is flowing through the hose."},
+ {t:"Fuse / circuit breaker", c:"Electricity", k:"circuit", p:{mode:"fuse"}, plain:"A safety device that cuts power if too much current flows, before wires overheat.", like:"The switches in your breaker panel that trip when you run too much at once."},
+ {t:"Conductor (electrical)", c:"Electricity", k:"circuit", p:{mode:"battery"}, plain:"A material electricity flows through easily. Copper and aluminum wire.", like:"The copper inside an extension cord."}
+];
+
+/* ---------- WTF Terms glossary ---------- */
+const TCATS = [...new Set(TERMS.map(x => x.c))];
+let tq = { q: "", cat: "All", open: -1 };
+const termKey = x => x.t.toLowerCase().split(/ \/| \(/)[0].trim();
+const STOP = new Set(["load", "effort", "gear", "teeth", "pulley", "pressure", "duct", "circuit", "shaft", "diameter", "reflection", "driver", "lever", "conductor (heat)", "conductor (electrical)", "blower", "air filter", "condenser"]);
+function termsIn(q) { const text = (q.q + " " + q.w + " " + (q.m || "")).toLowerCase(), out = [];
+  TERMS.forEach((x, i) => { const k = termKey(x); if (!STOP.has(k) && k.length > 3 && new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(text)) out.push(i); });
+  return out.slice(0, 4); }
+function termLinks(q) { const ids = termsIn(q); if (!ids.length) return "";
+  return `<p class="tlinks"><span>WTF does that mean?</span> ${ids.map(i => `<button class="tlink" data-term="${i}">${TERMS[i].t}</button>`).join("")}</p>`; }
+function bindTermLinks() { document.querySelectorAll("[data-term]").forEach(b => b.onclick = () => { const i = +b.dataset.term; tq = { q: "", cat: "All", open: i }; setTab("terms"); setTimeout(() => document.getElementById("term-" + i)?.scrollIntoView({ block: "center" }), 60); }); }
+function renderTerms() {
+  app().innerHTML = `
+  <section class="sheet">
+    <h2>WTF terms</h2>
+    <p class="meta" style="margin:0">The words these tests assume you already know, in plain English. Tap "Show me" to see it move.</p>
+    <input class="tsearch" id="term-q" type="search" placeholder="Search a word, like fulcrum or CFM" value="${tq.q.replace(/"/g, "&quot;")}" autocomplete="off">
+    <div class="chips" aria-label="Topic">${["All", ...TCATS].map(c => `<button class="chipbtn" id="tcat-${c.replace(/\W/g, "")}" aria-pressed="${tq.cat === c}" data-tc="${c}">${c}</button>`).join("")}</div>
+  </section>
+  <div class="tlist" id="tlist"></div>`;
+  const inp = document.getElementById("term-q"); inp.oninput = () => { tq.q = inp.value; tq.open = -1; drawTerms(); };
+  document.querySelectorAll("[data-tc]").forEach(b => b.onclick = () => { tq.cat = b.dataset.tc; tq.open = -1; document.querySelectorAll("[data-tc]").forEach(x => x.setAttribute("aria-pressed", x === b)); drawTerms(); });
+  drawTerms();
+}
+function drawTerms() { stopAnim(); const q = tq.q.trim().toLowerCase();
+  const ids = TERMS.map((_, i) => i).filter(i => { const x = TERMS[i]; return (tq.cat === "All" || x.c === tq.cat) && (!q || (x.t + " " + x.plain + " " + x.like).toLowerCase().includes(q)); });
+  const el = document.getElementById("tlist");
+  el.innerHTML = ids.length ? ids.map(i => { const x = TERMS[i], open = tq.open === i; return `
+    <article class="term ${open ? "open" : ""}" id="term-${i}">
+      <div class="thead"><h3>${x.t}</h3><span class="chip">${x.c}</span></div>
+      <p class="plain">${x.plain}</p>
+      <p class="like"><strong>Think of it like:</strong> ${x.like}</p>
+      ${x.k ? `<button class="btn small" data-show="${i}">${open ? "Hide" : "Show me"}</button>` : ""}
+      ${open ? irlBlock({ k: x.k, p: x.p }, "tcv") : ""}
+    </article>`; }).join("") : `<p class="meta">No terms match "${tq.q}". Try a shorter word.</p>`;
+  el.querySelectorAll("[data-show]").forEach(b => b.onclick = () => { const i = +b.dataset.show; tq.open = tq.open === i ? -1 : i; drawTerms(); if (tq.open === i) document.getElementById("term-" + i).scrollIntoView({ block: "nearest" }); });
+  const cv = document.getElementById("tcv"); if (cv) { const x = TERMS[tq.open]; startAnim(cv, x.k, x.p || {}); }
+}
+
 /* ---------- app logic: setup, test, results, flashcards ---------- */
 const L = "ABCD", SIZES = [1, 5, 10, 25, 75, 100], CATS = [...new Set(BANK.map(q => q.c))];
 const store = { get() { try { return JSON.parse(localStorage.getItem("mat-seen") || "[]"); } catch { return []; } },
@@ -743,13 +869,13 @@ const dLabel = d => ({ easy: "Easy", medium: "Medium", hard: "Hard" })[d];
 let fc = { cat: "All", diff: "All", list: BANK.map((_, i) => i), i: 0, flipped: false };
 
 function fmt(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
-function updTimer() { const el = document.getElementById("timer"); if (!state || mode === "cards" || mode === "setup") { el.textContent = ""; return; }
+function updTimer() { const el = document.getElementById("timer"); if (!state || (mode !== "test" && mode !== "results")) { el.textContent = ""; return; }
   el.textContent = fmt(state.done ? state.time : Math.floor((Date.now() - state.start) / 1000)); }
 function capOf(q) { const A = ANIM[q.k]; return typeof A.cap === "function" ? A.cap(q.p || {}) : A.cap; }
 function irlBlock(q, id) { const cap = capOf(q); return `<div class="irl"><p class="lbl">How this works in real life</p><canvas id="${id}" role="img" aria-label="${cap}"></canvas><p class="cap">${cap}</p></div>`; }
 
-function setTab(m) { mode = m; document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", (b.dataset.tab === "cards") === (m === "cards"))); render(); window.scrollTo(0, 0); }
-document.querySelectorAll(".tab").forEach(b => b.onclick = () => setTab(b.dataset.tab === "cards" ? "cards" : (state && !state.done ? "test" : state && state.done ? "results" : "setup")));
+function setTab(m) { mode = m; const tab = m === "cards" || m === "terms" ? m : "test"; document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab)); render(); window.scrollTo(0, 0); }
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => setTab(b.dataset.tab !== "test" ? b.dataset.tab : (state && !state.done ? "test" : state && state.done ? "results" : "setup")));
 
 function startTest() {
   const pool = poolOf(diff), n = Math.min(size, pool.length); let seen = store.get();
@@ -764,7 +890,7 @@ function render() {
   const bar = document.getElementById("prog");
   if (mode === "test" || mode === "results") { const n = state.qs.length, done = state.ans.filter(x => x !== null).length; bar.style.width = (state.done ? 100 : done / n * 100) + "%"; }
   else if (mode === "cards") bar.style.width = ((fc.i + 1) / fc.list.length * 100) + "%"; else bar.style.width = "0%";
-  ({ setup: renderSetup, test: renderQ, results: renderResults, cards: renderCards })[mode](); applyEnter();
+  ({ setup: renderSetup, test: renderQ, results: renderResults, cards: renderCards, terms: renderTerms })[mode](); applyEnter(); bindTermLinks();
 }
 
 function renderSetup() {
@@ -795,6 +921,7 @@ function renderQ() {
       <p class="verdict">${ok ? "Correct" : "Wrong"}</p>
       ${ok ? "" : `<p>The right answer is <strong>${L[q.order.indexOf(q.a)]}. ${q.o[q.a]}</strong></p>`}
       <p>${q.w}</p>
+      ${termLinks(q)}
       <p class="trap"><strong>Why people get this wrong:</strong> ${q.m}</p>
       ${ok && !state.showIrl ? `<button class="btn small" id="showirl">See it in real life</button>` : irlBlock(q, "cv")}
     </div>`;
@@ -855,7 +982,7 @@ function renderCards() {
     <div class="qhead"><span class="num">Card ${fc.i + 1} of ${fc.list.length}</span><span class="chip">${q.c}</span><span class="chip lvl d-${q.d}">${dLabel(q.d)}</span><span class="side">${fc.flipped ? "Answer" : "Question"}</span></div>
     <p class="qtext">${emph(q.q)}</p>
     ${q.fig ? `<div class="fig">${FIG[q.fig]}</div>` : ""}
-    ${fc.flipped ? `<div class="fb" aria-live="polite"><p class="verdict">${q.o[q.a]}</p><p>${q.w}</p><p class="trap"><strong>Why people get this wrong:</strong> ${q.m}</p>${irlBlock(q, "cv")}</div>`
+    ${fc.flipped ? `<div class="fb" aria-live="polite"><p class="verdict">${q.o[q.a]}</p><p>${q.w}</p><p class="trap"><strong>Why people get this wrong:</strong> ${q.m}</p>${termLinks(q)}${irlBlock(q, "cv")}</div>`
       : ""}
     <button class="btn ${fc.flipped ? "" : "primary"}" id="flip">${fc.flipped ? "Show question side" : "Flip to see answer"}</button>
     <div class="nav"><button class="btn" id="prev" ${fc.i === 0 ? "disabled" : ""}>← Previous</button><button class="btn" id="shuf">Shuffle</button><button class="btn" id="nxt" ${fc.i === fc.list.length - 1 ? "disabled" : ""}>Next →</button></div>
