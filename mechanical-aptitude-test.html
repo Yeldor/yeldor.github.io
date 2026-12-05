@@ -102,6 +102,8 @@ mark.hl { background: var(--hl); color: var(--hl-ink); border-radius: 4px; paddi
 @media (prefers-reduced-motion: reduce) { mark.hl { animation: none; } }
 .updated { margin: 6px 0 0; display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.8rem; color: var(--ok); }
 .updated span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ok); color: var(--sheet); font-size: 0.7rem; }
+.trap { margin: 0; padding: 8px 12px; border-left: 4px solid var(--hl); background: color-mix(in srgb, var(--hl) 14%, var(--sheet)); color: var(--fg); border-radius: 0 6px 6px 0; }
+.trap strong { font-family: var(--display); }
 .tabs { display: flex; gap: 4px; border-bottom: 1.5px solid var(--line); }
 .tab { font-family: var(--display); font-weight: 700; font-size: 0.95rem; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1.5px; padding: 8px 14px; color: var(--muted); cursor: pointer; }
 .tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
@@ -160,115 +162,115 @@ const FIG = {
 /* ---------- 100-question bank. k = real-life animation ---------- */
 const BANK = [
  // Gears
- {c:"Gears",k:"gears",p:{n:3},fig:"gears3",q:"Gear A turns clockwise. Which way does gear C turn?",o:["Clockwise","Counterclockwise","It does not turn","Back and forth"],a:0,w:"Meshing gears alternate direction. A is clockwise, B is counterclockwise, so C is clockwise again."},
- {c:"Gears",k:"gears",p:{n:4},q:"Four gears are meshed in a straight row. The first turns clockwise. Which way does the fourth turn?",o:["Counterclockwise","Clockwise","It does not turn","Same as the second gear's opposite"],a:0,w:"Each gear flips direction: 1 clockwise, 2 counter, 3 clockwise, 4 counterclockwise. Odd-numbered gears match the first, even-numbered ones are opposite."},
- {c:"Gears",k:"ratio",p:{a:10,b:30,turns:3},q:"Gear A has 10 teeth and meshes with gear B, which has 30 teeth. If A makes 3 full turns, how many turns does B make?",o:["1","3","9","10"],a:0,w:"A moves 3 × 10 = 30 teeth. B has 30 teeth, so it makes 1 turn. The bigger gear turns slower."},
- {c:"Gears",k:"ratio",p:{a:20,b:40,rpm:100},q:"A 20-tooth gear turning at 100 rpm drives a 40-tooth gear. How fast does the 40-tooth gear turn?",o:["50 rpm","100 rpm","200 rpm","400 rpm"],a:0,w:"Twice the teeth means half the speed: 100 × 20 ÷ 40 = 50 rpm."},
- {c:"Gears",k:"ratio",p:{a:40,b:10,turns:1},q:"A 40-tooth gear drives a 10-tooth gear. The big gear makes 1 turn. How many turns does the small gear make?",o:["4","1","10","1/4"],a:0,w:"40 teeth pass the small gear, which has 10 teeth, so it turns 40 ÷ 10 = 4 times."},
- {c:"Gears",k:"gears",p:{mode:"shaft"},q:"Two gears are fixed on the same shaft. If one turns clockwise at 60 rpm, the other:",o:["Turns clockwise at 60 rpm","Turns counterclockwise at 60 rpm","Turns clockwise at 120 rpm","Does not turn"],a:0,w:"Parts locked on one shaft spin together: same direction, same speed, no matter their size."},
- {c:"Gears",k:"ratio",p:{a:12,b:36},q:"A small gear drives a large gear. Compared to the small gear, the large gear turns:",o:["Slower, with more turning force","Faster, with more turning force","Slower, with less turning force","Faster, with less turning force"],a:0,w:"You trade speed for force. That's how a winch or a drill's low gear gets its power."},
- {c:"Gears",k:"gears",p:{mode:"idler"},q:"A small 'idler' gear is placed between a driving gear and a driven gear. What does it do?",o:["Makes the driven gear turn the same way as the driver","Doubles the speed","Stops the gears","Makes the driven gear turn the opposite way"],a:0,w:"Without the idler the two gears turn opposite ways. With one gear between them, the last gear turns the same way as the first."},
- {c:"Gears",k:"gears",p:{mode:"triangle"},q:"Three gears all mesh with each other in a triangle. What happens when you try to turn one?",o:["They lock up and won't turn","They all turn clockwise","They all turn counterclockwise","Only two of them turn"],a:0,w:"Each pair has to turn opposite ways. In a loop of three that's impossible, so they jam."},
- {c:"Gears",k:"ratio",p:{worm:true,b:30},q:"A single-thread worm drives a 30-tooth wheel. How many turns of the worm make the wheel turn once?",o:["30","1","3","15"],a:0,w:"Each worm turn advances the wheel one tooth, so 30 turns for one full wheel turn. Worm gears give a huge speed reduction."},
+ {c:"Gears",k:"gears",p:{n:3},fig:"gears3",q:"Gear A turns clockwise. Which way does gear C turn?",o:["Clockwise","Counterclockwise","It does not turn","Back and forth"],a:0,m:"It's easy to think every gear follows gear A. But touching gears always push each other the opposite way, so just count along: 1 ↻, 2 ↺, 3 ↻.",w:"Meshing gears alternate direction. A is clockwise, B is counterclockwise, so C is clockwise again."},
+ {c:"Gears",k:"gears",p:{n:4},q:"Four gears are meshed in a straight row. The first turns clockwise. Which way does the fourth turn?",o:["Counterclockwise","Clockwise","It does not turn","Same as the second gear's opposite"],a:0,m:"People lose count down the row. Quick rule: odd-numbered gears (1st, 3rd, 5th) match the first gear, even-numbered gears go the opposite way.",w:"Each gear flips direction: 1 clockwise, 2 counter, 3 clockwise, 4 counterclockwise. Odd-numbered gears match the first, even-numbered ones are opposite."},
+ {c:"Gears",k:"ratio",p:{a:10,b:30,turns:3},q:"Gear A has 10 teeth and meshes with gear B, which has 30 teeth. If A makes 3 full turns, how many turns does B make?",o:["1","3","9","10"],a:0,m:"Many people multiply (3 × 3 = 9) because 30 is 3 times 10. But B is the bigger gear, so it turns fewer times, not more. Bigger gear = fewer turns.",w:"A moves 3 × 10 = 30 teeth. B has 30 teeth, so it makes 1 turn. The bigger gear turns slower."},
+ {c:"Gears",k:"ratio",p:{a:20,b:40,rpm:100},q:"A 20-tooth gear turning at 100 rpm drives a 40-tooth gear. How fast does the 40-tooth gear turn?",o:["50 rpm","100 rpm","200 rpm","400 rpm"],a:0,m:"It feels like a bigger gear should be faster because it's bigger. The edges of both gears move together at the same speed, so the big one needs more time to go all the way around.",w:"Twice the teeth means half the speed: 100 × 20 ÷ 40 = 50 rpm."},
+ {c:"Gears",k:"ratio",p:{a:40,b:10,turns:1},q:"A 40-tooth gear drives a 10-tooth gear. The big gear makes 1 turn. How many turns does the small gear make?",o:["4","1","10","1/4"],a:0,m:"People flip the math and guess 1/4. The small gear has to spin fast to keep up with the big one: 4 small turns for every big turn.",w:"40 teeth pass the small gear, which has 10 teeth, so it turns 40 ÷ 10 = 4 times."},
+ {c:"Gears",k:"gears",p:{mode:"shaft"},q:"Two gears are fixed on the same shaft. If one turns clockwise at 60 rpm, the other:",o:["Turns clockwise at 60 rpm","Turns counterclockwise at 60 rpm","Turns clockwise at 120 rpm","Does not turn"],a:0,m:"People use the \"touching gears flip direction\" rule here by mistake. These gears don't touch each other. They share one shaft, so they move as one solid piece.",w:"Parts locked on one shaft spin together: same direction, same speed, no matter their size."},
+ {c:"Gears",k:"ratio",p:{a:12,b:36},q:"A small gear drives a large gear. Compared to the small gear, the large gear turns:",o:["Slower, with more turning force","Faster, with more turning force","Slower, with less turning force","Faster, with less turning force"],a:0,m:"People expect the big gear to win at everything. Gears always trade: you get speed or force, never both. Big gear = slower but stronger.",w:"You trade speed for force. That's how a winch or a drill's low gear gets its power."},
+ {c:"Gears",k:"gears",p:{mode:"idler"},q:"A small 'idler' gear is placed between a driving gear and a driven gear. What does it do?",o:["Makes the driven gear turn the same way as the driver","Doubles the speed","Stops the gears","Makes the driven gear turn the opposite way"],a:0,m:"The idler looks like it does nothing, so people guess it changes speed. Its real job is fixing the direction so the last gear turns the same way as the first.",w:"Without the idler the two gears turn opposite ways. With one gear between them, the last gear turns the same way as the first."},
+ {c:"Gears",k:"gears",p:{mode:"triangle"},q:"Three gears all mesh with each other in a triangle. What happens when you try to turn one?",o:["They lock up and won't turn","They all turn clockwise","They all turn counterclockwise","Only two of them turn"],a:0,m:"People try to trace the directions around the loop. Gear 1 makes gear 2 go the other way, gear 2 makes gear 3 go the other way, and then gear 3 would have to fight gear 1. They can't all agree, so nothing moves.",w:"Each pair has to turn opposite ways. In a loop of three that's impossible, so they jam."},
+ {c:"Gears",k:"ratio",p:{worm:true,b:30},q:"A single-thread worm drives a 30-tooth wheel. How many turns of the worm make the wheel turn once?",o:["30","1","3","15"],a:0,m:"People guess 1 turn because it looks like a normal gear pair. A worm only nudges the wheel one tooth per turn, so it's a huge slowdown: 30 turns in, 1 turn out.",w:"Each worm turn advances the wheel one tooth, so 30 turns for one full wheel turn. Worm gears give a huge speed reduction."},
  // Belts
- {c:"Belts",k:"cross",fig:"cross",q:"Pulley A turns clockwise. The belt is crossed. Which way does pulley B turn?",o:["Counterclockwise","Clockwise","It does not turn","Same direction, but faster"],a:0,w:"A straight belt keeps both pulleys turning the same way. A crossed belt reverses the direction."},
- {c:"Belts",k:"belt",p:{d1:2,d2:6},q:"A small pulley drives a large pulley with a belt. Which pulley spins faster?",o:["The small pulley","The large pulley","They spin at the same speed","Neither"],a:0,w:"The belt moves the same distance on both. The small pulley is a smaller circle, so it has to spin more times."},
- {c:"Belts",k:"belt",p:{d1:2,d2:6,rpm:1500},q:"A motor pulley 2 inches across spins at 1500 rpm. It drives a 6-inch blower pulley. How fast does the blower spin?",o:["500 rpm","1500 rpm","3000 rpm","4500 rpm"],a:0,w:"The blower pulley is 3 times bigger, so it turns 3 times slower: 1500 ÷ 3 = 500 rpm."},
- {c:"Belts",k:"belt",p:{mode:"grow",d2:6,rpm:1500},q:"You want a belt-driven blower to spin faster without changing the motor. What do you change?",o:["Make the motor pulley bigger","Make the motor pulley smaller","Make the blower pulley bigger","Loosen the belt"],a:0,w:"A bigger drive pulley pushes more belt per turn, so the blower pulley spins faster. This is how adjustable motor sheaves work."},
- {c:"Belts",k:"belt",p:{d1:3,d2:3,rpm:900},q:"Two pulleys connected by a straight (uncrossed) belt turn:",o:["In the same direction","In opposite directions","Only if they are the same size","In random directions"],a:0,w:"An uncrossed belt keeps both pulleys turning the same way."},
- {c:"Belts",k:"belt",p:{mode:"loose",d1:2,d2:6,rpm:1500},q:"A belt squeals and slips when the motor starts. The most likely cause is:",o:["The belt is too loose","The belt is too tight","The pulleys are too big","The motor is too slow"],a:0,w:"A loose belt doesn't grip the pulley, so it slips and squeals under load."},
- {c:"Belts",k:"wheels",p:{},q:"A wheel 2 feet across and a wheel 1 foot across both roll one full turn. Which goes farther?",o:["The 2-foot wheel","The 1-foot wheel","They go the same distance","Neither moves"],a:0,w:"One turn rolls out the wheel's circumference. A bigger wheel has a bigger circumference, so it covers more ground."},
+ {c:"Belts",k:"cross",fig:"cross",q:"Pulley A turns clockwise. The belt is crossed. Which way does pulley B turn?",o:["Counterclockwise","Clockwise","It does not turn","Same direction, but faster"],a:0,m:"People miss the crossed belt. Always look for an X in the belt. That X is the only thing that flips the direction.",w:"A straight belt keeps both pulleys turning the same way. A crossed belt reverses the direction."},
+ {c:"Belts",k:"belt",p:{d1:2,d2:6},q:"A small pulley drives a large pulley with a belt. Which pulley spins faster?",o:["The small pulley","The large pulley","They spin at the same speed","Neither"],a:0,m:"The big pulley looks more powerful, so people pick it. But the belt runs at one speed, and the small pulley has to spin more times to keep up with it.",w:"The belt moves the same distance on both. The small pulley is a smaller circle, so it has to spin more times."},
+ {c:"Belts",k:"belt",p:{d1:2,d2:6,rpm:1500},q:"A motor pulley 2 inches across spins at 1500 rpm. It drives a 6-inch blower pulley. How fast does the blower spin?",o:["500 rpm","1500 rpm","3000 rpm","4500 rpm"],a:0,m:"People sometimes multiply (1500 × 3 = 4500). The blower pulley is bigger, so it has to be slower. Divide, don't multiply.",w:"The blower pulley is 3 times bigger, so it turns 3 times slower: 1500 ÷ 3 = 500 rpm."},
+ {c:"Belts",k:"belt",p:{mode:"grow",d2:6,rpm:1500},q:"You want a belt-driven blower to spin faster without changing the motor. What do you change?",o:["Make the motor pulley bigger","Make the motor pulley smaller","Make the blower pulley bigger","Loosen the belt"],a:0,m:"People shrink the motor pulley because \"smaller spins faster.\" But the motor's speed is fixed. A bigger motor pulley pushes more belt every turn, and that spins the blower faster.",w:"A bigger drive pulley pushes more belt per turn, so the blower pulley spins faster. This is how adjustable motor sheaves work."},
+ {c:"Belts",k:"belt",p:{d1:3,d2:3,rpm:900},q:"Two pulleys connected by a straight (uncrossed) belt turn:",o:["In the same direction","In opposite directions","Only if they are the same size","In random directions"],a:0,m:"People overthink this one. A belt that isn't crossed moves both pulleys the same way, just like a bike chain.",w:"An uncrossed belt keeps both pulleys turning the same way."},
+ {c:"Belts",k:"belt",p:{mode:"loose",d1:2,d2:6,rpm:1500},q:"A belt squeals and slips when the motor starts. The most likely cause is:",o:["The belt is too loose","The belt is too tight","The pulleys are too big","The motor is too slow"],a:0,m:"A squeal sounds like something is strained or too tight. Usually it's the opposite: the belt is loose and slipping on the pulley.",w:"A loose belt doesn't grip the pulley, so it slips and squeals under load."},
+ {c:"Belts",k:"wheels",p:{},q:"A wheel 2 feet across and a wheel 1 foot across both roll one full turn. Which goes farther?",o:["The 2-foot wheel","The 1-foot wheel","They go the same distance","Neither moves"],a:0,m:"Both wheels make one turn, so people say \"same distance.\" But one turn lays the wheel's whole edge on the ground, and the bigger wheel has a longer edge.",w:"One turn rolls out the wheel's circumference. A bigger wheel has a bigger circumference, so it covers more ground."},
  // Levers
- {c:"Levers",k:"lever",fig:"lever",q:"Where should you push down on the bar to lift the load with the least force?",o:["Point C","Point B","Point A","All the same"],a:0,w:"The farther you push from the fulcrum, the less force you need. C is farthest."},
- {c:"Levers",k:"lever",q:"You're prying up a heavy rock with a bar. Moving the fulcrum closer to the rock makes lifting:",o:["Easier","Harder","No different","Impossible"],a:0,w:"A fulcrum near the load gives you a longer handle side, so you need less force (but the rock rises less)."},
- {c:"Levers",k:"balance",p:{L:[20,3],R:[10,6]},fig:"balance",q:"A 20 lb weight is 3 feet left of the balance point. How far right must a 10 lb weight go to balance it?",o:["6 feet","3 feet","1.5 feet","9 feet"],a:0,w:"Weight × distance must match. 20 × 3 = 60, and 10 × 6 = 60."},
- {c:"Levers",k:"balance",p:{L:[100,2],R:[50,4]},q:"A 50 lb kid sits 4 feet from the middle of a seesaw. Where must a 100 lb adult sit to balance?",o:["2 feet from the middle","4 feet from the middle","8 feet from the middle","1 foot from the middle"],a:0,w:"50 × 4 = 200. The adult needs 100 × 2 = 200, so 2 feet from the middle."},
- {c:"Levers",k:"balance",p:{L:[30,2],R:[15,2]},q:"A beam has 30 lb hanging 2 feet left of center and 15 lb hanging 2 feet right of center. What happens?",o:["The left side goes down","The right side goes down","It balances","It spins"],a:0,w:"Left: 30 × 2 = 60. Right: 15 × 2 = 30. The bigger number wins, so the left side drops."},
- {c:"Levers",k:"lever",q:"Where should you put a heavy bag in a wheelbarrow to make it easiest to lift the handles?",o:["Close to the wheel","Close to the handles","Exactly in the middle","It doesn't matter"],a:0,w:"The wheel is the fulcrum. A load close to it means your hands on the far end have more leverage."},
- {c:"Levers",k:"wrench",p:{mode:"compare"},q:"A bolt is stuck. Which wrench makes it easiest to loosen?",o:["An 18-inch wrench","A 10-inch wrench","A 6-inch wrench","All take the same effort"],a:0,w:"A longer handle gives more turning force (torque) for the same push."},
- {c:"Levers",k:"wrench",q:"A mechanic slips a pipe over a wrench handle to loosen a bolt. Why does that help?",o:["It makes the handle longer, so there's more torque","It makes the wrench heavier","It grips the bolt tighter","It changes the turning direction"],a:0,w:"Torque = force × distance. A longer handle multiplies the same push."},
- {c:"Levers",k:"wrench",q:"Where on the wrench handle should you push to get the most turning force?",o:["At the very end of the handle","Near the bolt","In the middle","It doesn't matter"],a:0,w:"The farther from the bolt you push, the more torque you get."},
- {c:"Levers",k:"wrench",q:"Why are door handles put on the side away from the hinges?",o:["Less force is needed to swing the door","It looks better","The door is lighter there","It keeps the door from locking"],a:0,w:"The hinges are the pivot. Pushing far from them takes the least effort. Try pushing a door near the hinges and feel the difference."},
- {c:"Levers",k:"lever",q:"To cut thick cardboard with scissors, where should the cardboard go?",o:["Close to the pivot screw","At the tips of the blades","It doesn't matter","Halfway down the blades"],a:0,w:"Near the pivot, your hand's force is multiplied the most."},
- {c:"Levers",k:"balance",p:{L:[100,2],R:[200,1],push:true},q:"You push down with 100 lb, 2 feet from the fulcrum. The load is 1 foot from the fulcrum on the other side. How much can you lift?",o:["200 lb","100 lb","50 lb","300 lb"],a:0,w:"100 × 2 = 200. The load side has 1 foot, so it can hold 200 lb."},
+ {c:"Levers",k:"lever",fig:"lever",q:"Where should you push down on the bar to lift the load with the least force?",o:["Point C","Point B","Point A","All the same"],a:0,m:"People pick the spot closest to the load because it feels more in control. Leverage comes from distance: the farther from the fulcrum you push, the easier it gets.",w:"The farther you push from the fulcrum, the less force you need. C is farthest."},
+ {c:"Levers",k:"lever",q:"You're prying up a heavy rock with a bar. Moving the fulcrum closer to the rock makes lifting:",o:["Easier","Harder","No different","Impossible"],a:0,m:"People think the fulcrum should be in the middle or near their hands. Near the load is easiest, but the rock won't lift as high.",w:"A fulcrum near the load gives you a longer handle side, so you need less force (but the rock rises less)."},
+ {c:"Levers",k:"balance",p:{L:[20,3],R:[10,6]},fig:"balance",q:"A 20 lb weight is 3 feet left of the balance point. How far right must a 10 lb weight go to balance it?",o:["6 feet","3 feet","1.5 feet","9 feet"],a:0,m:"People guess 3 ft because that matches the other side. A lighter weight needs more distance: half the weight means twice the distance.",w:"Weight × distance must match. 20 × 3 = 60, and 10 × 6 = 60."},
+ {c:"Levers",k:"balance",p:{L:[100,2],R:[50,4],kind:"people"},q:"A 50 lb kid sits 4 feet from the middle of a seesaw. Where must a 100 lb adult sit to balance?",o:["2 feet from the middle","4 feet from the middle","8 feet from the middle","1 foot from the middle"],a:0,m:"People put the heavier person farther out, which makes it tip worse. The heavier person always sits closer to the middle.",w:"50 × 4 = 200. The adult needs 100 × 2 = 200, so 2 feet from the middle."},
+ {c:"Levers",k:"balance",p:{L:[30,2],R:[15,2]},q:"A beam has 30 lb hanging 2 feet left of center and 15 lb hanging 2 feet right of center. What happens?",o:["The left side goes down","The right side goes down","It balances","It spins"],a:0,m:"Both weights are 2 ft out, so some people think that makes it even. With equal distances, the heavier weight wins.",w:"Left: 30 × 2 = 60. Right: 15 × 2 = 30. The bigger number wins, so the left side drops."},
+ {c:"Levers",k:"lever",q:"Where should you put a heavy bag in a wheelbarrow to make it easiest to lift the handles?",o:["Close to the wheel","Close to the handles","Exactly in the middle","It doesn't matter"],a:0,m:"People think a load near the handles is easier because it's closer to their hands. Weight near the wheel means the wheel carries most of it.",w:"The wheel is the fulcrum. A load close to it means your hands on the far end have more leverage."},
+ {c:"Levers",k:"wrench",p:{mode:"compare"},q:"A bolt is stuck. Which wrench makes it easiest to loosen?",o:["An 18-inch wrench","A 10-inch wrench","A 6-inch wrench","All take the same effort"],a:0,m:"People think a short wrench gives more control, so more power. Control isn't power. Handle length is what gives power.",w:"A longer handle gives more turning force (torque) for the same push."},
+ {c:"Levers",k:"wrench",q:"A mechanic slips a pipe over a wrench handle to loosen a bolt. Why does that help?",o:["It makes the handle longer, so there's more torque","It makes the wrench heavier","It grips the bolt tighter","It changes the turning direction"],a:0,m:"It looks like a sloppy trick, so people guess it grips better or adds weight. It only adds length, and more length means more torque.",w:"Torque = force × distance. A longer handle multiplies the same push."},
+ {c:"Levers",k:"wrench",q:"Where on the wrench handle should you push to get the most turning force?",o:["At the very end of the handle","Near the bolt","In the middle","It doesn't matter"],a:0,m:"People push near the bolt because it feels sturdier. The end of the handle gives the most turning force.",w:"The farther from the bolt you push, the more torque you get."},
+ {c:"Levers",k:"wrench",q:"Why are door handles put on the side away from the hinges?",o:["Less force is needed to swing the door","It looks better","The door is lighter there","It keeps the door from locking"],a:0,m:"People assume it's just for looks. Try pushing a door right next to the hinges: it's surprisingly hard.",w:"The hinges are the pivot. Pushing far from them takes the least effort. Try pushing a door near the hinges and feel the difference."},
+ {c:"Levers",k:"lever",q:"To cut thick cardboard with scissors, where should the cardboard go?",o:["Close to the pivot screw","At the tips of the blades","It doesn't matter","Halfway down the blades"],a:0,m:"People cut with the tips because that's where scissors point. The cutting force is strongest near the pivot screw.",w:"Near the pivot, your hand's force is multiplied the most."},
+ {c:"Levers",k:"balance",p:{L:[100,2],R:[200,1],push:true},q:"You push down with 100 lb, 2 feet from the fulcrum. The load is 1 foot from the fulcrum on the other side. How much can you lift?",o:["200 lb","100 lb","50 lb","300 lb"],a:0,m:"People think you can't lift more than you push. The load sits closer to the fulcrum than your hands, so your push gets doubled.",w:"100 × 2 = 200. The load side has 1 foot, so it can hold 200 lb."},
  // Pulleys
- {c:"Pulleys",k:"pulley",p:{load:100,n:4},q:"Each setup lifts the same 100 lb weight. Which needs the least pulling force?",o:["Block and tackle with 4 ropes holding the weight","One movable pulley (2 ropes)","One fixed pulley at the ceiling","All need 100 lb"],a:0,w:"Divide the weight by the number of rope segments holding it. 4 ropes means about 25 lb of pull."},
- {c:"Pulleys",k:"pulley",p:{load:100,n:1},q:"With a single fixed pulley on the ceiling, how much force does it take to lift 100 lb?",o:["About 100 lb","About 50 lb","About 25 lb","About 200 lb"],a:0,w:"A single fixed pulley only changes the direction of your pull. It doesn't reduce the force."},
- {c:"Pulleys",k:"pulley",p:{load:100,n:2},q:"A 100 lb load hangs from one movable pulley held up by 2 rope segments. How much pull is needed?",o:["About 50 lb","About 100 lb","About 25 lb","About 200 lb"],a:0,w:"Two rope segments share the weight, so each carries about 50 lb."},
- {c:"Pulleys",k:"pulley",p:{load:100,n:4},q:"A block and tackle has 4 rope segments holding the load. To raise the load 1 foot, how much rope do you pull?",o:["4 feet","1 foot","2 feet","1/4 foot"],a:0,w:"You use 1/4 of the force, but you pull 4 times as much rope. You never get force for free."},
- {c:"Pulleys",k:"pulley",p:{load:200,n:4},q:"A 200 lb load is held by 4 rope segments in a pulley system. About how hard must you pull?",o:["50 lb","200 lb","100 lb","800 lb"],a:0,w:"200 ÷ 4 = 50 lb."},
- {c:"Pulleys",k:"pulley",p:{load:100,n:1},q:"What is the main advantage of a single fixed pulley?",o:["It lets you pull down to lift something up","It cuts the force in half","It doubles the force","It makes the load lighter"],a:0,w:"It changes the direction of force. Pulling down is easier because you can use your body weight."},
- {c:"Pulleys",k:"pulley",p:{load:150,n:3,label:"condenser"},q:"You hoist a 150 lb condenser to a roof with a pulley setup that has 3 rope segments holding it. About how hard do you pull?",o:["50 lb","150 lb","75 lb","450 lb"],a:0,w:"150 ÷ 3 = 50 lb, ignoring friction."},
+ {c:"Pulleys",k:"pulley",p:{load:100,n:4},q:"Each setup lifts the same 100 lb weight. Which needs the least pulling force?",o:["Block and tackle with 4 ropes holding the weight","One movable pulley (2 ropes)","One fixed pulley at the ceiling","All need 100 lb"],a:0,m:"People think pulleys just make lifting more convenient. Every rope that holds the load takes a share of the weight, so more ropes means less pulling.",w:"Divide the weight by the number of rope segments holding it. 4 ropes means about 25 lb of pull."},
+ {c:"Pulleys",k:"pulley",p:{load:100,n:1},q:"With a single fixed pulley on the ceiling, how much force does it take to lift 100 lb?",o:["About 100 lb","About 50 lb","About 25 lb","About 200 lb"],a:0,m:"People think any pulley makes lifting lighter. One fixed pulley only lets you pull down instead of up. The weight doesn't change.",w:"A single fixed pulley only changes the direction of your pull. It doesn't reduce the force."},
+ {c:"Pulleys",k:"pulley",p:{load:100,n:2},q:"A 100 lb load hangs from one movable pulley held up by 2 rope segments. How much pull is needed?",o:["About 50 lb","About 100 lb","About 25 lb","About 200 lb"],a:0,m:"People say 100 lb because the load still weighs 100 lb. The weight is the same, but two ropes share it, so each carries half.",w:"Two rope segments share the weight, so each carries about 50 lb."},
+ {c:"Pulleys",k:"pulley",p:{load:100,n:4},q:"A block and tackle has 4 rope segments holding the load. To raise the load 1 foot, how much rope do you pull?",o:["4 feet","1 foot","2 feet","1/4 foot"],a:0,m:"People expect 1 ft of rope for 1 ft of lift. Less force always costs more rope: 4 ropes holding means 4 ft of pulling.",w:"You use 1/4 of the force, but you pull 4 times as much rope. You never get force for free."},
+ {c:"Pulleys",k:"pulley",p:{load:200,n:4},q:"A 200 lb load is held by 4 rope segments in a pulley system. About how hard must you pull?",o:["50 lb","200 lb","100 lb","800 lb"],a:0,m:"People sometimes multiply (200 × 4 = 800). More ropes means less force, so divide.",w:"200 ÷ 4 = 50 lb."},
+ {c:"Pulleys",k:"pulley",p:{load:100,n:1},q:"What is the main advantage of a single fixed pulley?",o:["It lets you pull down to lift something up","It cuts the force in half","It doubles the force","It makes the load lighter"],a:0,m:"People think it must reduce force like other pulley setups. A single fixed pulley gives no force advantage. It just changes the direction.",w:"It changes the direction of force. Pulling down is easier because you can use your body weight."},
+ {c:"Pulleys",k:"pulley",p:{load:150,n:3,label:"condenser"},q:"You hoist a 150 lb condenser to a roof with a pulley setup that has 3 rope segments holding it. About how hard do you pull?",o:["50 lb","150 lb","75 lb","450 lb"],a:0,m:"People count the rope in their hand too. Count only the ropes holding the load: 3 ropes means divide by 3.",w:"150 ÷ 3 = 50 lb, ignoring friction."},
  // Mirrors and light
- {c:"Mirrors",k:"mirror",p:{h:6},q:"A man is 6 feet tall. What is the shortest flat wall mirror that lets him see his whole body?",o:["3 feet","1.5 feet","6 feet","12 feet"],a:0,w:"A flat mirror only needs to be half your height. 6 ÷ 2 = 3 feet."},
- {c:"Mirrors",k:"mirror",p:{h:5},q:"A 5-foot-tall person wants to see their whole body in a flat mirror. What is the smallest mirror height that works?",o:["2.5 feet","5 feet","10 feet","1 foot"],a:0,w:"Always half your height: 5 ÷ 2 = 2.5 feet."},
- {c:"Mirrors",k:"mirror",p:{h:6},q:"You can see from your head to your knees in a wall mirror. You take 3 steps backward. What do you see now?",o:["The same amount","More of your body","Less of your body","Nothing"],a:0,w:"In a flat mirror, distance doesn't change how much of yourself you see. Your image shrinks at the same rate the view widens."},
- {c:"Mirrors",k:"mirror",p:{h:6,m:4},q:"Two flat mirrors: one 2 feet tall, one 4 feet tall. A 6-foot person stands in front of each. Which shows the full body?",o:["Only the 4-foot mirror","Only the 2-foot mirror","Both","Neither"],a:0,w:"You need a mirror at least half your height, 3 feet. Only the 4-foot one is big enough."},
- {c:"Mirrors",k:"reflect",p:{angle:30},fig:"angle",q:"A light ray hits a flat mirror 30° from the dashed line. At what angle does it bounce off?",o:["30°","15°","60°","90°"],a:0,w:"Angle in equals angle out. It leaves at 30° on the other side of the dashed line."},
- {c:"Mirrors",k:"reflect",p:{angle:50},q:"A light ray hits a flat mirror at 50° from the line straight out from the mirror. It reflects at:",o:["50°","40°","90°","100°"],a:0,w:"The angle in always equals the angle out."},
- {c:"Mirrors",k:"curved",q:"Car side mirrors and store security mirrors curve outward. Why?",o:["To show a wider area","To make things look bigger","To make the image brighter","To flip the image"],a:0,w:"An outward-curved (convex) mirror shows a wider view. Things look smaller and farther away."},
- {c:"Mirrors",k:"curved",q:"A shaving or makeup mirror curves inward. Up close, your face looks:",o:["Bigger","Smaller","Upside down","The same"],a:0,w:"An inward-curved (concave) mirror magnifies things that are close to it."},
- {c:"Mirrors",k:"curved",q:"Why is the reflector behind a flashlight bulb curved inward?",o:["To focus the light into a beam","To make the bulb last longer","To spread the light everywhere","To keep the bulb cool"],a:0,w:"A concave reflector sends the light forward in a tight beam."},
- {c:"Mirrors",k:"reflect",p:{mode:"ambulance"},q:"Why is AMBULANCE written backward on the front of the vehicle?",o:["So it reads correctly in a driver's rearview mirror","To save space","It's a law that letters face the street","So it's harder to copy"],a:0,w:"A mirror flips writing left to right. Writing it backward makes it read normally in the mirror."},
- {c:"Mirrors",k:"reflect",p:{mode:"periscope"},q:"A periscope has two flat mirrors tilted at 45°. What does each mirror do to the light?",o:["Turns it 90°","Turns it 45°","Makes it brighter","Turns it 180°"],a:0,w:"A 45° mirror bends light by 90°. Two of them let you see over a wall."},
- {c:"Mirrors",k:"refract",q:"A straw in a glass of water looks bent at the water's surface. Why?",o:["Light bends when it passes from water into air","The water bends the straw","The glass is curved like a mirror","Your eyes are tired"],a:0,w:"Light changes direction when it crosses from one material into another. This is called refraction."},
+ {c:"Mirrors",k:"mirror",p:{h:6},q:"A man is 6 feet tall. What is the shortest flat wall mirror that lets him see his whole body?",o:["3 feet","1.5 feet","6 feet","12 feet"],a:0,m:"Most people guess 6 ft because the man is 6 ft tall. Light from his feet hits the mirror halfway between his feet and his eyes, so the mirror only needs half his height.",w:"A flat mirror only needs to be half your height. 6 ÷ 2 = 3 feet."},
+ {c:"Mirrors",k:"mirror",p:{h:5},q:"A 5-foot-tall person wants to see their whole body in a flat mirror. What is the smallest mirror height that works?",o:["2.5 feet","5 feet","10 feet","1 foot"],a:0,m:"Same trap as the 6 ft question. You need half your height, not your full height.",w:"Always half your height: 5 ÷ 2 = 2.5 feet."},
+ {c:"Mirrors",k:"mirror",p:{h:6},q:"You can see from your head to your knees in a wall mirror. You take 3 steps backward. What do you see now?",o:["The same amount","More of your body","Less of your body","Nothing"],a:0,m:"People think backing up shows more, like stepping back from a camera. In a flat mirror your reflection shrinks at the same rate, so you see exactly the same amount.",w:"In a flat mirror, distance doesn't change how much of yourself you see. Your image shrinks at the same rate the view widens."},
+ {c:"Mirrors",k:"mirror",p:{h:6,m:4},q:"Two flat mirrors: one 2 feet tall, one 4 feet tall. A 6-foot person stands in front of each. Which shows the full body?",o:["Only the 4-foot mirror","Only the 2-foot mirror","Both","Neither"],a:0,m:"People think only a full-height mirror works. You need half your height, so 3 ft is enough. 2 ft is too short.",w:"You need a mirror at least half your height, 3 feet. Only the 4-foot one is big enough."},
+ {c:"Mirrors",k:"reflect",p:{angle:30},fig:"angle",q:"A light ray hits a flat mirror 30° from the dashed line. At what angle does it bounce off?",o:["30°","15°","60°","90°"],a:0,m:"People guess 60° by measuring from the mirror instead of the dashed line. Measure both angles from the same dashed line and they always match.",w:"Angle in equals angle out. It leaves at 30° on the other side of the dashed line."},
+ {c:"Mirrors",k:"reflect",p:{angle:50},q:"A light ray hits a flat mirror at 50° from the line straight out from the mirror. It reflects at:",o:["50°","40°","90°","100°"],a:0,m:"People answer 40° (90 − 50) by switching which line they measure from. Same line in, same line out: 50° in, 50° out.",w:"The angle in always equals the angle out."},
+ {c:"Mirrors",k:"curved",q:"Car side mirrors and store security mirrors curve outward. Why?",o:["To show a wider area","To make things look bigger","To make the image brighter","To flip the image"],a:0,m:"People think the curve makes things clearer or bigger. It actually shrinks things to fit more in, which is why the mirror says \"objects are closer than they appear.\"",w:"An outward-curved (convex) mirror shows a wider view. Things look smaller and farther away."},
+ {c:"Mirrors",k:"curved",q:"A shaving or makeup mirror curves inward. Up close, your face looks:",o:["Bigger","Smaller","Upside down","The same"],a:0,m:"People mix up inward and outward curves. Inward (concave) = bigger up close. Outward (convex) = smaller, but a wider view.",w:"An inward-curved (concave) mirror magnifies things that are close to it."},
+ {c:"Mirrors",k:"curved",q:"Why is the reflector behind a flashlight bulb curved inward?",o:["To focus the light into a beam","To make the bulb last longer","To spread the light everywhere","To keep the bulb cool"],a:0,m:"People think the reflector spreads the light around. Spreading would make it weak. The inward curve gathers the light into one strong beam.",w:"A concave reflector sends the light forward in a tight beam."},
+ {c:"Mirrors",k:"reflect",p:{mode:"ambulance"},q:"Why is AMBULANCE written backward on the front of the vehicle?",o:["So it reads correctly in a driver's rearview mirror","To save space","It's a law that letters face the street","So it's harder to copy"],a:0,m:"People think it's a style choice or a mistake. It's for drivers ahead who see it in their rearview mirror.",w:"A mirror flips writing left to right. Writing it backward makes it read normally in the mirror."},
+ {c:"Mirrors",k:"reflect",p:{mode:"periscope"},q:"A periscope has two flat mirrors tilted at 45°. What does each mirror do to the light?",o:["Turns it 90°","Turns it 45°","Makes it brighter","Turns it 180°"],a:0,m:"People guess 45° because the mirror is tilted 45°. A mirror tilted 45° bends the light 90°.",w:"A 45° mirror bends light by 90°. Two of them let you see over a wall."},
+ {c:"Mirrors",k:"refract",q:"A straw in a glass of water looks bent at the water's surface. Why?",o:["Light bends when it passes from water into air","The water bends the straw","The glass is curved like a mirror","Your eyes are tired"],a:0,m:"It really looks bent, so people think the water changes the straw. The straw is straight. The light coming from it bends.",w:"Light changes direction when it crosses from one material into another. This is called refraction."},
  // Fluids
- {c:"Fluids",k:"tank",fig:"tank",q:"Water is leaking from three holes in this tank. Which hole shoots water out the fastest?",o:["Hole C (bottom)","Hole B (middle)","Hole A (top)","All the same"],a:0,w:"Pressure increases with depth. The bottom hole has the most water pushing on it."},
- {c:"Fluids",k:"tank",p:{mode:"two"},q:"Two tanks hold water to the same 10-foot height. Tank 1 is wide and tank 2 is narrow. How does pressure at the bottom compare?",o:["They are the same","Tank 1 is higher","Tank 2 is higher","It depends on the material"],a:0,w:"Pressure at the bottom depends only on depth, not width."},
- {c:"Fluids",k:"tank",q:"Why are water towers built tall?",o:["Height creates water pressure for the pipes","To keep the water cold","To hold more water","So they can be seen from far away"],a:0,w:"Water pushing down from high up creates pressure in every pipe below it."},
- {c:"Fluids",k:"tank",q:"Why is a dam much thicker at the bottom than at the top?",o:["Water pressure is greatest at the bottom","The top needs to be light","It's cheaper to build","To stop fish swimming through"],a:0,w:"Deeper water pushes harder, so the bottom has to be the strongest."},
- {c:"Fluids",k:"tank",p:{mode:"floors"},q:"A pump must push water up to the 2nd floor or to the 4th floor. Which takes more pressure?",o:["The 4th floor","The 2nd floor","They are the same","It depends on the pipe color"],a:0,w:"The higher you lift water, the more pressure you need to push it there."},
- {c:"Fluids",k:"hydraulic",p:{ratio:5,push:10},q:"In a hydraulic jack, the large piston has 5 times the area of the small one. You push the small piston down 10 inches. How far does the large one rise?",o:["2 inches","10 inches","50 inches","5 inches"],a:0,w:"The same fluid volume moves. The big piston is 5 times wider, so it moves 1/5 as far."},
- {c:"Fluids",k:"hydraulic",p:{ratio:20,force:10,box:true},q:"You push 10 lb on a hydraulic piston of 1 square inch. The other piston is 20 square inches. How much can it lift?",o:["200 lb","10 lb","20 lb","2 lb"],a:0,w:"Pressure is the same everywhere in the fluid: 10 lb per square inch × 20 square inches = 200 lb."},
- {c:"Fluids",k:"hydraulic",p:{ratio:30,force:100,load:3000},q:"Why can a car lift at a shop raise a 3,000 lb car with a small pump?",o:["Fluid pressure on a big piston multiplies the force","The car becomes lighter","The lift uses magnets","Air is lighter than the car"],a:0,w:"A small force on a small piston creates pressure that pushes on a much bigger piston, multiplying the force."},
- {c:"Fluids",k:"flow",q:"Water flows through a pipe that gets narrower. In the narrow part, the water:",o:["Moves faster","Moves slower","Stops","Flows backward"],a:0,w:"The same amount of water has to get through a smaller space, so it speeds up."},
- {c:"Fluids",k:"flow",q:"Why does putting your thumb over the end of a garden hose make the water spray farther?",o:["The smaller opening makes the water move faster","It adds pressure from your thumb's heat","It makes the water heavier","It cools the water"],a:0,w:"A smaller opening forces the water out faster, so it travels farther."},
- {c:"Fluids",k:"flow",q:"At the same pressure, which pipe delivers the most water per minute?",o:["A 1-inch pipe","A 1/2-inch pipe","A 1/4-inch pipe","They are the same"],a:0,w:"A wider pipe has more room and less resistance, so more water gets through."},
- {c:"Fluids",k:"utube",q:"Two upright tubes are connected at the bottom by a hose, and water is poured into one. Where does the water settle?",o:["At the same height in both tubes","Higher in the tube you poured into","Higher in the other tube","All in the bottom hose"],a:0,w:"Connected water always levels out at the same height. Builders use this as a water level."},
- {c:"Fluids",k:"utube",q:"A teapot is filled with water. Compared to the water in the pot, the water in the spout is:",o:["At the same height","Higher","Lower","Empty"],a:0,w:"The spout and pot are connected, so the water levels match."},
- {c:"Fluids",k:"utube",q:"A builder fills a clear hose with water to mark the same height on two walls. Why does this work?",o:["Water in both ends settles at the same level","Water always flows uphill","The hose is magnetic","Air pressure pushes one end higher"],a:0,w:"Both ends are open to the air and connected, so the water surface sits at the same height."},
- {c:"Airflow",k:"airflow",q:"A furnace air filter gets very dirty. What happens to the airflow?",o:["It drops","It increases","It stays the same","It reverses"],a:0,w:"A clogged filter blocks the air, so less gets through. The system works harder and heats or cools poorly."},
- {c:"Airflow",k:"airflow",q:"The same fan pushes air through a small duct and through a large duct. Which moves more air?",o:["The large duct","The small duct","They move the same","Neither"],a:0,w:"A bigger duct has less resistance, so more air flows."},
- {c:"Airflow",k:"airflow",q:"On a spinning fan blade, which part moves fastest?",o:["The tip","Near the center hub","The middle","They all move at the same speed"],a:0,w:"The tip travels the biggest circle in the same time, so it moves fastest."},
+ {c:"Fluids",k:"tank",fig:"tank",q:"Water is leaking from three holes in this tank. Which hole shoots water out the fastest?",o:["Hole C (bottom)","Hole B (middle)","Hole A (top)","All the same"],a:0,m:"People pick the top hole because that water \"falls\" farther. The bottom hole has the most water pressing down on it, so it pushes out fastest.",w:"Pressure increases with depth. The bottom hole has the most water pushing on it."},
+ {c:"Fluids",k:"tank",p:{mode:"two"},q:"Two tanks hold water to the same 10-foot height. Tank 1 is wide and tank 2 is narrow. How does pressure at the bottom compare?",o:["They are the same","Tank 1 is higher","Tank 2 is higher","It depends on the material"],a:0,m:"People think the wider tank holds more water, so it must have more pressure. Pressure only cares about how deep the water is, not how much there is.",w:"Pressure at the bottom depends only on depth, not width."},
+ {c:"Fluids",k:"tank",q:"Why are water towers built tall?",o:["Height creates water pressure for the pipes","To keep the water cold","To hold more water","So they can be seen from far away"],a:0,m:"People think it's to store more water. Height is what creates the pressure in your pipes.",w:"Water pushing down from high up creates pressure in every pipe below it."},
+ {c:"Fluids",k:"tank",q:"Why is a dam much thicker at the bottom than at the top?",o:["Water pressure is greatest at the bottom","The top needs to be light","It's cheaper to build","To stop fish swimming through"],a:0,m:"People think it's just for strength or looks. Water pushes hardest at the bottom, so that's where the dam needs the most material.",w:"Deeper water pushes harder, so the bottom has to be the strongest."},
+ {c:"Fluids",k:"tank",p:{mode:"floors"},q:"A pump must push water up to the 2nd floor or to the 4th floor. Which takes more pressure?",o:["The 4th floor","The 2nd floor","They are the same","It depends on the pipe color"],a:0,m:"Some people think pressure only depends on pipe size. Lifting water higher always takes more pressure.",w:"The higher you lift water, the more pressure you need to push it there."},
+ {c:"Fluids",k:"hydraulic",p:{ratio:5,push:10},q:"In a hydraulic jack, the large piston has 5 times the area of the small one. You push the small piston down 10 inches. How far does the large one rise?",o:["2 inches","10 inches","50 inches","5 inches"],a:0,m:"People think the big piston should move more because it's bigger. You get more force, but you pay for it in distance.",w:"The same fluid volume moves. The big piston is 5 times wider, so it moves 1/5 as far."},
+ {c:"Fluids",k:"hydraulic",p:{ratio:20,force:10,box:true},q:"You push 10 lb on a hydraulic piston of 1 square inch. The other piston is 20 square inches. How much can it lift?",o:["200 lb","10 lb","20 lb","2 lb"],a:0,m:"People think you can't get more out than you put in. The same pressure spread over a bigger area makes a bigger push.",w:"Pressure is the same everywhere in the fluid: 10 lb per square inch × 20 square inches = 200 lb."},
+ {c:"Fluids",k:"hydraulic",p:{ratio:30,force:100,load:3000},q:"Why can a car lift at a shop raise a 3,000 lb car with a small pump?",o:["Fluid pressure on a big piston multiplies the force","The car becomes lighter","The lift uses magnets","Air is lighter than the car"],a:0,m:"People think the pump must be very powerful. The fluid multiplies a small force across a big piston.",w:"A small force on a small piston creates pressure that pushes on a much bigger piston, multiplying the force."},
+ {c:"Fluids",k:"flow",q:"Water flows through a pipe that gets narrower. In the narrow part, the water:",o:["Moves faster","Moves slower","Stops","Flows backward"],a:0,m:"People think a narrow pipe slows the water down. The same amount of water has to squeeze through, so it speeds up.",w:"The same amount of water has to get through a smaller space, so it speeds up."},
+ {c:"Fluids",k:"flow",q:"Why does putting your thumb over the end of a garden hose make the water spray farther?",o:["The smaller opening makes the water move faster","It adds pressure from your thumb's heat","It makes the water heavier","It cools the water"],a:0,m:"People think your thumb adds pressure. It makes the opening smaller, so the water has to leave faster.",w:"A smaller opening forces the water out faster, so it travels farther."},
+ {c:"Fluids",k:"flow",q:"At the same pressure, which pipe delivers the most water per minute?",o:["A 1-inch pipe","A 1/2-inch pipe","A 1/4-inch pipe","They are the same"],a:0,m:"A narrow pipe sprays harder, so people think it delivers more. A harder spray isn't more water. The wide pipe moves more gallons per minute.",w:"A wider pipe has more room and less resistance, so more water gets through."},
+ {c:"Fluids",k:"utube",q:"Two upright tubes are connected at the bottom by a hose, and water is poured into one. Where does the water settle?",o:["At the same height in both tubes","Higher in the tube you poured into","Higher in the other tube","All in the bottom hose"],a:0,m:"People think the water stays higher in the tube it was poured into. Connected water always evens out.",w:"Connected water always levels out at the same height. Builders use this as a water level."},
+ {c:"Fluids",k:"utube",q:"A teapot is filled with water. Compared to the water in the pot, the water in the spout is:",o:["At the same height","Higher","Lower","Empty"],a:0,m:"People think the spout is lower or holds less. The spout and pot are connected, so the water sits at the same level.",w:"The spout and pot are connected, so the water levels match."},
+ {c:"Fluids",k:"utube",q:"A builder fills a clear hose with water to mark the same height on two walls. Why does this work?",o:["Water in both ends settles at the same level","Water always flows uphill","The hose is magnetic","Air pressure pushes one end higher"],a:0,m:"Same idea as the teapot: connected water always levels out, so both ends of the hose show the same height.",w:"Both ends are open to the air and connected, so the water surface sits at the same height."},
+ {c:"Airflow",k:"airflow",q:"A furnace air filter gets very dirty. What happens to the airflow?",o:["It drops","It increases","It stays the same","It reverses"],a:0,m:"People think a dirty filter just looks bad. It actually blocks the air, so the system moves less air and works harder.",w:"A clogged filter blocks the air, so less gets through. The system works harder and heats or cools poorly."},
+ {c:"Airflow",k:"ducts",q:"The same fan pushes air through a small duct and through a large duct. Which moves more air?",o:["The large duct","The small duct","They move the same","Neither"],a:0,m:"The air coming out of a small duct feels stronger, so people think it's more air. That's higher pressure and faster air, not more air. A big duct moves more air at a lower pressure, like a wide, slow river carrying more water than a fast garden hose.",w:"The large duct moves more air (more CFM). A small duct squeezes the air: it comes out faster and at higher pressure, but less total air gets through."},
+ {c:"Airflow",k:"airflow",q:"On a spinning fan blade, which part moves fastest?",o:["The tip","Near the center hub","The middle","They all move at the same speed"],a:0,m:"People think the whole blade moves at one speed because it's one piece. The tip travels a much bigger circle in the same time, so it's moving fastest.",w:"The tip travels the biggest circle in the same time, so it moves fastest."},
  // Heat
- {c:"Heat",k:"conduct",q:"Which material carries heat from a hot pipe the fastest?",o:["Copper","Wood","Plastic","Glass"],a:0,w:"Metals conduct heat well, and copper is one of the best. That's why it's used for refrigerant lines."},
- {c:"Heat",k:"conduct",q:"Which pan handle stays coolest while cooking?",o:["Wood","Aluminum","Steel","Copper"],a:0,w:"Wood is a poor conductor of heat, so it stays cool to the touch."},
- {c:"Heat",k:"conduct",q:"Why is foam insulation wrapped around an AC suction line?",o:["To slow heat flowing into the cold pipe","To make the pipe stronger","To keep the pipe from rusting","To make it quieter"],a:0,w:"Insulation slows heat transfer, so the cold line stays cold and doesn't sweat."},
- {c:"Heat",k:"conduct",q:"A metal bench and a wooden bench sit outside at the same temperature. Why does the metal one feel colder?",o:["Metal pulls heat from your hand faster","Metal is actually colder","Wood makes its own heat","Metal is wetter"],a:0,w:"Both are the same temperature, but metal conducts heat away from your skin faster, so it feels colder."},
- {c:"Heat",k:"conduct",q:"You drop ice in a warm drink. Which way does heat move?",o:["From the drink into the ice","From the ice into the drink","Both ways equally","Heat doesn't move"],a:0,w:"Heat always flows from warmer to colder. 'Cold' is just less heat."},
- {c:"Heat",k:"convect",q:"In a closed room with a heater running, where is the air usually warmest?",o:["Near the ceiling","Near the floor","In the middle","The same everywhere"],a:0,w:"Warm air is lighter than cool air, so it rises."},
- {c:"Heat",k:"convect",q:"Why do AC supply vents work well when placed high on a wall or ceiling?",o:["Cool air sinks and spreads through the room","Cool air rises","They are easier to reach","Dust collects at the floor"],a:0,w:"Cool air is heavier and falls, mixing through the room on the way down."},
- {c:"Heat",k:"radiate",q:"How does heat from the sun reach you through empty space?",o:["Radiation","Conduction","Convection","Steam"],a:0,w:"Radiant heat travels as waves and needs no air or material to move through."},
- {c:"Heat",k:"radiate",q:"A black car and a white car sit in the same sun. Which gets hotter inside?",o:["The black car","The white car","They heat the same","Neither heats up"],a:0,w:"Dark colors absorb more radiant heat. Light colors reflect more of it."},
- {c:"Heat",k:"expand",q:"A metal lid is stuck on a glass jar. Why does running hot water over the lid help?",o:["The metal expands more than the glass","The water makes it slippery","The glass shrinks","Heat softens the metal"],a:0,w:"Metal grows more with heat than glass does, so the lid loosens."},
- {c:"Heat",k:"expand",q:"Why do bridges have small gaps called expansion joints?",o:["To let the steel and concrete grow and shrink with temperature","To let water drain","To save material","To make noise as a warning"],a:0,w:"Materials expand in heat and shrink in cold. Without gaps, the bridge would crack or buckle."},
- {c:"Heat",k:"gas",q:"A sealed tank of gas is heated. What happens to the pressure inside?",o:["It goes up","It goes down","It stays the same","It drops to zero"],a:0,w:"Hotter gas molecules move faster and hit the walls harder, raising pressure."},
- {c:"Heat",k:"gas",q:"A refrigerant cylinder is left in hot sun. Its pressure will be:",o:["Higher than in the shade","Lower than in the shade","The same","Zero"],a:0,w:"Heat raises the pressure of the refrigerant in a closed cylinder. That's why you never leave tanks in the sun."},
- {c:"Heat",k:"evap",q:"Why does sweating cool you down?",o:["Evaporating sweat carries heat away from your skin","Sweat is cold when it comes out","Sweat blocks the sun","Salt cools the skin"],a:0,w:"Turning liquid into vapor takes heat. Your skin gives up that heat. An AC evaporator coil works the same way."},
- {c:"Heat",k:"evap",q:"A ceiling fan makes you feel cooler in summer mainly because:",o:["Moving air speeds up evaporation from your skin","It lowers the room temperature a lot","It blows cold air from outside","It removes oxygen"],a:0,w:"The fan doesn't cool the room. It moves air over your skin so sweat evaporates faster."},
- {c:"Heat",k:"evap",q:"In an air conditioner, the refrigerant absorbs heat from the house air when it:",o:["Boils (evaporates) in the indoor coil","Freezes into ice","Turns into a solid","Leaves the system"],a:0,w:"Liquid refrigerant boils in the evaporator coil and soaks up heat from the air blowing across it."},
+ {c:"Heat",k:"conduct",q:"Which material carries heat from a hot pipe the fastest?",o:["Copper","Wood","Plastic","Glass"],a:0,m:"People think plastic or glass \"feels\" like it holds heat more. Metal, and copper most of all, moves heat the fastest.",w:"Metals conduct heat well, and copper is one of the best. That's why it's used for refrigerant lines."},
+ {c:"Heat",k:"conduct",q:"Which pan handle stays coolest while cooking?",o:["Wood","Aluminum","Steel","Copper"],a:0,m:"People think a metal handle is stronger, so it's better. Wood blocks heat, so it stays cool.",w:"Wood is a poor conductor of heat, so it stays cool to the touch."},
+ {c:"Heat",k:"conduct",q:"Why is foam insulation wrapped around an AC suction line?",o:["To slow heat flowing into the cold pipe","To make the pipe stronger","To keep the pipe from rusting","To make it quieter"],a:0,m:"People think the insulation keeps the pipe from freezing or protects it. It keeps outside heat from warming up the cold line.",w:"Insulation slows heat transfer, so the cold line stays cold and doesn't sweat."},
+ {c:"Heat",k:"conduct",q:"A metal bench and a wooden bench sit outside at the same temperature. Why does the metal one feel colder?",o:["Metal pulls heat from your hand faster","Metal is actually colder","Wood makes its own heat","Metal is wetter"],a:0,m:"People think the metal is actually colder. Both are the same temperature. Metal just pulls heat from your hand faster.",w:"Both are the same temperature, but metal conducts heat away from your skin faster, so it feels colder."},
+ {c:"Heat",k:"conduct",q:"You drop ice in a warm drink. Which way does heat move?",o:["From the drink into the ice","From the ice into the drink","Both ways equally","Heat doesn't move"],a:0,m:"People think cold flows from the ice into the drink. There's no \"cold\" flowing. Heat leaves the warm drink and goes into the ice.",w:"Heat always flows from warmer to colder. 'Cold' is just less heat."},
+ {c:"Heat",k:"convect",q:"In a closed room with a heater running, where is the air usually warmest?",o:["Near the ceiling","Near the floor","In the middle","The same everywhere"],a:0,m:"People think the heat stays down by the heater. Warm air is lighter, so it rises to the ceiling.",w:"Warm air is lighter than cool air, so it rises."},
+ {c:"Heat",k:"convect",q:"Why do AC supply vents work well when placed high on a wall or ceiling?",o:["Cool air sinks and spreads through the room","Cool air rises","They are easier to reach","Dust collects at the floor"],a:0,m:"People think vents should be low because that's where people are. Cool air sinks on its own, so blowing it in high lets it fall through the whole room.",w:"Cool air is heavier and falls, mixing through the room on the way down."},
+ {c:"Heat",k:"radiate",q:"How does heat from the sun reach you through empty space?",o:["Radiation","Conduction","Convection","Steam"],a:0,m:"People think heat needs air to travel. Radiant heat crosses empty space, the same way you feel a campfire on your face.",w:"Radiant heat travels as waves and needs no air or material to move through."},
+ {c:"Heat",k:"radiate",q:"A black car and a white car sit in the same sun. Which gets hotter inside?",o:["The black car","The white car","They heat the same","Neither heats up"],a:0,m:"People think paint color doesn't matter inside. Dark paint soaks up sunlight as heat. White bounces it off.",w:"Dark colors absorb more radiant heat. Light colors reflect more of it."},
+ {c:"Heat",k:"expand",q:"A metal lid is stuck on a glass jar. Why does running hot water over the lid help?",o:["The metal expands more than the glass","The water makes it slippery","The glass shrinks","Heat softens the metal"],a:0,m:"People think the hot water makes the lid slippery. The metal lid expands and loosens its grip.",w:"Metal grows more with heat than glass does, so the lid loosens."},
+ {c:"Heat",k:"expand",q:"Why do bridges have small gaps called expansion joints?",o:["To let the steel and concrete grow and shrink with temperature","To let water drain","To save material","To make noise as a warning"],a:0,m:"People think the gaps are for rain to drain. They give the bridge room to grow and shrink with the temperature.",w:"Materials expand in heat and shrink in cold. Without gaps, the bridge would crack or buckle."},
+ {c:"Heat",k:"gas",q:"A sealed tank of gas is heated. What happens to the pressure inside?",o:["It goes up","It goes down","It stays the same","It drops to zero"],a:0,m:"People think heating makes gas \"thinner,\" so the pressure drops. In a sealed tank, hotter gas pushes harder on the walls.",w:"Hotter gas molecules move faster and hit the walls harder, raising pressure."},
+ {c:"Heat",k:"gas",q:"A refrigerant cylinder is left in hot sun. Its pressure will be:",o:["Higher than in the shade","Lower than in the shade","The same","Zero"],a:0,m:"People think a sealed tank's pressure can't change. Heat raises the pressure even in a closed tank. That's why refrigerant tanks shouldn't sit in the sun.",w:"Heat raises the pressure of the refrigerant in a closed cylinder. That's why you never leave tanks in the sun."},
+ {c:"Heat",k:"evap",q:"Why does sweating cool you down?",o:["Evaporating sweat carries heat away from your skin","Sweat is cold when it comes out","Sweat blocks the sun","Salt cools the skin"],a:0,m:"People think sweat itself is cold. It's the evaporating that carries the heat away.",w:"Turning liquid into vapor takes heat. Your skin gives up that heat. An AC evaporator coil works the same way."},
+ {c:"Heat",k:"evap",q:"A ceiling fan makes you feel cooler in summer mainly because:",o:["Moving air speeds up evaporation from your skin","It lowers the room temperature a lot","It blows cold air from outside","It removes oxygen"],a:0,m:"People think the fan makes cold air. It just moves air over your skin so sweat evaporates faster.",w:"The fan doesn't cool the room. It moves air over your skin so sweat evaporates faster."},
+ {c:"Heat",k:"evap",q:"In an air conditioner, the refrigerant absorbs heat from the house air when it:",o:["Boils (evaporates) in the indoor coil","Freezes into ice","Turns into a solid","Leaves the system"],a:0,m:"People think \"cold\" comes from something freezing. The refrigerant soaks up heat when it boils in the indoor coil.",w:"Liquid refrigerant boils in the evaporator coil and soaks up heat from the air blowing across it."},
  // Electricity
- {c:"Electricity",k:"circuit",p:{mode:"series"},q:"Two bulbs are wired in series (one path). One burns out. What happens to the other?",o:["It goes out too","It gets brighter","It stays the same","It flickers"],a:0,w:"In series there is only one path. A dead bulb breaks the path for both."},
- {c:"Electricity",k:"circuit",p:{mode:"parallel"},q:"Two bulbs are wired in parallel (separate paths). One burns out. What happens to the other?",o:["It stays lit","It goes out too","It gets dimmer","It explodes"],a:0,w:"Each bulb has its own path, so the other one keeps working. That's how house wiring works."},
- {c:"Electricity",k:"circuit",p:{mode:"battery"},q:"Two 1.5-volt batteries are connected end to end (in series). What is the total voltage?",o:["3 volts","1.5 volts","0.75 volts","6 volts"],a:0,w:"Batteries in series add their voltages: 1.5 + 1.5 = 3 volts."},
- {c:"Electricity",k:"circuit",p:{mode:"switch"},q:"When a light switch is turned off, the circuit is:",o:["Open, so no current flows","Closed, so current flows","Shorted","Grounded"],a:0,w:"Off means the switch opens a gap in the path, so current can't flow."},
- {c:"Electricity",k:"circuit",p:{mode:"fuse"},q:"What does a fuse or circuit breaker do?",o:["Cuts power when too much current flows","Raises the voltage","Stores electricity","Makes lights brighter"],a:0,w:"It opens the circuit if current gets dangerously high, protecting the wires from overheating."},
- {c:"Electricity",k:"circuit",q:"Which material is best for electrical wire?",o:["Copper","Rubber","Glass","Wood"],a:0,w:"Copper conducts electricity very well. Rubber, glass and wood are insulators."},
- {c:"Electricity",k:"circuit",p:{mode:"more"},q:"More bulbs are added in series to the same battery. Each bulb becomes:",o:["Dimmer","Brighter","Unchanged","Hotter"],a:0,w:"The bulbs share the same voltage, so each gets less and glows dimmer."},
- {c:"Electricity",k:"circuit",q:"Why is wire covered in plastic or rubber?",o:["They don't conduct electricity, so they protect you","They make the wire faster","They add more current","They make the wire lighter"],a:0,w:"Plastic and rubber are insulators. They keep the current inside the wire."},
+ {c:"Electricity",k:"circuit",p:{mode:"series"},q:"Two bulbs are wired in series (one path). One burns out. What happens to the other?",o:["It goes out too","It gets brighter","It stays the same","It flickers"],a:0,m:"People think the other bulb is fine since it isn't broken. In series there's only one path, so one break stops everything.",w:"In series there is only one path. A dead bulb breaks the path for both."},
+ {c:"Electricity",k:"circuit",p:{mode:"parallel"},q:"Two bulbs are wired in parallel (separate paths). One burns out. What happens to the other?",o:["It stays lit","It goes out too","It gets dimmer","It explodes"],a:0,m:"People use the series rule here. Parallel gives each bulb its own path, so the others keep going.",w:"Each bulb has its own path, so the other one keeps working. That's how house wiring works."},
+ {c:"Electricity",k:"circuit",p:{mode:"battery"},q:"Two 1.5-volt batteries are connected end to end (in series). What is the total voltage?",o:["3 volts","1.5 volts","0.75 volts","6 volts"],a:0,m:"People think the voltage stays at 1.5 V. Batteries stacked end to end add up.",w:"Batteries in series add their voltages: 1.5 + 1.5 = 3 volts."},
+ {c:"Electricity",k:"circuit",p:{mode:"switch"},q:"When a light switch is turned off, the circuit is:",o:["Open, so no current flows","Closed, so current flows","Shorted","Grounded"],a:0,m:"People think \"off\" means \"closed.\" Closed means connected and working. Off means the path is open.",w:"Off means the switch opens a gap in the path, so current can't flow."},
+ {c:"Electricity",k:"circuit",p:{mode:"fuse"},q:"What does a fuse or circuit breaker do?",o:["Cuts power when too much current flows","Raises the voltage","Stores electricity","Makes lights brighter"],a:0,m:"People think a fuse stores or boosts power. It's a safety break that cuts the power when too much current flows.",w:"It opens the circuit if current gets dangerously high, protecting the wires from overheating."},
+ {c:"Electricity",k:"circuit",q:"Which material is best for electrical wire?",o:["Copper","Rubber","Glass","Wood"],a:0,m:"People pick rubber because cords are covered in it. The rubber is the insulation. The copper inside carries the current.",w:"Copper conducts electricity very well. Rubber, glass and wood are insulators."},
+ {c:"Electricity",k:"circuit",p:{mode:"more"},q:"More bulbs are added in series to the same battery. Each bulb becomes:",o:["Dimmer","Brighter","Unchanged","Hotter"],a:0,m:"People think more bulbs means more light from each one. In series they share the same voltage, so each gets less.",w:"The bulbs share the same voltage, so each gets less and glows dimmer."},
+ {c:"Electricity",k:"circuit",q:"Why is wire covered in plastic or rubber?",o:["They don't conduct electricity, so they protect you","They make the wire faster","They add more current","They make the wire lighter"],a:0,m:"People think it's just for color or grip. It keeps the current inside the wire and away from you.",w:"Plastic and rubber are insulators. They keep the current inside the wire."},
  // Ramps
- {c:"Ramps",k:"ramp",p:{h:3,lens:[4,8,12]},q:"You push a heavy cart onto a 3-foot-high platform. Which ramp needs the least force?",o:["A 12-foot ramp","An 8-foot ramp","A 4-foot ramp","All the same"],a:0,w:"A longer ramp to the same height is less steep, so each step takes less force."},
- {c:"Ramps",k:"ramp",p:{h:3,lens:[4,12]},q:"Using a long ramp instead of a short one to reach the same height means:",o:["Less force, but a longer distance","More force and a longer distance","Less force and a shorter distance","No difference"],a:0,w:"Machines trade force for distance. You push less hard, but for longer."},
- {c:"Ramps",k:"ramp",q:"Two screws are the same size. One has more threads per inch. That screw is:",o:["Easier to turn but needs more turns","Harder to turn but needs fewer turns","Exactly the same","Impossible to turn"],a:0,w:"A screw is a ramp wrapped around a post. Finer threads are a gentler ramp: easier, but more turns."},
- {c:"Ramps",k:"ramp",q:"Why do mountain roads zigzag back and forth?",o:["Zigzags make the road less steep","They're cheaper to build","To slow down speeders","To avoid trees"],a:0,w:"A zigzag is a long ramp. Less steep means cars need less force to climb."},
- {c:"Ramps",k:"ramp",p:{h:2,lens:[10],w:100},q:"A 100 lb box is pushed up a 10-foot ramp to a height of 2 feet. Ignoring friction, about how much force is needed?",o:["20 lb","100 lb","50 lb","10 lb"],a:0,w:"Force × ramp length = weight × height. 100 × 2 ÷ 10 = 20 lb."},
- {c:"Ramps",k:"ramp",q:"Which axe splits wood more easily?",o:["One with a thin, sharp wedge","One with a thick, blunt wedge","Both the same","One with a round edge"],a:0,w:"A wedge is a ramp. A thin wedge pushes the wood apart with less force."},
+ {c:"Ramps",k:"ramp",p:{h:3,lens:[4,8,12]},q:"You push a heavy cart onto a 3-foot-high platform. Which ramp needs the least force?",o:["A 12-foot ramp","An 8-foot ramp","A 4-foot ramp","All the same"],a:0,m:"People pick the shortest ramp because it's less distance. Shorter also means steeper, and steeper takes more force.",w:"A longer ramp to the same height is less steep, so each step takes less force."},
+ {c:"Ramps",k:"ramp",p:{h:3,lens:[4,12]},q:"Using a long ramp instead of a short one to reach the same height means:",o:["Less force, but a longer distance","More force and a longer distance","Less force and a shorter distance","No difference"],a:0,m:"People expect a longer ramp to be harder work. You push less hard, just for longer.",w:"Machines trade force for distance. You push less hard, but for longer."},
+ {c:"Ramps",k:"ramp",q:"Two screws are the same size. One has more threads per inch. That screw is:",o:["Easier to turn but needs more turns","Harder to turn but needs fewer turns","Exactly the same","Impossible to turn"],a:0,m:"People think more threads makes a screw harder to turn. Finer threads are a gentler ramp: easier each turn, but more turns.",w:"A screw is a ramp wrapped around a post. Finer threads are a gentler ramp: easier, but more turns."},
+ {c:"Ramps",k:"ramp",q:"Why do mountain roads zigzag back and forth?",o:["Zigzags make the road less steep","They're cheaper to build","To slow down speeders","To avoid trees"],a:0,m:"People think zigzags waste distance. They make the climb less steep, so cars need less force.",w:"A zigzag is a long ramp. Less steep means cars need less force to climb."},
+ {c:"Ramps",k:"ramp",p:{h:2,lens:[10],w:100},q:"A 100 lb box is pushed up a 10-foot ramp to a height of 2 feet. Ignoring friction, about how much force is needed?",o:["20 lb","100 lb","50 lb","10 lb"],a:0,m:"People guess 100 lb because the box weighs 100 lb. The ramp spreads the 2 ft lift over 10 ft of pushing: 100 × 2 ÷ 10 = 20 lb.",w:"Force × ramp length = weight × height. 100 × 2 ÷ 10 = 20 lb."},
+ {c:"Ramps",k:"ramp",q:"Which axe splits wood more easily?",o:["One with a thin, sharp wedge","One with a thick, blunt wedge","Both the same","One with a round edge"],a:0,m:"People think a thicker, heavier axe splits better. A thin wedge pushes the wood apart with less force.",w:"A wedge is a ramp. A thin wedge pushes the wood apart with less force."},
  // Stability
- {c:"Balance",k:"stable",q:"Which shape is hardest to tip over?",o:["Wide and low","Tall and narrow","Tall and wide at the top","Round on the bottom"],a:0,w:"A low center of gravity over a wide base stays stable."},
- {c:"Balance",k:"stable",q:"You lean far out to the side on a ladder. Why might it tip?",o:["Your weight moves outside the ladder's base","The ladder gets lighter","The ladder gets shorter","The ground pushes it"],a:0,w:"Once the center of gravity moves past the edge of the base, the ladder tips."},
- {c:"Balance",k:"stable",q:"When you carry a heavy bucket in your right hand, you lean left. Why?",o:["To keep your center of gravity over your feet","To make the bucket lighter","Because your left side is stronger","It doesn't help"],a:0,w:"Leaning shifts your weight back over your feet so you don't tip."},
- {c:"Balance",k:"stable",q:"A truck loaded high with cargo is more likely to roll over on a turn because:",o:["Its center of gravity is higher","It is lighter","Its tires are softer","It goes slower"],a:0,w:"A high center of gravity is easier to push past the wheels' edge."},
- {c:"Balance",k:"stable",q:"Where should the heaviest items go on a rolling shelf cart?",o:["On the bottom shelf","On the top shelf","On the middle shelf","Spread evenly on top"],a:0,w:"Weight on the bottom keeps the center of gravity low, so the cart won't tip."}
+ {c:"Balance",k:"stable",q:"Which shape is hardest to tip over?",o:["Wide and low","Tall and narrow","Tall and wide at the top","Round on the bottom"],a:0,m:"People think tall and heavy is stable. Low and wide is what keeps things from tipping.",w:"A low center of gravity over a wide base stays stable."},
+ {c:"Balance",k:"stable",q:"You lean far out to the side on a ladder. Why might it tip?",o:["Your weight moves outside the ladder's base","The ladder gets lighter","The ladder gets shorter","The ground pushes it"],a:0,m:"People think ladders tip because they slip. Leaning moves your weight past the edge of the ladder's base.",w:"Once the center of gravity moves past the edge of the base, the ladder tips."},
+ {c:"Balance",k:"stable",q:"When you carry a heavy bucket in your right hand, you lean left. Why?",o:["To keep your center of gravity over your feet","To make the bucket lighter","Because your left side is stronger","It doesn't help"],a:0,m:"People think leaning is just a habit. It keeps your weight over your feet so you don't tip.",w:"Leaning shifts your weight back over your feet so you don't tip."},
+ {c:"Balance",k:"stable",q:"A truck loaded high with cargo is more likely to roll over on a turn because:",o:["Its center of gravity is higher","It is lighter","Its tires are softer","It goes slower"],a:0,m:"People think a heavier truck is safer. Weight piled up high tips over more easily.",w:"A high center of gravity is easier to push past the wheels' edge."},
+ {c:"Balance",k:"stable",q:"Where should the heaviest items go on a rolling shelf cart?",o:["On the bottom shelf","On the top shelf","On the middle shelf","Spread evenly on top"],a:0,m:"People put heavy things on top to keep an eye on them. Heavy on the bottom keeps the cart from tipping.",w:"Weight on the bottom keeps the center of gravity low, so the cart won't tip."}
 ];
 
 /* ---------- animations (canvas 360x200), one per concept ---------- */
@@ -285,20 +287,83 @@ function arrow(c, x1, y1, x2, y2, col, w = 3) {
   c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - 10 * Math.cos(a - .45), y2 - 10 * Math.sin(a - .45)); c.lineTo(x2 - 10 * Math.cos(a + .45), y2 - 10 * Math.sin(a + .45)); c.fill();
 }
 function circ(c, x, y, r, fill, stroke, w = 2) { c.beginPath(); c.arc(x, y, r, 0, TAU); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = w; c.stroke(); } }
+function ground(c, y) { ln(c, 10, y, 350, y, COL.muted, 2); }
+function mix(a, b, f) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * f)).join(",")})`; }
+function rectPt(x, y, w, h, s) { const P = 2 * (w + h); let d = ((s % 1) + 1) % 1 * P; if (d < w) return [x + d, y]; d -= w; if (d < h) return [x + w, y + d]; d -= h; if (d < w) return [x + w - d, y + h]; d -= w; return [x, y + h - d]; }
+function flame(c, x, y, t) { const h = 22 + 4 * Math.sin(t * 12); c.fillStyle = COL.hot; c.beginPath(); c.moveTo(x - 10, y); c.quadraticCurveTo(x - 12, y - h * .6, x, y - h); c.quadraticCurveTo(x + 12, y - h * .6, x + 10, y); c.fill(); c.fillStyle = COL.glow; c.beginPath(); c.moveTo(x - 5, y); c.quadraticCurveTo(x - 5, y - h * .4, x, y - h * .55); c.quadraticCurveTo(x + 5, y - h * .4, x + 5, y); c.fill(); }
+function rand(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+
+/* ---------- real-object drawing helpers ---------- */
+const MAT = {
+  copper: ["#5e2f14", "#a4562b", "#eaa576", "#b8693a", "#5e2f14"], steel: ["#4f565e", "#98a0a9", "#e6eaee", "#a9b0b8", "#555c64"],
+  brass: ["#6e4a10", "#c08a2e", "#f2cc72", "#c08a2e", "#6e4a10"], wood: ["#6f4421", "#a86f3c", "#c58a52", "#a56d3b", "#6a401e"],
+  alum: ["#9aa3ab", "#d3d8dc", "#f4f6f7", "#c9ced3", "#959ea6"], rubber: ["#0d0e10", "#2c2f33", "#4a4e53", "#26292c", "#0d0e10"],
+  cardboard: "#c9975a", cardEdge: "#946733", tape: "#ead9ad", rope: "#c9a66b", ropeDark: "#8a6b39", skin: "#e2b48c", oil: "#c7862a"
+};
+function band(c, x, y, w, h, stops, vertical = true) { const g = vertical ? c.createLinearGradient(0, y, 0, y + h) : c.createLinearGradient(x, 0, x + w, 0); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); c.fillStyle = g; c.fillRect(x, y, w, h); }
+function pipe(c, x, y, len, d, mat = "copper") { band(c, x, y, len, d, MAT[mat]); c.fillStyle = MAT[mat][1]; c.beginPath(); c.ellipse(x + len, y + d / 2, d * .2, d / 2, 0, 0, TAU); c.fill(); c.fillStyle = "#24140a"; c.beginPath(); c.ellipse(x + len, y + d / 2, d * .11, d * .32, 0, 0, TAU); c.fill(); }
+function woodBar(c, x, y, len, d) { band(c, x, y, len, d, MAT.wood); c.save(); c.beginPath(); c.rect(x, y, len, d); c.clip(); c.strokeStyle = "rgba(60,32,10,.5)"; c.lineWidth = 1;
+  for (let k = 0; k < 5; k++) { c.beginPath(); for (let xx = 0; xx <= len; xx += 5) c.lineTo(x + xx, y + d * (k + .5) / 5 + Math.sin(xx / 21 + k * 2.3) * 1.5); c.stroke(); }
+  c.fillStyle = "rgba(60,32,10,.45)"; c.beginPath(); c.ellipse(x + len * .62, y + d * .45, 5, 2, 0, 0, TAU); c.fill(); c.restore(); }
+function crate(c, cx, bottom, w, h, label) { c.fillStyle = MAT.cardboard; c.fillRect(cx - w / 2, bottom - h, w, h); c.strokeStyle = MAT.cardEdge; c.lineWidth = 1.5; c.strokeRect(cx - w / 2, bottom - h, w, h);
+  c.fillStyle = MAT.tape; c.fillRect(cx - w * .08, bottom - h, w * .16, h * .42); ln(c, cx - w / 2, bottom - h * .58, cx + w / 2, bottom - h * .58, MAT.cardEdge, 1);
+  if (label) txt(c, label, cx, bottom - h * .2, "#3b2510", Math.max(9, Math.min(13, h * .32))); }
+function condenserUnit(c, cx, top, w, h, label) { band(c, cx - w / 2, top, w, h, ["#7f868d", "#c3c8cd", "#e2e5e8", "#b3b9bf", "#737a81"], false);
+  for (let x = cx - w / 2 + 5; x < cx + w / 2 - 3; x += 3.5) ln(c, x, top + 8, x, top + h - 4, "rgba(50,56,62,.4)", 1);
+  c.fillStyle = "#3a4046"; c.fillRect(cx - w / 2 - 3, top, w + 6, 6); c.strokeStyle = "#555c63"; c.lineWidth = 1.2; c.strokeRect(cx - w / 2, top, w, h);
+  if (label) { c.fillStyle = "rgba(255,255,255,.9)"; c.fillRect(cx - 27, top + h / 2 - 8, 54, 16); txt(c, label, cx, top + h / 2 + 4, "#1b2228", 11); } }
+function car(c, cx, ground, w, body, label, labelCol = "#fff") { const h = w * .32, x = cx - w / 2, y = ground - w * .12;
+  c.fillStyle = body; c.beginPath(); c.moveTo(x + 2, y); c.lineTo(x, y - h * .5); c.quadraticCurveTo(x + w * .04, y - h * .62, x + w * .2, y - h * .64); c.lineTo(x + w * .33, y - h); c.lineTo(x + w * .69, y - h);
+  c.lineTo(x + w * .82, y - h * .64); c.lineTo(x + w * .96, y - h * .56); c.quadraticCurveTo(x + w, y - h * .35, x + w - 1, y); c.closePath(); c.fill();
+  c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 1; c.stroke();
+  c.fillStyle = "#bfe0f2"; c.beginPath(); c.moveTo(x + w * .36, y - h * .92); c.lineTo(x + w * .5, y - h * .92); c.lineTo(x + w * .5, y - h * .66); c.lineTo(x + w * .25, y - h * .66); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(x + w * .53, y - h * .92); c.lineTo(x + w * .67, y - h * .92); c.lineTo(x + w * .78, y - h * .66); c.lineTo(x + w * .53, y - h * .66); c.closePath(); c.fill();
+  c.fillStyle = "#ffe08a"; c.fillRect(x + w * .955, y - h * .5, w * .035, h * .12); c.fillStyle = "#d33"; c.fillRect(x + 1, y - h * .48, w * .025, h * .12);
+  [x + w * .22, x + w * .78].forEach(wx => { circ(c, wx, ground - w * .11, w * .11, "#17181a"); circ(c, wx, ground - w * .11, w * .062, "#b4bbc2"); circ(c, wx, ground - w * .11, w * .02, "#4a4f55"); });
+  if (label) txt(c, label, cx, y - h * .2, labelCol, 11); }
+function person(c, x, feet, h, shirt, label) { const hr = h * .085, headY = feet - h + hr;
+  c.fillStyle = "#2e3a4e"; c.fillRect(x - h * .1, feet - h * .45, h * .085, h * .45); c.fillRect(x + h * .015, feet - h * .45, h * .085, h * .45);
+  c.fillStyle = shirt; c.beginPath(); c.roundRect(x - h * .13, headY + hr + 2, h * .26, h * .4, h * .05); c.fill();
+  c.strokeStyle = shirt; c.lineWidth = h * .055; c.lineCap = "round"; ln(c, x - h * .14, headY + hr + 6, x - h * .17, feet - h * .52, shirt, h * .055); ln(c, x + h * .14, headY + hr + 6, x + h * .17, feet - h * .52, shirt, h * .055);
+  circ(c, x, headY, hr, MAT.skin); c.fillStyle = "#3b2a1c"; c.beginPath(); c.arc(x, headY - hr * .1, hr * 1.02, Math.PI * 1.05, Math.PI * 1.95); c.fill();
+  if (label) txt(c, label, x, feet - h - 6, COL.fg, 11); return headY; }
+function kettlebell(c, cx, bottom, r, label) { c.strokeStyle = "#2b2e33"; c.lineWidth = r * .3; c.beginPath(); c.arc(cx, bottom - r * 1.75, r * .55, Math.PI, 0); c.stroke();
+  const g = c.createRadialGradient(cx - r * .35, bottom - r * 1.3, r * .1, cx, bottom - r, r * 1.1); g.addColorStop(0, "#747a82"); g.addColorStop(1, "#16181b"); c.fillStyle = g;
+  c.beginPath(); c.arc(cx, bottom - r, r, 0, TAU); c.fill(); txt(c, label, cx, bottom - r + 4, "#f2f2f2", Math.max(9, Math.min(12, r * .6))); }
+function rope(c, x1, y1, x2, y2, w = 3) { ln(c, x1, y1, x2, y2, MAT.rope, w); c.save(); c.setLineDash([3, 3]); ln(c, x1, y1, x2, y2, MAT.ropeDark, w * .45); c.restore(); }
+function hexBolt(c, x, y, r, a = 0) { c.fillStyle = "#5b6168"; c.beginPath(); for (let k = 0; k < 6; k++) { const q = a + k * TAU / 6; c.lineTo(x + r * Math.cos(q), y + r * Math.sin(q)); } c.closePath(); c.fill(); c.strokeStyle = "#2f3439"; c.lineWidth = 1; c.stroke(); circ(c, x, y, r * .45, "#3b4046"); }
+function wrenchTool(c, bx, by, a, len, w = 12) { c.save(); c.translate(bx, by); c.rotate(a); band(c, 0, -w / 2, len, w, MAT.steel);
+  const g = c.createRadialGradient(-3, -3, 2, 0, 0, w * 1.7); g.addColorStop(0, "#eef1f3"); g.addColorStop(1, "#7d858d"); c.fillStyle = g; c.beginPath(); c.arc(0, 0, w * 1.55, 0, TAU); c.fill();
+  c.fillStyle = "#8f979f"; c.beginPath(); c.arc(len, 0, w * .85, 0, TAU); c.fill(); c.restore(); hexBolt(c, bx, by, w * .8, a); }
+function torch(c, x, y, t) { band(c, x - 44, y - 7, 26, 14, ["#9b1b1b", "#d43a2f", "#f07a6e", "#c8352b", "#8a1717"]); band(c, x - 18, y - 3, 14, 6, MAT.brass);
+  const L = 20 + 3 * Math.sin(t * 14); c.fillStyle = "rgba(70,130,255,.75)"; c.beginPath(); c.moveTo(x - 4, y - 5); c.quadraticCurveTo(x + L * .6, y - 6, x + L, y); c.quadraticCurveTo(x + L * .6, y + 6, x - 4, y + 5); c.fill();
+  c.fillStyle = "rgba(190,230,255,.9)"; c.beginPath(); c.moveTo(x - 4, y - 2); c.quadraticCurveTo(x + L * .3, y - 2, x + L * .5, y); c.quadraticCurveTo(x + L * .3, y + 2, x - 4, y + 2); c.fill(); }
+function battery(c, cx, cy, label = "1.5V", rot = 0, len = 44, d = 17) { c.save(); c.translate(cx, cy); c.rotate(rot);
+  band(c, -len / 2, -d / 2, len - 4, d, ["#0b0b0b", "#333", "#5b5b5b", "#262626", "#0b0b0b"]); band(c, len * .14, -d / 2, len * .32, d, MAT.brass); band(c, len / 2 - 4, -d * .22, 4, d * .44, MAT.steel);
+  txt(c, label, -len * .12, 4, "#f0f0f0", 9); txt(c, "+", len * .3, 4, "#3b2a05", 11); c.restore(); }
+function bulbAt(c, x, y, b, dead) {
+  if (b > 0) { const g = c.createRadialGradient(x, y - 3, 2, x, y - 3, 32); g.addColorStop(0, `rgba(255,214,80,${.6 * b})`); g.addColorStop(1, "rgba(255,214,80,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y - 3, 32, 0, TAU); c.fill(); }
+  c.fillStyle = b > 0 ? `rgba(255,238,160,${.55 + .45 * b})` : "rgba(205,218,228,.45)"; c.beginPath(); c.arc(x, y - 4, 11, Math.PI * .78, Math.PI * .22); c.lineTo(x + 5, y + 8); c.lineTo(x - 5, y + 8); c.closePath(); c.fill(); c.strokeStyle = "#8a96a3"; c.lineWidth = 1.2; c.stroke();
+  c.strokeStyle = b > 0 ? "#fff6c8" : "#666"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x - 3, y + 7); c.lineTo(x - 3, y - 2); c.lineTo(x - 1, y - 5); c.lineTo(x + 1, y - 2); c.lineTo(x + 3, y - 5); c.lineTo(x + 3, y + 7); c.stroke();
+  band(c, x - 5, y + 8, 10, 7, MAT.steel); ln(c, x - 5, y + 10.5, x + 5, y + 10.5, "#5b6168", 1); ln(c, x - 5, y + 13, x + 5, y + 13, "#5b6168", 1); circ(c, x, y + 16, 2, "#2b2f33");
+  if (dead) { ln(c, x - 9, y - 12, x + 9, y + 6, COL.bad, 3); ln(c, x + 9, y - 12, x - 9, y + 6, COL.bad, 3); } }
 function gear(c, x, y, r, n, a) {
   c.beginPath(); const st = TAU / n;
   for (let k = 0; k < n; k++) { const b = a + k * st;
     [[r - 5, 0], [r + 5, .18], [r + 5, .45], [r - 5, .62]].forEach(([rr, f], j) => { const px = x + rr * Math.cos(b + f * st), py = y + rr * Math.sin(b + f * st); (k === 0 && j === 0) ? c.moveTo(px, py) : c.lineTo(px, py); }); }
-  c.closePath(); c.fillStyle = COL.sheet; c.fill(); c.strokeStyle = COL.fg; c.lineWidth = 2; c.stroke();
-  circ(c, x, y, 5, COL.fg); ln(c, x, y, x + (r - 10) * Math.cos(a), y + (r - 10) * Math.sin(a), COL.accent, 3);
+  c.closePath(); const g = c.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r + 5); g.addColorStop(0, "#eef1f4"); g.addColorStop(.6, "#a7afb7"); g.addColorStop(1, "#6b737b");
+  c.fillStyle = g; c.fill(); c.strokeStyle = "#454b52"; c.lineWidth = 1.5; c.stroke();
+  circ(c, x, y, r * .55, null, "rgba(60,66,72,.5)", 1.5); circ(c, x, y, Math.max(5, r * .14), "#3b4046"); ln(c, x + r * .2 * Math.cos(a), y + r * .2 * Math.sin(a), x + (r - 10) * Math.cos(a), y + (r - 10) * Math.sin(a), COL.accent, 3);
 }
-function pulleyWheel(c, x, y, r, a) { circ(c, x, y, r, COL.sheet, COL.fg, 2.5); circ(c, x, y, 4, COL.fg); ln(c, x, y, x + (r - 4) * Math.cos(a), y + (r - 4) * Math.sin(a), COL.accent, 3); }
-function ground(c, y) { ln(c, 10, y, 350, y, COL.muted, 2); }
-function mix(a, b, f) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * f)).join(",")})`; }
-function rectPt(x, y, w, h, s) { const P = 2 * (w + h); let d = ((s % 1) + 1) % 1 * P; if (d < w) return [x + d, y]; d -= w; if (d < h) return [x + w, y + d]; d -= h; if (d < w) return [x + w - d, y + h]; d -= w; return [x, y + h - d]; }
-function bulbAt(c, x, y, b, dead) { if (b > 0) { c.globalAlpha = .4 * b; circ(c, x, y, 22, COL.glow); c.globalAlpha = 1; } circ(c, x, y, 10, b > 0 ? mix(COL.sheet, COL.glow, Math.min(1, .25 + b * .75)) : COL.sheet, COL.fg, 2); if (dead) { ln(c, x - 9, y - 9, x + 9, y + 9, COL.bad, 3); ln(c, x + 9, y - 9, x - 9, y + 9, COL.bad, 3); } }
-function flame(c, x, y, t) { const h = 22 + 4 * Math.sin(t * 12); c.fillStyle = COL.hot; c.beginPath(); c.moveTo(x - 10, y); c.quadraticCurveTo(x - 12, y - h * .6, x, y - h); c.quadraticCurveTo(x + 12, y - h * .6, x + 10, y); c.fill(); c.fillStyle = COL.glow; c.beginPath(); c.moveTo(x - 5, y); c.quadraticCurveTo(x - 5, y - h * .4, x, y - h * .55); c.quadraticCurveTo(x + 5, y - h * .4, x + 5, y); c.fill(); }
-function rand(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+function pulleyWheel(c, x, y, r, a) { const g = c.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r); g.addColorStop(0, "#eef1f4"); g.addColorStop(1, "#78808a"); circ(c, x, y, r, g);
+  circ(c, x, y, r - 3, null, "#4b5157", 2); circ(c, x, y, r * .3, null, "rgba(60,66,72,.6)", 1.5); circ(c, x, y, Math.max(3, r * .12), "#3b4046");
+  ln(c, x + r * .3 * Math.cos(a), y + r * .3 * Math.sin(a), x + (r - 5) * Math.cos(a), y + (r - 5) * Math.sin(a), COL.accent, 3); }
+function tire(c, x, y, r, a) { circ(c, x, y, r, "#17181a"); circ(c, x, y, r * .62, "#b4bbc2"); for (let k = 0; k < 5; k++) { const q = a + k * TAU / 5; ln(c, x, y, x + r * .58 * Math.cos(q), y + r * .58 * Math.sin(q), "#7d858d", 3); } circ(c, x, y, r * .15, "#3b4046");
+  ln(c, x + r * .7 * Math.cos(a), y + r * .7 * Math.sin(a), x + r * .95 * Math.cos(a), y + r * .95 * Math.sin(a), COL.accent, 3); }
+function sun(c, x, y, r, t) { for (let k = 0; k < 12; k++) { const q = k * TAU / 12 + t * .2; ln(c, x + (r + 4) * Math.cos(q), y + (r + 4) * Math.sin(q), x + (r + 12) * Math.cos(q), y + (r + 12) * Math.sin(q), "#ffb703", 3); }
+  const g = c.createRadialGradient(x - r * .3, y - r * .3, 2, x, y, r); g.addColorStop(0, "#fff3b0"); g.addColorStop(1, "#ffb703"); circ(c, x, y, r, g); }
+function steelWall(c, pts, w = 5) { c.strokeStyle = "#8d959e"; c.lineWidth = w; c.lineJoin = "round"; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.stroke(); }
+function waterFill(c, x, y, w, h) { if (h <= 0) return; const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "rgba(120,190,240,.85)"); g.addColorStop(1, "rgba(40,110,190,.9)"); c.fillStyle = g; c.fillRect(x, y, w, h); ln(c, x, y + 1, x + w, y + 1, "rgba(255,255,255,.6)", 1.5); }
 
 const ANIM = {
  gears: { cap: P => P.mode === "shaft" ? "Two gears locked on one shaft spin together: same direction, same rpm, even though they're different sizes."
@@ -345,9 +410,11 @@ const ANIM = {
    const k = 64 / Math.max(grow ? 4 : d1, d2), r1 = d1 * k, r2 = d2 * k, x1 = 95, x2 = 255, y = 100, w1 = 3;
    const v = w1 * r1 * (loose ? .35 : 1); S.s += v * dt; S.s2 += w1 * dt;
    c.save(); c.setLineDash([10, 6]); c.lineDashOffset = -S.s;
-   ln(c, x1, y - r1, x2, y - r2, COL.fg, 3);
-   if (loose) { c.strokeStyle = COL.fg; c.lineWidth = 3; c.beginPath(); c.moveTo(x2, y + r2); c.quadraticCurveTo((x1 + x2) / 2, y + r2 + 40, x1, y + r1); c.stroke(); }
-   else ln(c, x2, y + r2, x1, y + r1, COL.fg, 3);
+   band(c, x1 - 70, y - 26, 48, 52, ["#3d4349", "#69717a", "#3d4349"]); for (let k = 0; k < 6; k++) ln(c, x1 - 66 + k * 8, y - 26, x1 - 66 + k * 8, y + 26, "rgba(0,0,0,.35)", 2); band(c, x1 - 22, y - 4, 22, 8, MAT.steel);
+   circ(c, x2, y, r2 + 16, null, "rgba(120,128,136,.5)", 10);
+   ln(c, x1, y - r1, x2, y - r2, "#1d1f22", 5);
+   if (loose) { c.strokeStyle = "#1d1f22"; c.lineWidth = 5; c.beginPath(); c.moveTo(x2, y + r2); c.quadraticCurveTo((x1 + x2) / 2, y + r2 + 40, x1, y + r1); c.stroke(); }
+   else ln(c, x2, y + r2, x1, y + r1, "#1d1f22", 5);
    c.restore();
    pulleyWheel(c, x1, y, r1, S.s2); pulleyWheel(c, x2, y, r2, S.s / r2);
    const out = loose ? Math.round(rpm * d1 / d2 * .35) : Math.round(rpm * d1 / d2);
@@ -359,65 +426,72 @@ const ANIM = {
    pulleyWheel(c, 100, 100, 45, t * 1.3); pulleyWheel(c, 260, 100, 45, -t * 1.3); txt(c, "clockwise ↻", 100, 175, COL.accent, 13); txt(c, "counter ↺", 260, 175, COL.cold, 13); } },
  lever: { cap: "Pry bar: push far from the fulcrum and a small push lifts a heavy load.",
   draw(c, t) { const fx = 130, fy = 150, th = .16 * (.5 - .5 * Math.cos(t * 1.6)); const P = d => [fx + d * Math.cos(th), fy + d * Math.sin(th)];
-   ground(c, 172); c.fillStyle = COL.fg; c.beginPath(); c.moveTo(fx, fy + 2); c.lineTo(fx - 14, 172); c.lineTo(fx + 14, 172); c.fill();
-   const [x1, y1] = P(-100), [x2, y2] = P(195); ln(c, x1, y1, x2, y2, COL.fg, 5);
-   const [bx, by] = P(-78); c.fillStyle = COL.sheet; c.strokeStyle = COL.fg; c.lineWidth = 2; c.fillRect(bx - 24, by - 38, 48, 36); c.strokeRect(bx - 24, by - 38, 48, 36); txt(c, "300 lb", bx, by - 15, COL.fg, 12);
-   const [hx, hy] = P(185); arrow(c, hx, hy - 50, hx, hy - 6, COL.accent); txt(c, "small push", hx - 10, hy - 56, COL.accent, 12); txt(c, "fulcrum", fx, 190, COL.muted, 11); } },
+   band(c, 0, 172, 360, 28, ["#7c6a55", "#5f503f"]);
+   c.fillStyle = "#8e9399"; c.beginPath(); c.moveTo(fx, fy + 3); c.lineTo(fx - 18, 172); c.lineTo(fx + 18, 172); c.fill(); c.fillStyle = "#6f747a"; c.beginPath(); c.moveTo(fx, fy + 3); c.lineTo(fx + 18, 172); c.lineTo(fx + 6, 172); c.fill();
+   const [bx, by] = P(-78); crate(c, bx, by - 2, 54, 40, "300 lb");
+   c.save(); c.translate(fx, fy); c.rotate(th); band(c, -100, -4, 295, 8, MAT.steel); c.restore();
+   const [hx, hy] = P(185); c.fillStyle = "#3f6fb5"; c.fillRect(hx - 8, hy - 52, 16, 30); circ(c, hx, hy - 14, 8, MAT.skin); arrow(c, hx + 18, hy - 46, hx + 18, hy - 12, COL.accent, 2.5);
+   txt(c, "small push", hx - 30, hy - 58, COL.accent, 12); txt(c, "fulcrum", fx, 190, "#f2f2f2", 11); } },
  balance: { cap: P => { const [wl, dl] = P.L || [100, 2], [wr, dr] = P.R || [50, 4], l = wl * dl, r = wr * dr;
    return `${P.push ? "Push" : "Left"}: ${wl} lb × ${dl} ft = ${l}. Right: ${wr} lb × ${dr} ft = ${r}. ` + (l === r ? "Equal, so it balances." : l > r ? "Left is bigger, so the left side goes down." : "Right is bigger, so the right side goes down."); },
-  draw(c, t, dt, S, P) { const [wl, dl] = P.L || [100, 2], [wr, dr] = P.R || [50, 4], l = wl * dl, r = wr * dr, maxd = Math.max(dl, dr), u = Math.min(32, 140 / maxd), px = 180, py = 138, T = t % 6;
-   const th = l === r ? .25 * Math.exp(-T * .9) * Math.cos(T * 3) : (l > r ? -1 : 1) * .22 * Math.min(1, T / 1.2);
-   const Pt = d => [px + d * Math.cos(th), py + d * Math.sin(th)], up = rad => [rad * Math.sin(th), -rad * Math.cos(th)];
-   ground(c, 172); c.fillStyle = COL.fg; c.beginPath(); c.moveTo(px, py + 2); c.lineTo(px - 14, 172); c.lineTo(px + 14, 172); c.fill();
-   const half = maxd * u + 24, [a1, b1] = Pt(-half), [a2, b2] = Pt(half); ln(c, a1, b1, a2, b2, COL.fg, 5);
-   const obj = (d, w, col, isPush) => { const [x, y] = Pt(d); if (isPush) { arrow(c, x, y - 50, x, y - 6, COL.accent); txt(c, `push ${w} lb`, x, y - 56, COL.accent, 12); return; }
-     const rad = Math.min(28, 9 + Math.sqrt(w) * 1.4), [ux, uy] = up(rad + 2); circ(c, x + ux, y + uy, rad, col); txt(c, `${w}`, x + ux, y + uy + 4, COL.sheet, 11); };
-   obj(-dl * u, wl, COL.cold, P.push); obj(dr * u, wr, COL.hot, false);
-   txt(c, `${dl} ft`, px - dl * u / 2, 194, COL.muted, 11); txt(c, `${dr} ft`, px + dr * u / 2, 194, COL.muted, 11);
-   txt(c, `${wl}×${dl} = ${l}`, 80, 20, COL.cold, 13); txt(c, l === r ? "=" : l > r ? ">" : "<", 180, 20, COL.fg, 15); txt(c, `${wr}×${dr} = ${r}`, 280, 20, COL.hot, 13); } },
+  draw(c, t, dt, S, P) { const [wl, dl] = P.L || [100, 2], [wr, dr] = P.R || [50, 4], kind = P.kind || (P.L ? "weights" : "people"), l = wl * dl, r = wr * dr, maxd = Math.max(dl, dr), u = Math.min(32, 140 / maxd), px = 180, py = 138, T = t % 6;
+   const th = l === r ? .22 * Math.exp(-T * .9) * Math.cos(T * 3) : (l > r ? -1 : 1) * .2 * Math.min(1, T / 1.2);
+   const Pt = d => [px + d * Math.cos(th), py + d * Math.sin(th)];
+   band(c, 0, 172, 360, 28, kind === "people" ? ["#6aa04a", "#4c7d34"] : ["#7c6a55", "#5f503f"]);
+   c.fillStyle = "#c0392b"; c.beginPath(); c.moveTo(px, py + 3); c.lineTo(px - 16, 172); c.lineTo(px + 16, 172); c.fill();
+   const half = maxd * u + 24; c.save(); c.translate(px, py); c.rotate(th); woodBar(c, -half, -5, half * 2, 10); c.restore();
+   const obj = (d, w, side) => { const [x, y] = Pt(d), top = y - 5;
+     if (side === "L" && P.push) { c.fillStyle = "#3f6fb5"; c.fillRect(x - 8, top - 56, 16, 30); circ(c, x, top - 18, 8, MAT.skin); arrow(c, x + 18, top - 50, x + 18, top - 14, COL.accent, 2.5); txt(c, `push ${w} lb`, x, top - 64, COL.accent, 12); return; }
+     if (side === "R" && P.push) { crate(c, x, top, 50, 40, `${w} lb`); return; }
+     if (kind === "people") person(c, x, top, Math.min(100, 40 + w * .45), side === "L" ? "#3f6fb5" : "#d0583a", `${w} lb`);
+     else kettlebell(c, x, top, Math.min(22, 8 + Math.sqrt(w) * 1.6), `${w}`); };
+   obj(-dl * u, wl, "L"); obj(dr * u, wr, "R");
+   txt(c, `${dl} ft`, px - dl * u / 2, 192, "#f2f2f2", 11); txt(c, `${dr} ft`, px + dr * u / 2, 192, "#f2f2f2", 11);
+   txt(c, `${wl}×${dl} = ${l}`, 70, 18, COL.cold, 13); txt(c, l === r ? "=" : l > r ? ">" : "<", 180, 18, COL.fg, 15); txt(c, `${wr}×${dr} = ${r}`, 290, 18, COL.hot, 13); } },
  wrench: { cap: P => P.mode === "compare" ? "Loosening the same stuck bolt: a 6\" wrench needs about 180 lb of push, a 10\" about 108 lb, an 18\" only 60 lb. Longer handle, more torque."
    : "Long wrench or cheater bar: the same push farther from the bolt gives more turning force (torque).",
   draw(c, t, dt, S, P) {
    if (P.mode === "compare") { const a = -.1 * (.5 - .5 * Math.cos(t * 2));
      [6, 10, 18].forEach((L, i) => { const by = 52 + i * 60, bx = 36, ex = bx + L * 14 * Math.cos(a), ey = by + L * 14 * Math.sin(a), push = Math.round(1080 / L);
-       c.fillStyle = COL.muted; c.beginPath(); for (let k = 0; k < 6; k++) { const q = k * TAU / 6; c.lineTo(bx + 10 * Math.cos(q), by + 10 * Math.sin(q)); } c.fill();
-       ln(c, bx, by, ex, ey, COL.fg, 7); circ(c, bx, by, 15, null, COL.fg, 5);
-       arrow(c, ex + 6, ey + 6 + push / 7, ex + 6, ey + 6, COL.accent, 3); txt(c, `${L}" wrench → ${push} lb push`, 60, by - 14, i === 2 ? COL.ok : COL.fg, 12, "left"); }); return; }
+       wrenchTool(c, bx, by, a, L * 14, 9); arrow(c, ex + 6, ey + 8 + push / 7, ex + 6, ey + 8, COL.accent, 3);
+       txt(c, `${L}" wrench → ${push} lb push`, 60, by - 16, i === 2 ? COL.ok : COL.fg, 12, "left"); }); return; }
    const a = -.15 - .7 * ((t % 3) / 3), bx = 90, by = 120, Lw = 210, ex = bx + Lw * Math.cos(a), ey = by + Lw * Math.sin(a);
-   c.fillStyle = COL.muted; c.beginPath(); for (let k = 0; k < 6; k++) { const q = a + k * TAU / 6; c.lineTo(bx + 14 * Math.cos(q), by + 14 * Math.sin(q)); } c.fill();
-   ln(c, bx, by, ex, ey, COL.fg, 9); circ(c, bx, by, 22, null, COL.fg, 6);
-   const nx = -Math.sin(a), ny = Math.cos(a); arrow(c, ex + nx * 50, ey + ny * 50, ex + nx * 8, ey + ny * 8, COL.accent);
-   txt(c, "push at the end", Math.min(300, ex), Math.min(195, ey + ny * 50 + 18), COL.accent, 12); txt(c, "bolt", bx, by + 42, COL.muted, 11); } },
+   band(c, 20, 140, 140, 50, ["#6e757c", "#50565c"]); txt(c, "engine block", 90, 180, "#e8e8e8", 11);
+   wrenchTool(c, bx, by, a, Lw, 13);
+   const nx = -Math.sin(a), ny = Math.cos(a); arrow(c, ex + nx * 50, ey + ny * 50, ex + nx * 10, ey + ny * 10, COL.accent);
+   txt(c, "push at the end", Math.min(300, ex), Math.min(195, ey + ny * 50 + 18), COL.accent, 12); } },
  pulley: { cap: P => { const n = P.n || 4, w = P.load || 200, f = +(w / n).toFixed(1);
    return n === 1 ? `One fixed pulley only changes direction: you still pull the full ${w} lb, and the rope moves as far as the load does.`
      : `${n} rope segments hold the ${w} lb ${P.label || "load"}, so each carries ${f} lb. You pull ${f} lb, but you pull ${n} ft of rope to lift it 1 ft.`; },
   draw(c, t, dt, S, P) { const n = P.n || 4, w = P.load || 200; let f = Math.min(1, (t % 5) / 3.5); f = f * f * (3 - 2 * f);
    const R = Math.min(28, 100 / n), rise = R * f;
-   ln(c, 90, 14, 270, 14, COL.fg, 4); for (let x = 96; x < 270; x += 14) ln(c, x, 14, x - 8, 6, COL.muted, 1.5);
-   const box = (cx, top) => { c.fillStyle = COL.water; c.fillRect(cx - 34, top, 68, 40); c.strokeStyle = COL.fg; c.lineWidth = 2; c.strokeRect(cx - 34, top, 68, 40);
-     txt(c, `${w} lb`, cx, top + (P.label ? 18 : 25), COL.fg, 13); if (P.label) txt(c, P.label, cx, top + 33, COL.fg, 10); };
+   band(c, 80, 6, 200, 10, ["#6a4a2a", "#8a6440", "#6a4a2a"]); txt(c, "roof beam", 300, 15, COL.muted, 10);
+   const load = (cx, top) => P.label === "condenser" ? condenserUnit(c, cx, top, 72, 44, `${w} lb`) : crate(c, cx, top + 42, 64, 42, `${w} lb`);
    const tag = (x, y, k) => { circ(c, x, y, 8, COL.sheet, COL.cold, 1.5); txt(c, String(k), x, y + 4, COL.cold, 10); };
-   if (n === 1) { const px = 180, py = 42, pr = 16; ln(c, px, 14, px, py, COL.fg, 3); pulleyWheel(c, px, py, pr, -rise / pr);
-     const lt = 148 - rise; ln(c, px - pr, py, px - pr, lt, COL.fg, 2.5); box(px - pr - 14, lt); tag(px - pr, (py + lt) / 2, 1);
-     const hy = 70 + rise; ln(c, px + pr, py, px + pr, hy, COL.accent, 2.5); circ(c, px + pr, hy + 6, 7, COL.accent);
-   } else { const bw = 16 + n * 14, cx = 180, topY = 28, botY = 110 - rise, xs = Array.from({ length: n }, (_, i) => cx - bw / 2 + 8 + i * 14 + (14 - 14) / 2);
-     ln(c, cx, 14, cx, topY, COL.fg, 3); c.fillStyle = COL.line; c.strokeStyle = COL.fg; c.lineWidth = 2;
-     c.fillRect(cx - bw / 2, topY, bw, 14); c.strokeRect(cx - bw / 2, topY, bw, 14); c.fillRect(cx - bw / 2, botY, bw, 14); c.strokeRect(cx - bw / 2, botY, bw, 14);
-     xs.forEach((x, i) => { ln(c, x + 2, topY + 14, x + 2, botY, COL.fg, 2); tag(x + 2, (topY + 14 + botY) / 2 + (i % 2 ? 10 : -10), i + 1); });
-     ln(c, cx, botY + 14, cx, botY + 20, COL.fg, 2); box(cx, botY + 20);
-     const fx = cx + bw / 2 + 14, hy = 60 + n * rise; ln(c, cx + bw / 2, topY + 7, fx, topY + 7, COL.accent, 2.5); ln(c, fx, topY + 7, fx, hy, COL.accent, 2.5); circ(c, fx, hy + 6, 7, COL.accent);
-     txt(c, n === 2 ? "1 movable pulley" : "block and tackle", 70, 30, COL.muted, 11); }
-   txt(c, `${n} rope${n > 1 ? "s" : ""} hold it`, 70, 60, COL.cold, 12);
-   txt(c, `load up: ${f.toFixed(1)} ft`, 70, 150, COL.fg, 12);
+   const hand = (x, y) => { c.fillStyle = "#3f6fb5"; c.fillRect(x - 7, y + 10, 14, 26); circ(c, x, y + 6, 7, MAT.skin); };
+   if (n === 1) { const px = 180, py = 40, pr = 16; band(c, px - 3, 16, 6, py - 16, MAT.steel); pulleyWheel(c, px, py, pr, -rise / pr);
+     const lt = 146 - rise; rope(c, px - pr, py, px - pr, lt); load(px - pr - 14, lt); tag(px - pr, (py + lt) / 2, 1);
+     const hy = 70 + rise; rope(c, px + pr, py, px + pr, hy); hand(px + pr, hy);
+   } else { const bw = 16 + n * 14, cx = 180, topY = 28, botY = 108 - rise, xs = Array.from({ length: n }, (_, i) => cx - bw / 2 + 10 + i * 14);
+     band(c, cx - 3, 16, 6, 12, MAT.steel); band(c, cx - bw / 2, topY, bw, 15, MAT.steel); band(c, cx - bw / 2, botY, bw, 15, MAT.steel);
+     xs.forEach(x => { circ(c, x, topY + 7.5, 5, "#3b4046"); circ(c, x, botY + 7.5, 5, "#3b4046"); });
+     xs.forEach((x, i) => { rope(c, x, topY + 15, x, botY); tag(x, (topY + 15 + botY) / 2 + (i % 2 ? 10 : -10), i + 1); });
+     band(c, cx - 2, botY + 15, 4, 6, MAT.steel); load(cx, botY + 21);
+     const fx = cx + bw / 2 + 14, hy = 58 + n * rise; rope(c, cx + bw / 2, topY + 7, fx, topY + 7); rope(c, fx, topY + 7, fx, hy); hand(fx, hy);
+     txt(c, n === 2 ? "1 movable pulley" : "block and tackle", 70, 34, COL.muted, 11); }
+   txt(c, `${n} rope${n > 1 ? "s" : ""} hold it`, 70, 60, COL.cold, 12); txt(c, `load up: ${f.toFixed(1)} ft`, 70, 150, COL.fg, 12);
    txt(c, `pull: ${+(w / n).toFixed(1)} lb`, 300, 100, COL.accent, 13); txt(c, `rope pulled: ${(n * f).toFixed(1)} ft`, 300, 120, COL.accent, 12); } },
  mirror: { cap: P => { const h = P.h || 6; return P.m ? `You need a mirror half your height: ${h / 2} ft. The ${P.m} ft mirror covers that, so it shows the whole ${h} ft body. A 2 ft mirror would not.`
    : `A ${h} ft person only uses ${h / 2} ft of the mirror, from halfway up to the top of the head down to halfway to the feet. Walking back or forward doesn't change it.`; },
-  draw(c, t, dt, S, P) { const h = P.h || 6, px = 95 + 40 * Math.sin(t * .8), head = 44, eye = 56, feet = 176, mx = 300, top = (head + eye) / 2, bot = (eye + feet) / 2, s = (feet - head) / h;
-   if (P.m) { const mt = top - 6, mb = mt + P.m * s; ln(c, mx, mt, mx, mb, COL.muted, 9); ln(c, mx, top, mx, bot, COL.accent, 4); txt(c, `${P.m} ft mirror`, mx, Math.min(196, mb + 16), COL.muted, 11); }
-   else { ln(c, mx, 20, mx, 190, COL.muted, 3); ln(c, mx, top, mx, bot, COL.accent, 6); }
-   circ(c, px, head + 9, 9, null, COL.fg, 2); ln(c, px, head + 18, px, 130, COL.fg, 2.5); ln(c, px, 80, px - 14, 110, COL.fg, 2); ln(c, px, 80, px + 14, 110, COL.fg, 2); ln(c, px, 130, px - 12, feet, COL.fg, 2.5); ln(c, px, 130, px + 12, feet, COL.fg, 2.5);
-   c.save(); c.setLineDash([5, 5]); c.lineDashOffset = -t * 30; ln(c, px, feet, mx, bot, COL.cold, 1.5); ln(c, mx, bot, px + 4, eye, COL.cold, 1.5); ln(c, px, head, mx, top, COL.cold, 1.5); ln(c, mx, top, px + 4, eye, COL.cold, 1.5); c.restore();
-   txt(c, `${h} ft tall`, px, 30, COL.fg, 12); txt(c, `${h / 2} ft needed`, mx - 10, (top + bot) / 2, COL.accent, 12, "right"); } },
+  draw(c, t, dt, S, P) { const h = P.h || 6, px = 95 + 40 * Math.sin(t * .8), feet = 178, H = 136, head = feet - H, eye = head + H * .085, mx = 300, top = (head + eye) / 2, bot = (eye + feet) / 2, s = H / h;
+   band(c, 0, feet, 360, 22, ["#b98b5a", "#8c6238"]);
+   const mt = P.m ? top - 6 : 18, mb = P.m ? top - 6 + P.m * s : feet - 4;
+   c.fillStyle = "#4a3422"; c.fillRect(mx - 7, mt - 4, 14, mb - mt + 8); band(c, mx - 4, mt, 8, mb - mt, ["#9fb4c4", "#e9f2f8", "#c7d8e4", "#f4f9fc", "#a9bfcf"], false);
+   ln(c, mx - 9, top, mx - 9, bot, COL.accent, 4);
+   if (P.m) txt(c, `${P.m} ft mirror`, mx, Math.min(196, mb + 16), COL.muted, 11);
+   person(c, px, feet, H, "#3f6fb5");
+   c.save(); c.setLineDash([5, 5]); c.lineDashOffset = -t * 30; ln(c, px, feet - 2, mx - 4, bot, COL.cold, 1.5); ln(c, mx - 4, bot, px + 5, eye, COL.cold, 1.5); ln(c, px, head, mx - 4, top, COL.cold, 1.5); ln(c, mx - 4, top, px + 5, eye, COL.cold, 1.5); c.restore();
+   txt(c, `${h} ft tall`, px, head - 8, COL.fg, 12); txt(c, `${h / 2} ft needed`, mx - 16, (top + bot) / 2, COL.accent, 12, "right"); } },
  reflect: { cap: P => P.mode === "periscope" ? "Periscope: each 45° mirror turns the light 90°, so two of them let you see over a wall."
    : P.mode === "ambulance" ? "A mirror flips writing left to right. The backward word on the ambulance reads correctly in the rearview mirror of the car ahead."
    : `Angle in = angle out. Light that hits at ${P.angle || 30}° leaves at ${P.angle || 30}° on the other side of the dashed line.`,
@@ -430,11 +504,11 @@ const ANIM = {
      const pts = [[30, 50], [170, 50], [170, 150], [310, 150]]; for (let i = 0; i < 3; i++) ln(c, ...pts[i], ...pts[i + 1], COL.glow, 2);
      circ(c, ...along(pts, (t % 3) / 3), 6, COL.accent); c.fillStyle = COL.hot; c.fillRect(18, 38, 16, 24); circ(c, 318, 150, 8, COL.sheet, COL.fg, 2); circ(c, 316, 150, 3, COL.fg);
      txt(c, "turns 90°", 232, 46, COL.fg, 12); txt(c, "turns 90°", 232, 176, COL.fg, 12); txt(c, "eye", 330, 134, COL.muted, 11); return; }
-   if (P.mode === "ambulance") { c.fillStyle = COL.sheet; c.strokeStyle = COL.fg; c.lineWidth = 2.5; c.beginPath(); c.roundRect(20, 60, 140, 90, 10); c.fill(); c.stroke();
-     c.save(); c.translate(90, 100); c.scale(-1, 1); txt(c, "AMBULANCE", 0, 0, COL.bad, 17); c.restore(); c.fillStyle = COL.bad; c.fillRect(84, 112, 12, 30); c.fillRect(75, 121, 30, 12);
+   if (P.mode === "ambulance") { c.fillStyle = "#f4f4f4"; c.beginPath(); c.roundRect(20, 40, 140, 118, 10); c.fill(); c.strokeStyle = "#9aa1a8"; c.lineWidth = 1.5; c.stroke(); c.fillStyle = "#bfe0f2"; c.fillRect(32, 48, 116, 30); c.fillStyle = (t % .8) < .4 ? "#e53935" : "#1e63d6"; c.fillRect(46, 32, 88, 9); c.fillStyle = "#e53935"; c.fillRect(20, 112, 140, 6); c.fillStyle = "#2b2f33"; c.fillRect(60, 124, 60, 18); circ(c, 38, 132, 8, "#ffe08a"); circ(c, 142, 132, 8, "#ffe08a"); c.fillStyle = "#17181a"; c.fillRect(30, 158, 24, 12); c.fillRect(126, 158, 24, 12);
+     c.save(); c.translate(90, 100); c.scale(-1, 1); txt(c, "AMBULANCE", 0, 0, "#d32f2f", 17); c.restore();
      const sc = .92 + .08 * Math.sin(t * 1.5); c.save(); c.translate(270, 100); c.scale(sc, sc);
-     c.fillStyle = COL.water; c.strokeStyle = COL.fg; c.lineWidth = 4; c.beginPath(); c.roundRect(-72, -38, 144, 70, 14); c.fill(); c.stroke(); txt(c, "AMBULANCE", 0, 6, COL.bad, 17); c.restore();
-     arrow(c, 166, 100, 192, 100, COL.accent, 3); txt(c, "painted backward", 90, 172, COL.fg, 12); txt(c, "reads right in the mirror", 270, 172, COL.fg, 12); return; }
+     band(c, -6, -58, 12, 22, MAT.steel); c.fillStyle = "#1d1f22"; c.beginPath(); c.roundRect(-78, -42, 156, 78, 16); c.fill(); band(c, -70, -34, 140, 62, ["#7f95a6", "#dfeaf2", "#b9cad6", "#eef4f8", "#8fa5b5"], false); txt(c, "AMBULANCE", 0, 6, "#d32f2f", 17); c.restore();
+     arrow(c, 166, 100, 192, 100, COL.accent, 3); txt(c, "ambulance behind you", 90, 188, COL.fg, 12); txt(c, "your rearview mirror", 270, 172, COL.fg, 12); return; }
    const A = (P.angle || 30) * Math.PI / 180, Lr = 118, my = 165, Sx = [180 - Lr * Math.sin(A), my - Lr * Math.cos(A)], E = [180 + Lr * Math.sin(A), my - Lr * Math.cos(A)];
    ln(c, 30, my, 330, my, COL.fg, 3); for (let x = 35; x < 330; x += 22) ln(c, x, my, x + 9, my + 10, COL.muted, 1.5);
    c.save(); c.setLineDash([4, 4]); ln(c, 180, my, 180, 30, COL.muted, 1.5); c.restore();
@@ -465,8 +539,7 @@ const ANIM = {
    : "Water towers and dams: the deeper the water, the harder it pushes. The bottom stream comes out fastest.",
   draw(c, t, dt, S, P) {
    if (P.mode === "two") { const f = Math.min(1, (t % 6) / 2.5), top = 170 - 130 * f; ground(c, 172);
-     c.fillStyle = COL.water; c.fillRect(30, top, 140, 170 - top); c.fillRect(230, top, 34, 170 - top);
-     c.strokeStyle = COL.fg; c.lineWidth = 2.5; [[30, 140], [230, 34]].forEach(([x, w]) => { c.beginPath(); c.moveTo(x, 30); c.lineTo(x, 170); c.lineTo(x + w, 170); c.lineTo(x + w, 30); c.stroke(); });
+     waterFill(c, 30, top, 140, 170 - top); waterFill(c, 230, top, 34, 170 - top); [[30, 140], [230, 34]].forEach(([x, w]) => steelWall(c, [[x, 30], [x, 170], [x + w, 170], [x + w, 30]], 5));
      if (f >= 1) { ln(c, 300, 40, 300, 170, COL.muted, 1.5); ln(c, 294, 40, 306, 40, COL.muted, 1.5); ln(c, 294, 170, 306, 170, COL.muted, 1.5); txt(c, "10 ft", 330, 110, COL.fg, 12); }
      const psi = (4.33 * f).toFixed(1); txt(c, `wide: ${psi} psi`, 100, 192, COL.accent, 12); txt(c, `narrow: ${psi} psi`, 247, 192, COL.accent, 12); return; }
    if (P.mode === "floors") { ground(c, 178); c.strokeStyle = COL.fg; c.lineWidth = 2; c.strokeRect(210, 26, 120, 152);
@@ -476,22 +549,22 @@ const ANIM = {
      if (f >= 1) { ln(c, 190, ty, 214, ty, COL.water, 4); circ(c, 222, ty, 5, COL.cold); }
      circ(c, 60, 162, 16, COL.sheet, COL.fg, 2.5); for (let k = 0; k < 3; k++) { const a = t * 8 + k * TAU / 3; ln(c, 60, 162, 60 + 12 * Math.cos(a), 162 + 12 * Math.sin(a), COL.fg, 2.5); }
      const ft = target * 10, psi = (ft * .433 * f).toFixed(1); txt(c, `to ${target === 2 ? "2nd" : "4th"} floor (${ft} ft)`, 90, 40, COL.fg, 12); txt(c, `pump: ${psi} psi`, 90, 60, target === 4 ? COL.hot : COL.accent, 13); txt(c, "pump", 60, 194, COL.muted, 11); return; }
-   c.fillStyle = COL.water; c.fillRect(60, 30, 90, 150); c.strokeStyle = COL.fg; c.lineWidth = 2.5; c.beginPath(); c.moveTo(60, 15); c.lineTo(60, 180); c.lineTo(150, 180); c.lineTo(150, 15); c.stroke(); ground(c, 182);
+   waterFill(c, 60, 30, 90, 150); steelWall(c, [[60, 12], [60, 180], [150, 180], [150, 12]], 6); band(c, 0, 182, 360, 18, ["#7c6a55", "#5f503f"]);
    [[60, "slow"], [110, "medium"], [160, "fast"]].forEach(([y, l], i) => { const v = 34 * Math.sqrt(y - 30) / 3.2, g = 260;
      for (let k = 0; k < 9; k++) { const tau = ((t + k / 9) % 1) * 1.2, x = 150 + v * tau, yy = y + .5 * g * tau * tau; if (yy < 182 && x < 350) circ(c, x, yy, 3, COL.cold); }
      arrow(c, 160, y, 160 + (i + 1) * 22, y, COL.accent, 2.5); txt(c, l, 66, y + 4, COL.fg, 11, "left"); }); } },
  hydraulic: { cap: P => { const r = P.ratio || 5; return P.force ? `${P.force} lb on a 1 sq in piston makes ${P.force} psi. That pressure on a ${r} sq in piston pushes ${(P.force * r).toLocaleString()} lb.`
    : `The big piston has ${r}× the area, so pushing the small one down ${P.push || 10} in raises the big one ${(P.push || 10) / r} in, with ${r}× the force.`; },
   draw(c, t, dt, S, P) { const r = P.ratio || 5, f = .5 - .5 * Math.cos(t * 1.4), sw = 24, bw = Math.min(130, 24 + r * 9), bx = 330 - bw, sx = 50, sy = 70 + 60 * f, by = 110 - 60 * f / r;
-   c.fillStyle = COL.water; c.fillRect(sx, sy, sw, 180 - sy); c.fillRect(bx, by, bw, 180 - by); c.fillRect(sx, 155, bx + bw - sx, 25);
-   c.strokeStyle = COL.fg; c.lineWidth = 2.5; c.beginPath(); c.moveTo(sx, 40); c.lineTo(sx, 180); c.lineTo(bx + bw, 180); c.lineTo(bx + bw, 60); c.moveTo(sx + sw, 40); c.lineTo(sx + sw, 155); c.lineTo(bx, 155); c.lineTo(bx, 60); c.stroke();
-   c.fillStyle = COL.fg; c.fillRect(sx - 2, sy - 8, sw + 4, 8); c.fillRect(bx - 2, by - 8, bw + 4, 8); arrow(c, sx + sw / 2, sy - 45, sx + sw / 2, sy - 10, COL.accent);
+   c.fillStyle = MAT.oil; c.fillRect(sx, sy, sw, 180 - sy); c.fillRect(bx, by, bw, 180 - by); c.fillRect(sx, 155, bx + bw - sx, 25);
+   steelWall(c, [[sx, 40], [sx, 180], [bx + bw, 180], [bx + bw, 60]]); steelWall(c, [[sx + sw, 40], [sx + sw, 155], [bx, 155], [bx, 60]]);
+   band(c, sx - 2, sy - 10, sw + 4, 10, MAT.steel); band(c, sx + sw / 2 - 3, sy - 44, 6, 34, MAT.steel); band(c, bx - 2, by - 10, bw + 4, 10, MAT.steel);
+   arrow(c, sx + sw / 2 + 14, sy - 46, sx + sw / 2 + 14, sy - 16, COL.accent, 2.5);
    const cx = bx + bw / 2;
-   if (P.box) { c.fillStyle = COL.cold; c.fillRect(cx - 40, by - 44, 80, 36); txt(c, `${(P.force * r).toLocaleString()} lb`, cx, by - 21, COL.sheet, 13); }
-   else { c.fillStyle = COL.accent; c.beginPath(); c.roundRect(cx - 45, by - 34, 90, 22, 6); c.fill(); c.fillRect(cx - 25, by - 48, 50, 16); circ(c, cx - 26, by - 12, 8, COL.fg); circ(c, cx + 26, by - 12, 8, COL.fg);
-     if (P.load) txt(c, `${P.load.toLocaleString()} lb`, cx, by - 19, COL.accent_ink || COL.sheet, 11); }
+   if (P.box) crate(c, cx, by - 10, 80, 40, `${(P.force * r).toLocaleString()} lb`);
+   else car(c, cx, by - 10, 110, "#c0392b", P.load ? `${P.load.toLocaleString()} lb` : "");
    if (P.force) { txt(c, `${P.force} lb push`, sx + 12, 24, COL.accent, 12); txt(c, `lifts ${(P.force * r).toLocaleString()} lb`, cx, 24, COL.cold, 12); txt(c, "1 sq in", sx + 12, 196, COL.muted, 11); txt(c, `${r} sq in`, cx, 196, COL.muted, 11); }
-   else { txt(c, `push ${P.push || 10} in`, sx + 12, 24, COL.accent, 12); txt(c, `rises ${(P.push || 10) / r} in`, cx, 24, COL.cold, 12); txt(c, "small", sx + 12, 196, COL.muted, 11); txt(c, `${r}× the area`, cx, 196, COL.muted, 11); } } },
+   else { txt(c, `push ${P.push || 10} in`, sx + 12, 24, COL.accent, 12); txt(c, `rises ${(P.push || 10) / r} in`, cx, 24, COL.cold, 12); txt(c, "small piston", sx + 12, 196, COL.muted, 11); txt(c, `${r}× the area`, cx, 196, COL.muted, 11); } } },
  flow: { cap: "Thumb over a hose, or a nozzle: the narrow part makes the water move faster.",
   init() { const r = rand(7); return { p: Array.from({ length: 46 }, () => ({ x: r() * 360, l: r() * 1.6 - .8 })) }; },
   draw(c, t, dt, S) { const hw = x => x < 120 || x > 240 ? 42 : x < 140 ? 42 - 27 * (x - 120) / 20 : x > 220 ? 15 + 27 * (x - 220) / 20 : 15;
@@ -504,56 +577,70 @@ const ANIM = {
    c.fillStyle = COL.water; c.fillRect(80, ly, 40, 180 - ly); c.fillRect(240, ry, 40, 180 - ry); c.fillRect(80, 150, 200, 30);
    c.strokeStyle = COL.fg; c.lineWidth = 2.5; c.beginPath(); c.moveTo(80, 30); c.lineTo(80, 180); c.lineTo(280, 180); c.lineTo(280, 30); c.moveTo(120, 30); c.lineTo(120, 150); c.lineTo(240, 150); c.lineTo(240, 30); c.stroke();
    c.save(); c.setLineDash([5, 5]); ln(c, 60, 100, 300, 100, COL.accent, 1.5); c.restore(); txt(c, "same height", 180, 92, COL.accent, 12); } },
- airflow: { cap: "Furnace filter: a dirty filter chokes the air, so the system blows weak and works harder.",
-  init() { const r = rand(3); return { p: Array.from({ length: 34 }, () => ({ x: r() * 320 + 20, y: 68 + r() * 64 })) }; },
-  draw(c, t, dt, S) { const dirty = (t % 10) > 5; c.strokeStyle = COL.fg; c.lineWidth = 2.5; c.strokeRect(20, 60, 320, 80);
-   c.fillStyle = dirty ? COL.muted : COL.line; c.fillRect(186, 60, 12, 80);
-   if (dirty) { const r = rand(5); for (let k = 0; k < 40; k++) circ(c, 186 + r() * 12, 62 + r() * 76, 1.6, COL.fg); }
-   for (let k = 0; k < 3; k++) { const a = t * (dirty ? 6 : 12) + k * TAU / 3; ln(c, 45, 100, 45 + 26 * Math.cos(a), 100 + 26 * Math.sin(a), COL.fg, 5); }
-   const sp = dirty ? 30 : 140; S.p.forEach(p => { p.x += sp * dt; if (p.x > 335) p.x = 75; if (!dirty || p.y % 3 > 1.2 || p.x < 186) circ(c, p.x, p.y, 3, COL.cold); });
-   txt(c, dirty ? "dirty filter: weak airflow" : "clean filter: strong airflow", 180, 170, dirty ? COL.bad : COL.ok, 14); txt(c, "filter", 192, 52, COL.muted, 11); } },
- conduct: { cap: "Copper line sets carry heat fast. That's why refrigerant lines are copper and the suction line gets insulation.",
-  draw(c, t) { const T = t % 7, f1 = Math.min(1, T / 2.8), f2 = Math.min(1, T / 2.8) * .22; flame(c, 40, 140, t); flame(c, 40, 80, t);
-   [[64, f1, "copper"], [124, f2, "wood"]].forEach(([y, f, l]) => { const g = c.createLinearGradient(60, 0, 60 + 260 * Math.max(f, .02), 0); g.addColorStop(0, COL.hot); g.addColorStop(1, COL.sheet);
-     c.fillStyle = COL.sheet; c.fillRect(60, y, 260, 18); c.fillStyle = g; c.fillRect(60, y, 260 * Math.max(f, .02), 18); c.strokeStyle = COL.fg; c.lineWidth = 2; c.strokeRect(60, y, 260, 18); txt(c, l, 330, y + 14, COL.fg, 12, "left"); });
-   txt(c, "heat travels fast", 190, 104, COL.hot, 12); txt(c, "heat barely moves", 190, 164, COL.muted, 12); } },
- convect: { cap: "Two-story house or a room with a heater: warm air rises to the ceiling, cool air sinks to the floor.",
-  draw(c, t) { c.strokeStyle = COL.fg; c.lineWidth = 2.5; c.strokeRect(30, 20, 300, 160); c.fillStyle = COL.hot; c.fillRect(42, 166, 56, 12);
-   const pt = s => { s = ((s % 1) + 1) % 1; const L = [120, 230, 120, 230], tot = 700; let d = s * tot;
-     if (d < L[0]) return [70, 160 - d]; d -= L[0]; if (d < L[1]) return [70 + d, 40]; d -= L[1]; if (d < L[2]) return [300, 40 + d]; d -= L[2]; return [300 - d, 160]; };
-   for (let k = 0; k < 26; k++) { const [x, y] = pt(t * .09 + k / 26), j = Math.sin(k * 7) * 8, f = (160 - y) / 120; circ(c, x + (k % 2 ? j : 0), y + (k % 2 ? 0 : j), 4, mix(COL.cold, COL.hot, Math.max(0, Math.min(1, f)))); }
-   txt(c, "78°F near ceiling", 185, 66, COL.hot, 12); txt(c, "68°F near floor", 185, 145, COL.cold, 12); txt(c, "heater", 70, 196, COL.muted, 11); } },
- radiate: { cap: "Sun on a roof or a car: dark surfaces soak up radiant heat, light surfaces bounce it back.",
-  draw(c, t) { circ(c, 50, 45, 24, COL.glow); const T = t % 6, f = Math.min(1, T / 4);
-   c.save(); c.setLineDash([8, 6]); c.lineDashOffset = -t * 40; ln(c, 72, 58, 170, 130, COL.glow, 2.5); ln(c, 74, 52, 270, 130, COL.glow, 2.5); c.restore();
-   c.save(); c.setLineDash([8, 6]); c.lineDashOffset = -t * 40; ln(c, 280, 128, 330, 70, COL.glow, 2); c.restore();
-   ground(c, 170); [[175, COL.fg, f * .9, "dark car"], [280, COL.line, f * .35, "white car"]].forEach(([x, col, h, l]) => {
-     c.fillStyle = col; c.beginPath(); c.roundRect(x - 40, 135, 80, 24, 6); c.fill(); c.fillRect(x - 22, 120, 44, 16); c.strokeStyle = COL.fg; c.lineWidth = 1.5; c.strokeRect(x - 22, 120, 44, 16);
-     circ(c, x - 24, 162, 8, COL.muted); circ(c, x + 24, 162, 8, COL.muted);
-     c.strokeStyle = COL.fg; c.strokeRect(x + 46, 80, 8, 60); c.fillStyle = COL.hot; c.fillRect(x + 46, 140 - 60 * h, 8, 60 * h); txt(c, l, x, 190, COL.fg, 12); }); } },
- expand: { cap: "Stuck jar lid, sagging summer power lines, bridge gaps: metal grows when it heats up.",
+ airflow: { cap: "Furnace filter: a clean pleated filter lets air through; a dirty one chokes it, so the system blows weak and works harder.",
+  init() { const r = rand(3); return { p: Array.from({ length: 34 }, () => ({ x: r() * 300 + 40, y: 70 + r() * 60 })) }; },
+  draw(c, t, dt, S) { const dirty = (t % 10) > 5;
+   band(c, 20, 52, 320, 12, MAT.alum); band(c, 20, 136, 320, 12, MAT.alum); for (let x = 40; x < 340; x += 40) { ln(c, x, 52, x, 64, "rgba(0,0,0,.2)", 1); ln(c, x, 136, x, 148, "rgba(0,0,0,.2)", 1); }
+   c.fillStyle = dirty ? "#8b7d6b" : "#f3f1ea"; c.fillRect(184, 64, 16, 72); c.strokeStyle = dirty ? "#5c5142" : "#c9c4b6"; c.lineWidth = 1.5; c.beginPath(); for (let y = 64; y <= 136; y += 6) c.lineTo(y % 12 ? 186 : 198, y); c.stroke();
+   if (dirty) { const r = rand(5); for (let k = 0; k < 50; k++) circ(c, 184 + r() * 16, 64 + r() * 72, 1.3, "#3e3428"); }
+   band(c, 182, 62, 20, 3, ["#a36b2c", "#7a4d1c"]); band(c, 182, 135, 20, 3, ["#a36b2c", "#7a4d1c"]);
+   circ(c, 52, 100, 32, "#3b4046"); for (let k = 0; k < 5; k++) { const a = t * (dirty ? 5 : 11) + k * TAU / 5; c.fillStyle = "#b8bfc6"; c.beginPath(); c.ellipse(52 + 15 * Math.cos(a), 100 + 15 * Math.sin(a), 13, 6, a, 0, TAU); c.fill(); } circ(c, 52, 100, 6, "#2a2e33");
+   const sp = dirty ? 30 : 140; S.p.forEach(p => { p.x += sp * dt; if (p.x > 335) p.x = 90; if (!dirty || p.y % 3 > 1.6 || p.x < 184) circ(c, p.x, p.y, 2.5, "rgba(120,190,240,.9)"); });
+   txt(c, dirty ? "dirty filter: weak airflow" : "clean filter: strong airflow", 180, 176, dirty ? COL.bad : COL.ok, 14); txt(c, "filter", 192, 46, COL.muted, 11); txt(c, "blower", 52, 46, COL.muted, 11); } },
+ conduct: { cap: "A torch heats one end of a copper pipe and one end of a wood dowel. Heat races down the copper; the wood barely passes it along. That's why refrigerant lines are copper and the cold suction line gets insulated.",
+  draw(c, t) { const T = t % 8, f1 = Math.min(1, T / 2.8), f2 = Math.min(1, T / 2.8) * .18;
+   [[62, f1, "copper pipe", "copper"], [132, f2, "wood dowel", "wood"]].forEach(([y, f, l, m]) => {
+     if (m === "copper") pipe(c, 62, y, 250, 20, "copper"); else woodBar(c, 62, y, 250, 20);
+     const g = c.createLinearGradient(62, 0, 62 + 250 * Math.max(f, .03), 0); g.addColorStop(0, "rgba(255,60,20,.75)"); g.addColorStop(.7, "rgba(255,120,40,.35)"); g.addColorStop(1, "rgba(255,120,40,0)");
+     c.fillStyle = g; c.fillRect(62, y, 250 * Math.max(f, .03), 20);
+     for (let k = 0; k < 4; k++) { const x = 70 + k * 26; if (x < 62 + 250 * f) { c.strokeStyle = "rgba(255,120,60,.6)"; c.lineWidth = 1.5; c.beginPath(); for (let j = 0; j < 12; j++) c.lineTo(x + Math.sin(j + t * 6 + k) * 2.5, y - 2 - j * 1.3); c.stroke(); } }
+     torch(c, 46, y + 10, t); txt(c, l, 62, y - 20, COL.fg, 12, "left");
+     const temp = Math.round(72 + (m === "copper" ? 160 * Math.max(0, (f - .55) / .45) : 3 * f)); txt(c, `far end: ${temp}°F`, 312, y - 6, temp > 100 ? COL.hot : COL.muted, 12, "right"); }); } },
+ convect: { cap: "Room with a radiator, or a two-story house: warm air rises to the ceiling, cool air sinks to the floor.",
+  draw(c, t) { band(c, 30, 20, 300, 160, ["#efe7da", "#e3d8c6"]); band(c, 30, 172, 300, 8, ["#9a6b3f", "#7a4f2a"]); c.strokeStyle = "#6c6255"; c.lineWidth = 3; c.strokeRect(30, 20, 300, 160);
+   c.fillStyle = "#bfe0f2"; c.fillRect(250, 50, 50, 56); c.strokeStyle = "#fff"; c.lineWidth = 4; c.strokeRect(250, 50, 50, 56); ln(c, 275, 50, 275, 106, "#fff", 3);
+   for (let k = 0; k < 7; k++) band(c, 42 + k * 9, 132, 7, 40, ["#d9dcdf", "#9aa1a8"], false); band(c, 40, 168, 65, 4, MAT.steel);
+   const pt = s => { s = ((s % 1) + 1) % 1; let d = s * 700; if (d < 120) return [74, 155 - d]; d -= 120; if (d < 230) return [74 + d, 38]; d -= 230; if (d < 120) return [304, 38 + d]; d -= 120; return [304 - d, 158]; };
+   for (let k = 0; k < 26; k++) { const [x, y] = pt(t * .09 + k / 26), j = Math.sin(k * 7) * 8, f = (158 - y) / 120; circ(c, x + (k % 2 ? j : 0), y + (k % 2 ? 0 : j), 4, mix("#2f78c4", "#e0482b", Math.max(0, Math.min(1, f)))); }
+   txt(c, "78°F near ceiling", 175, 62, "#b3261e", 12); txt(c, "68°F near floor", 175, 150, "#1f5fa8", 12); txt(c, "radiator", 73, 126, "#5a5148", 11); } },
+ radiate: { cap: "Sun on a parked car or a roof: dark surfaces soak up radiant heat, light surfaces bounce it back.",
+  draw(c, t) { sun(c, 46, 42, 22, t); const T = t % 6, f = Math.min(1, T / 4);
+   c.save(); c.setLineDash([8, 6]); c.lineDashOffset = -t * 40; ln(c, 70, 56, 160, 128, "#ffb703", 2.5); ln(c, 72, 50, 268, 128, "#ffb703", 2.5); ln(c, 282, 126, 335, 70, "#ffb703", 2); c.restore();
+   band(c, 0, 168, 360, 32, ["#55595e", "#3c3f43"]);
+   [[170, "#1b1c1e", f * .9, "black car"], [282, "#f4f4f4", f * .35, "white car"]].forEach(([x, col, h, l]) => {
+     car(c, x, 170, 100, col); c.strokeStyle = COL.fg; c.lineWidth = 1.5; c.strokeRect(x + 50, 80, 8, 60); c.fillStyle = COL.hot; c.fillRect(x + 50, 140 - 60 * h, 8, 60 * h);
+     txt(c, `${Math.round(75 + 70 * h)}°F inside`, x, 98, h > .5 ? COL.hot : COL.fg, 11); txt(c, l, x, 192, "#e8e8e8", 12); }); } },
+ expand: { cap: "Stuck jar lid, sagging summer power lines, bridge gaps: metal grows when it heats up, more than glass does.",
   draw(c, t) { const T = t % 6, f = Math.min(1, T / 3);
-   c.strokeStyle = COL.fg; c.lineWidth = 2.5; c.beginPath(); c.moveTo(140, 80); c.lineTo(140, 180); c.lineTo(220, 180); c.lineTo(220, 80); c.stroke();
-   c.fillStyle = COL.water; c.globalAlpha = .4; c.fillRect(142, 90, 76, 88); c.globalAlpha = 1;
-   const w = 86 + 12 * f; c.fillStyle = mix(COL.muted, COL.hot, f); c.fillRect(180 - w / 2, 64, w, 18);
-   ln(c, 180, 10, 180, 30, COL.fg, 6); for (let k = 0; k < 6; k++) { const y = 30 + ((t * 80 + k * 6) % 34); circ(c, 180 + Math.sin(k * 3) * 6, y, 3, COL.hot); }
-   if (f >= 1) { arrow(c, 120, 60, 112, 80, COL.accent, 2.5); arrow(c, 240, 86, 248, 66, COL.accent, 2.5); txt(c, "loose!", 290, 78, COL.ok, 14); }
-   txt(c, "hot water on lid", 70, 30, COL.hot, 12); txt(c, "metal lid grows more than glass", 180, 198, COL.fg, 12); } },
- gas: { cap: "Refrigerant cylinder in the sun or tires after a drive: hotter gas moves faster and the pressure climbs.",
-  init() { const r = rand(11); return { p: Array.from({ length: 28 }, () => ({ x: 70 + r() * 120, y: 50 + r() * 110, a: r() * TAU })) }; },
-  draw(c, t, dt, S) { const f = .5 - .5 * Math.cos(t * .7); c.strokeStyle = COL.fg; c.lineWidth = 3; c.beginPath(); c.roundRect(60, 40, 140, 130, 30); c.stroke();
-   circ(c, 230, 30, 16 + 4 * f, mix(COL.line, COL.glow, f));
+   band(c, 150, 5, 70, 10, MAT.steel); band(c, 200, 5, 10, 24, MAT.steel);
+   c.fillStyle = "rgba(190,225,245,.35)"; c.strokeStyle = "rgba(150,190,215,.9)"; c.lineWidth = 2; c.beginPath(); c.roundRect(138, 84, 84, 98, 10); c.fill(); c.stroke();
+   c.fillStyle = "#3d7a2f"; for (let k = 0; k < 4; k++) { c.beginPath(); c.ellipse(158 + k * 15, 150 - (k % 2) * 16, 6, 22, .2, 0, TAU); c.fill(); }
+   ln(c, 146, 92, 146, 170, "rgba(255,255,255,.7)", 2);
+   const w = 90 + 10 * f, lidCol = mix("#c9a43b", "#e0582b", f * .6); c.fillStyle = lidCol; c.fillRect(180 - w / 2, 66, w, 20); for (let x = 180 - w / 2 + 3; x < 180 + w / 2; x += 4) ln(c, x, 67, x, 85, "rgba(0,0,0,.25)", 1);
+   for (let k = 0; k < 7; k++) { const y = 29 + ((t * 70 + k * 6) % 36); circ(c, 205 + Math.sin(k * 3) * 2, y, 2.5, "rgba(120,190,240,.9)"); }
+   for (let k = 0; k < 3; k++) { c.strokeStyle = "rgba(200,200,200,.5)"; c.lineWidth = 1.5; c.beginPath(); for (let j = 0; j < 10; j++) c.lineTo(160 + k * 20 + Math.sin(j + t * 4 + k) * 3, 62 - j * 2.5); c.stroke(); }
+   if (f >= 1) { arrow(c, 118, 60, 110, 80, COL.accent, 2.5); arrow(c, 242, 86, 250, 66, COL.accent, 2.5); txt(c, "twists off!", 300, 78, COL.ok, 14); }
+   txt(c, "hot tap water", 90, 22, COL.fg, 12); txt(c, "metal lid grows more than the glass", 180, 197, COL.fg, 12); } },
+ gas: { cap: "Refrigerant cylinder in the sun, or tires after a long drive: hotter gas moves faster and the pressure climbs.",
+  init() { const r = rand(11); return { p: Array.from({ length: 26 }, () => ({ x: 92 + r() * 76, y: 70 + r() * 90, a: r() * TAU })) }; },
+  draw(c, t, dt, S, P) { const f = .5 - .5 * Math.cos(t * .7);
+   c.fillStyle = "#cf8a9d"; c.beginPath(); c.roundRect(72, 50, 116, 136, [40, 40, 8, 8]); c.fill(); band(c, 72, 100, 116, 6, ["rgba(0,0,0,.15)", "rgba(0,0,0,0)"]);
+   band(c, 112, 26, 36, 24, MAT.steel); band(c, 120, 14, 20, 12, MAT.brass); circ(c, 130, 12, 9, null, "#2b6cb0", 3);
+   c.save(); c.beginPath(); c.roundRect(88, 66, 84, 98, 8); c.fillStyle = "rgba(15,20,28,.8)"; c.fill(); c.clip();
    const sp = 30 + 170 * f; S.p.forEach(p => { p.x += Math.cos(p.a) * sp * dt; p.y += Math.sin(p.a) * sp * dt;
-     if (p.x < 68 || p.x > 192) { p.a = Math.PI - p.a; p.x = Math.max(68, Math.min(192, p.x)); } if (p.y < 48 || p.y > 162) { p.a = -p.a; p.y = Math.max(48, Math.min(162, p.y)); }
-     circ(c, p.x, p.y, 3.5, mix(COL.cold, COL.hot, f)); });
-   circ(c, 290, 120, 42, COL.sheet, COL.fg, 2.5); const na = Math.PI + .3 + f * (Math.PI - .6); ln(c, 290, 120, 290 + 34 * Math.cos(na), 120 + 34 * Math.sin(na), COL.bad, 3);
-   txt(c, Math.round(120 + 180 * f) + " psi", 290, 150, COL.fg, 12); txt(c, f > .5 ? "hot = high pressure" : "cool = lower pressure", 130, 192, f > .5 ? COL.hot : COL.cold, 12); } },
- evap: { cap: "AC evaporator coil (and sweat on your skin): liquid boiling off soaks heat out of the air.",
-  draw(c, t) { c.strokeStyle = COL.fg; c.lineWidth = 3; c.beginPath(); for (let k = 0; k <= 6; k++) { const x = 140 + k * 14; c.moveTo(x, 50); c.lineTo(x, 160); } c.stroke();
-   c.fillStyle = COL.water; for (let k = 0; k < 7; k++) c.fillRect(138 + k * 14, 150, 4, 10);
-   for (let k = 0; k < 14; k++) { const ph = (t * .6 + k / 14) % 1, x = 140 + (k % 7) * 14 + Math.sin(ph * 10 + k) * 3; c.globalAlpha = 1 - ph; circ(c, x, 155 - ph * 100, 3 + ph * 3, COL.cold); } c.globalAlpha = 1;
-   for (let k = 0; k < 3; k++) { const o = ((t * 60) + k * 40) % 110; arrow(c, 10 + o * .8, 70 + k * 30, 40 + o * .8, 70 + k * 30, COL.hot, 2.5); arrow(c, 245 + o * .8, 70 + k * 30, 275 + o * .8, 70 + k * 30, COL.cold, 2.5); }
-   txt(c, "warm air in", 60, 40, COL.hot, 12); txt(c, "cool air out", 300, 40, COL.cold, 12); txt(c, "refrigerant boils, takes the heat", 182, 190, COL.fg, 12); } },
+     if (p.x < 92 || p.x > 168) { p.a = Math.PI - p.a; p.x = Math.max(92, Math.min(168, p.x)); } if (p.y < 70 || p.y > 160) { p.a = -p.a; p.y = Math.max(70, Math.min(160, p.y)); }
+     circ(c, p.x, p.y, 3.2, mix("#5ea3e8", "#f0674a", f)); }); c.restore(); txt(c, "cutaway view", 130, 180, "#3a1d25", 10); txt(c, "R-410A", 130, 196, COL.muted, 10);
+   sun(c, 228, 30, 14 + 4 * f, t);
+   circ(c, 290, 112, 44, "#2a2f35"); circ(c, 290, 112, 38, "#f6f7f8");
+   for (let k = 0; k <= 10; k++) { const q = Math.PI * .8 + k * Math.PI * 1.4 / 10; ln(c, 290 + 30 * Math.cos(q), 112 + 30 * Math.sin(q), 290 + 36 * Math.cos(q), 112 + 36 * Math.sin(q), "#333", k % 5 ? 1 : 2); }
+   const na = Math.PI * .8 + f * Math.PI * 1.4; ln(c, 290, 112, 290 + 30 * Math.cos(na), 112 + 30 * Math.sin(na), "#d62828", 2.5); circ(c, 290, 112, 4, "#333");
+   txt(c, "PSI", 290, 100, "#333", 10); txt(c, Math.round(120 + 180 * f) + " psi", 290, 140, "#111", 12); txt(c, f > .5 ? "hot = high pressure" : "cool = lower pressure", 290, 176, f > .5 ? COL.hot : COL.cold, 12); } },
+ evap: { cap: "AC evaporator coil: liquid refrigerant boils inside the copper tubes and soaks heat out of the air blowing across the aluminum fins. Sweat on your skin works the same way.",
+  draw(c, t) { for (let y = 46; y < 166; y += 4) band(c, 132, y, 98, 1.6, MAT.alum, false);
+   for (let k = 0; k < 6; k++) { const x = 140 + k * 16; band(c, x, 40, 9, 130, MAT.copper, false);
+     for (let j = 0; j < 3; j++) { const ph = (t * .7 + k * .17 + j * .33) % 1; circ(c, x + 4.5, 165 - ph * 120, 1.5 + ph * 2, `rgba(220,240,255,${1 - ph})`); } }
+   for (let k = 0; k < 3; k++) { const o = ((t * 60) + k * 40) % 110; arrow(c, 4 + o * .8, 70 + k * 30, 34 + o * .8, 70 + k * 30, COL.hot, 2.5); arrow(c, 245 + o * .8, 70 + k * 30, 275 + o * .8, 70 + k * 30, COL.cold, 2.5); }
+   txt(c, "warm house air 78°F", 66, 40, COL.hot, 12); txt(c, "cool air 56°F", 300, 40, COL.cold, 12); txt(c, "copper tubes + aluminum fins", 181, 186, COL.fg, 12); } },
  circuit: { cap: P => ({ battery: "Batteries connected end to end add up: 1.5 V + 1.5 V = 3 V, so the bulb glows brighter.",
      switch: "A switch just opens or closes a gap. Off = open circuit, no current. On = closed circuit, current flows.",
      fuse: "Every appliance you plug in draws more current. Past the fuse's 15 A limit it melts and cuts the power before the wires overheat.",
@@ -564,9 +651,9 @@ const ANIM = {
   draw(c, t, dt, S, P) { const m = P.mode;
    const wireBox = (x, y, w, h) => { c.strokeStyle = COL.fg; c.lineWidth = 2; c.strokeRect(x, y, w, h); };
    const flow = (x, y, w, h, sp, n = 10) => { for (let k = 0; k < n; k++) circ(c, ...rectPt(x, y, w, h, t * sp + k / n), 2.5, COL.accent); };
-   const cellAt = (x, y) => { c.fillStyle = COL.sheet; c.fillRect(x - 12, y - 16, 24, 32); ln(c, x - 5, y - 14, x - 5, y + 14, COL.fg, 3); ln(c, x + 5, y - 8, x + 5, y + 8, COL.fg, 5); };
+   const cellAt = (x, y, rot = 0) => battery(c, x, y, "1.5V", rot);
    if (m === "battery") { wireBox(30, 60, 130, 90); flow(30, 60, 130, 90, .15); cellAt(95, 150); bulbAt(c, 95, 60, .35);
-     wireBox(200, 60, 130, 90); flow(200, 60, 130, 90, .3); cellAt(245, 150); cellAt(285, 150); bulbAt(c, 265, 60, 1);
+     wireBox(200, 60, 130, 90); flow(200, 60, 130, 90, .3); cellAt(243, 150); cellAt(289, 150); bulbAt(c, 265, 60, 1);
      txt(c, "1.5 V", 95, 186, COL.fg, 13); txt(c, "1.5 V + 1.5 V = 3 V", 265, 186, COL.accent, 13); return; }
    if (m === "switch") { const on = (t % 4) < 2; wireBox(60, 50, 240, 110); if (on) flow(60, 50, 240, 110, .2, 14); cellAt(180, 160); bulbAt(c, 180, 50, on ? 1 : 0);
      c.fillStyle = COL.sheet; c.fillRect(292, 86, 16, 38); circ(c, 300, 122, 4, COL.fg); circ(c, 300, 88, 4, COL.fg); ln(c, 300, 122, on ? 300 : 322, on ? 88 : 96, COL.fg, 3);
@@ -580,33 +667,48 @@ const ANIM = {
    if (m === "more") { [1, 2, 3].forEach((n, i) => { const x0 = 18 + i * 114; wireBox(x0, 55, 96, 95); flow(x0, 55, 96, 95, .3 / n, 8); cellAt(x0 + 48, 150);
      for (let k = 0; k < n; k++) bulbAt(c, x0 + 96 * (k + 1) / (n + 1), 55, 1 / n); txt(c, `${n} bulb${n > 1 ? "s" : ""}`, x0 + 48, 186, COL.fg, 13); }); return; }
    const broke = (t % 6) > 3, showS = m !== "parallel", showP = m !== "series", ox = m ? 95 : 0;
-   if (showS) { const x = m ? 30 + ox : 30; wireBox(x, 50, 130, 110); cellAt(x, 105); if (!broke) flow(x, 50, 130, 110, .25);
+   if (showS) { const x = m ? 30 + ox : 30; wireBox(x, 50, 130, 110); cellAt(x, 105, -Math.PI / 2); if (!broke) flow(x, 50, 130, 110, .25);
      bulbAt(c, x + 40, 50, broke ? 0 : 1); bulbAt(c, x + 90, 50, broke ? 0 : 1, broke); txt(c, "series: one path", x + 65, 185, COL.fg, 13); }
-   if (showP) { const x = m ? 30 + ox : 200; wireBox(x, 50, 130, 110); ln(c, x + 65, 50, x + 65, 160, COL.fg, 2); cellAt(x, 105); flow(x, 50, 130, 110, .25);
+   if (showP) { const x = m ? 30 + ox : 200; wireBox(x, 50, 130, 110); ln(c, x + 65, 50, x + 65, 160, COL.fg, 2); cellAt(x, 105, -Math.PI / 2); flow(x, 50, 130, 110, .25);
      bulbAt(c, x + 65, 105, broke ? 0 : 1, broke); bulbAt(c, x + 130, 105, 1); txt(c, "parallel: separate paths", x + 65, 185, COL.fg, 13); }
    txt(c, broke ? "one bulb burns out..." : "all bulbs on", 180, 24, broke ? COL.bad : COL.ok, 13); } },
  ramp: { cap: P => { const h = P.h || 3, lens = P.lens || [4, 12];
    return `Same ${h} ft height. ` + lens.map(L => `${L} ft ramp: push ${P.w ? Math.round(P.w * h / L) + " lb" : "about " + Math.round(100 * h / L) + "% of the weight"}`).join("; ") + ". A longer ramp means less push but more walking."; },
-  draw(c, t, dt, S, P) { const h = P.h || 3, lens = P.lens || [4, 12], maxRun = Math.max(...lens.map(L => Math.sqrt(L * L - h * h))), s = Math.min(250 / maxRun, 90 / h), gx = 300, gy = 175, cols = [COL.hot, COL.accent, COL.cold];
-   ground(c, gy); c.fillStyle = COL.line; c.fillRect(gx, gy - h * s, 46, h * s); c.strokeStyle = COL.fg; c.lineWidth = 2; c.strokeRect(gx, gy - h * s, 46, h * s); txt(c, `${h} ft`, gx + 23, gy - h * s / 2 + 4, COL.fg, 12);
-   lens.forEach((L, i) => { const run = Math.sqrt(L * L - h * h) * s, x0 = gx - run, col = lens.length === 1 ? COL.accent : cols[i % 3];
-     ln(c, x0, gy, gx, gy - h * s, col, 3);
+  draw(c, t, dt, S, P) { const h = P.h || 3, lens = P.lens || [4, 12], maxRun = Math.max(...lens.map(L => Math.sqrt(L * L - h * h))), s = Math.min(250 / maxRun, 90 / h), gx = 300, gy = 175, cols = ["#e4572e", "#2f80ed", "#18a999"];
+   band(c, 0, gy, 360, 25, ["#9aa0a6", "#7b8188"]); band(c, gx, gy - h * s, 60, h * s, ["#b9bec4", "#8f959c"]); ln(c, gx, gy - h * s, 360, gy - h * s, "#5d646c", 3);
+   txt(c, `${h} ft`, gx + 30, gy - h * s / 2 + 4, "#1b2228", 12); txt(c, "loading dock", gx + 30, gy - h * s - 6, COL.muted, 10);
+   lens.forEach((L, i) => { const run = Math.sqrt(L * L - h * h) * s, x0 = gx - run, col = lens.length === 1 ? cols[1] : cols[i % 3], ang = Math.atan2(-h * s, run);
+     c.save(); c.translate(x0, gy); c.rotate(ang); woodBar(c, 0, -6, Math.hypot(run, h * s), 6); ln(c, 0, -6, Math.hypot(run, h * s), -6, col, 2); c.restore();
      const q = Math.min(1, ((t % 7) * 2.4) / L), x = x0 + run * q, y = gy - h * s * q;
-     c.save(); c.translate(x, y); c.rotate(Math.atan2(-h * s, run)); c.fillStyle = col; c.fillRect(-11, -18, 22, 18); c.restore();
+     c.save(); c.translate(x, y); c.rotate(ang); crate(c, 0, -6, 22, 18); c.restore();
      txt(c, `${L} ft ramp → push ${P.w ? Math.round(P.w * h / L) + " lb" : Math.round(100 * h / L) + "% of weight"}`, 14, 24 + i * 19, col, 12, "left"); });
    if (P.w) txt(c, `${P.w} lb box`, 14, 24 + lens.length * 19, COL.muted, 11, "left"); } },
- stable: { cap: "Ladders, loaded carts, tall trucks: once the center of weight passes the edge of the base, it tips.",
-  draw(c, t) { const th = .38 * (.5 - .5 * Math.cos(t * 1.2)); ground(c, 170);
-   [[115, 30, 110], [270, 110, 50]].forEach(([px, w, h]) => { c.save(); c.translate(px, 170); c.rotate(th); c.fillStyle = COL.water; c.fillRect(-w, -h, w, h); c.strokeStyle = COL.fg; c.lineWidth = 2; c.strokeRect(-w, -h, w, h); c.restore();
+ stable: { cap: "Tall bookshelf vs. low dresser: once the center of weight passes the edge of the base, it tips. Low and wide stays put.",
+  draw(c, t) { const th = .38 * (.5 - .5 * Math.cos(t * 1.2)); band(c, 0, 170, 360, 30, ["#b98b5a", "#8c6238"]);
+   [[120, 44, 120, "shelf"], [275, 120, 52, "dresser"]].forEach(([px, w, h, kind]) => { c.save(); c.translate(px, 170); c.rotate(th);
+     band(c, -w, -h, w, h, MAT.wood, false); c.strokeStyle = "#4a2d14"; c.lineWidth = 2; c.strokeRect(-w, -h, w, h);
+     if (kind === "shelf") { for (let k = 1; k < 4; k++) { ln(c, -w, -h * k / 4, 0, -h * k / 4, "#4a2d14", 2); for (let b = 0; b < 4; b++) { c.fillStyle = ["#b33", "#357", "#da3", "#3a6"][b]; c.fillRect(-w + 5 + b * 9, -h * k / 4 - 20, 7, 19); } } }
+     else { for (let k = 1; k < 2; k++) ln(c, -w, -h * k / 2, 0, -h * k / 2, "#4a2d14", 2); [[-w * .75, -h * .75], [-w * .25, -h * .75], [-w * .75, -h * .25], [-w * .25, -h * .25]].forEach(([x, y]) => circ(c, x, y, 3, "#d9b26a")); }
+     c.restore();
      const dx = -w / 2, dy = -h / 2, gx = px + dx * Math.cos(th) - dy * Math.sin(th), gy = 170 + dx * Math.sin(th) + dy * Math.cos(th), tip = gx > px;
-     circ(c, gx, gy, 5, tip ? COL.bad : COL.ok); c.save(); c.setLineDash([4, 4]); ln(c, gx, gy, gx, 170, tip ? COL.bad : COL.ok, 2); c.restore();
+     circ(c, gx, gy, 6, tip ? COL.bad : COL.ok, "#fff", 2); c.save(); c.setLineDash([4, 4]); ln(c, gx, gy, gx, 170, tip ? COL.bad : COL.ok, 2); c.restore();
      txt(c, tip ? "tips over" : "rocks back", px - w / 2, 192, tip ? COL.bad : COL.ok, 13); });
-   txt(c, "dot = center of weight", 180, 20, COL.muted, 11); } },
+   txt(c, "dot = center of weight", 180, 18, COL.muted, 11); } },
  wheels: { cap: "One turn of a wheel rolls out its circumference (π × diameter): a 2-foot wheel goes about 6.3 ft, a 1-foot wheel about 3.1 ft.",
-  draw(c, t, dt, S, P) { let p = Math.min(1, (t % 4.5) / 3); p = p * p * (3 - 2 * p);
+  draw(c, t) { let p = Math.min(1, (t % 4.5) / 3); p = p * p * (3 - 2 * p);
    [[40, 108, "2 ft wheel"], [20, 184, "1 ft wheel"]].forEach(([r, gy, l]) => { const d = TAU * r * p, x = 30 + r + d;
-     ln(c, 20, gy, 350, gy, COL.muted, 2); ln(c, 30 + r, gy, x, gy, COL.accent, 4); pulleyWheel(c, x, gy - r, r, p * TAU - Math.PI / 2);
-     txt(c, `${l}: ${(p * (r === 40 ? 6.28 : 3.14)).toFixed(1)} ft`, 300, gy - (r === 40 ? 60 : 30), r === 40 ? COL.accent : COL.cold, 12); }); } }
+     band(c, 10, gy, 340, 6, ["#55595e", "#3c3f43"]); ln(c, 30 + r, gy - 1, x, gy - 1, COL.accent, 3); tire(c, x, gy - r, r, p * TAU - Math.PI / 2);
+     txt(c, `${l}: ${(p * (r === 40 ? 6.28 : 3.14)).toFixed(1)} ft`, 300, gy - (r === 40 ? 60 : 30), r === 40 ? COL.accent : COL.cold, 12); }); } },
+ ducts: { cap: "Same fan, two duct sizes. The small duct blasts air out fast at high pressure, but less air gets through. The big duct moves air slower at low pressure, but delivers far more of it (more CFM).",
+  init() { const r = rand(9); return { a: Array.from({ length: 10 }, () => ({ x: 60 + r() * 290, y: r() })), b: Array.from({ length: 40 }, () => ({ x: 60 + r() * 290, y: r() })) }; },
+  draw(c, t, dt, S) {
+   const duct = (y, h, parts, sp, label, cfm, psi) => { band(c, 60, y - h / 2 - 6, 290, 6, MAT.alum); band(c, 60, y + h / 2, 290, 6, MAT.alum);
+     for (let x = 90; x < 350; x += 40) { ln(c, x, y - h / 2 - 6, x, y - h / 2, "rgba(0,0,0,.25)", 1); ln(c, x, y + h / 2, x, y + h / 2 + 6, "rgba(0,0,0,.25)", 1); }
+     parts.forEach(p => { p.x += sp * dt; if (p.x > 345) p.x = 64; circ(c, p.x, y - h / 2 + 4 + p.y * (h - 8), 2.4, "rgba(120,190,240,.95)"); });
+     circ(c, 36, y, 22, "#3b4046"); for (let k = 0; k < 5; k++) { const a = t * 11 + k * TAU / 5; c.fillStyle = "#b8bfc6"; c.beginPath(); c.ellipse(36 + 10 * Math.cos(a), y + 10 * Math.sin(a), 9, 4, a, 0, TAU); c.fill(); }
+     txt(c, label, 205, y - h / 2 - 12, COL.fg, 12); txt(c, cfm, 300, y + h / 2 + 22, COL.ok, 12); txt(c, psi, 120, y + h / 2 + 22, COL.accent, 12); };
+   duct(36, 16, S.a, 230, "small duct", "less air: 400 CFM", "high pressure, fast");
+   duct(140, 50, S.b, 70, "large duct", "more air: 1,200 CFM", "low pressure, slow"); } }
 };
 
 let raf = null;
@@ -676,6 +778,7 @@ function renderQ() {
       <p class="verdict">${ok ? "Correct" : "Wrong"}</p>
       ${ok ? "" : `<p>The right answer is <strong>${L[q.order.indexOf(q.a)]}. ${q.o[q.a]}</strong></p>`}
       <p>${q.w}</p>
+      <p class="trap"><strong>Why people get this wrong:</strong> ${q.m}</p>
       ${ok && !state.showIrl ? `<button class="btn small" id="showirl">See it in real life</button>` : irlBlock(q, "cv")}
     </div>`;
   app().innerHTML = `
@@ -713,6 +816,7 @@ function renderResults() {
         <p><strong>${emph(q.q)}</strong></p>
         <p class="tag">${ok ? "Your answer: " + q.o[q.a] : "Your answer: " + (a === null ? "none" : q.o[a]) + " · Correct: " + q.o[q.a]}</p>
         <p class="why">${q.w}</p>
+        <p class="trap"><strong>Why people get this wrong:</strong> ${q.m}</p>
         ${ok ? "" : `<button class="btn small" data-irl="${k}">Show real-life animation</button><div id="irl-${k}"></div>`}
       </div>`; }).join("")}</div>
   </section>`;
@@ -732,7 +836,7 @@ function renderCards() {
     <div class="qhead"><span class="num">Card ${fc.i + 1} of ${fc.list.length}</span><span class="chip">${q.c}</span><span class="side">${fc.flipped ? "Answer" : "Question"}</span></div>
     <p class="qtext">${emph(q.q)}</p>
     ${q.fig ? `<div class="fig">${FIG[q.fig]}</div>` : ""}
-    ${fc.flipped ? `<div class="fb" aria-live="polite"><p class="verdict">${q.o[q.a]}</p><p>${q.w}</p>${irlBlock(q, "cv")}</div>`
+    ${fc.flipped ? `<div class="fb" aria-live="polite"><p class="verdict">${q.o[q.a]}</p><p>${q.w}</p><p class="trap"><strong>Why people get this wrong:</strong> ${q.m}</p>${irlBlock(q, "cv")}</div>`
       : ""}
     <button class="btn ${fc.flipped ? "" : "primary"}" id="flip">${fc.flipped ? "Show question side" : "Flip to see answer"}</button>
     <div class="nav"><button class="btn" id="prev" ${fc.i === 0 ? "disabled" : ""}>← Previous</button><button class="btn" id="shuf">Shuffle</button><button class="btn" id="nxt" ${fc.i === fc.list.length - 1 ? "disabled" : ""}>Next →</button></div>
