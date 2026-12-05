@@ -10,21 +10,21 @@
 <style>
 /* Layout: one centered test sheet, one question at a time with instant feedback; results sheet with full review */
 :root {
-  --bg: #eef1f3; --sheet: #ffffff; --fg: #1c242b; --muted: #5b6770; --line: #cfd6dc;
-  --accent: #b4572e; --accent-ink: #ffffff; --water: #9cc7e4; --ok: #2f7d4f; --bad: #b3362f;
-  --ok-bg: #e5f3ea; --bad-bg: #f8e6e4; --pick: #f6e7df; --hot: #d9472b; --cold: #2f78c4; --glow: #f2c230;
+  --bg: #edf1f6; --sheet: #ffffff; --fg: #16202c; --muted: #586474; --line: #ccd5e0;
+  --accent: #2457c5; --accent-ink: #ffffff; --water: #9fc9ea; --ok: #1f7a4a; --bad: #c0392b;
+  --ok-bg: #e3f3ea; --bad-bg: #fbe8e6; --pick: #e3ebfa; --hot: #d63a2f; --cold: #0b93a8; --glow: #f5c400; --hl: #ffe14d; --hl-ink: #1b1600;
   --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #12171b; --sheet: #1b2228; --fg: #e3e8ec; --muted: #98a4ad; --line: #34404a;
-  --accent: #e0814f; --accent-ink: #1a1009; --water: #3d6f92; --ok: #6cc591; --bad: #ee7d74;
-  --ok-bg: #1f3428; --bad-bg: #3a2220; --pick: #3a2a20; --hot: #f0674a; --cold: #5ea3e8; --glow: #f5cf4f; color-scheme: dark } }
+  --bg: #0d1218; --sheet: #161e28; --fg: #e4eaf1; --muted: #93a1b1; --line: #2c3846;
+  --accent: #6c9eff; --accent-ink: #0b1220; --water: #2f6690; --ok: #5cc98d; --bad: #f07368;
+  --ok-bg: #16301f; --bad-bg: #3a1d1b; --pick: #1c2b45; --hot: #f2665a; --cold: #3cc6d8; --glow: #ffd23f; --hl: #ffd60a; --hl-ink: #1b1600; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #12171b; --sheet: #1b2228; --fg: #e3e8ec; --muted: #98a4ad; --line: #34404a;
-  --accent: #e0814f; --accent-ink: #1a1009; --water: #3d6f92; --ok: #6cc591; --bad: #ee7d74;
-  --ok-bg: #1f3428; --bad-bg: #3a2220; --pick: #3a2a20; --hot: #f0674a; --cold: #5ea3e8; --glow: #f5cf4f; color-scheme: dark }
+  --bg: #0d1218; --sheet: #161e28; --fg: #e4eaf1; --muted: #93a1b1; --line: #2c3846;
+  --accent: #6c9eff; --accent-ink: #0b1220; --water: #2f6690; --ok: #5cc98d; --bad: #f07368;
+  --ok-bg: #16301f; --bad-bg: #3a1d1b; --pick: #1c2b45; --hot: #f2665a; --cold: #3cc6d8; --glow: #ffd23f; --hl: #ffd60a; --hl-ink: #1b1600; color-scheme: dark }
 
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; }
@@ -88,6 +88,20 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .tag { font-family: var(--mono); font-size: 0.8rem; }
 .yes { color: var(--ok); } .no { color: var(--bad); }
 .why { color: var(--muted); }
+.sheet.enter { animation: sheetIn .38s cubic-bezier(.2,.7,.2,1); }
+@keyframes sheetIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet.enter { animation: sheetFade .2s ease-out; } @keyframes sheetFade { from { opacity: 0; } } }
+.assist { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.95rem; }
+.switch { position: relative; width: 44px; height: 24px; flex: none; border-radius: 12px; border: 1.5px solid var(--line); background: var(--line); cursor: pointer; padding: 0; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: var(--sheet); transition: left .15s; }
+.switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.switch[aria-checked="true"]::after { left: 22px; }
+.assist .hint { color: var(--muted); }
+mark.hl { background: var(--hl); color: var(--hl-ink); border-radius: 4px; padding: 0 3px; animation: hlflash 1.1s ease-in-out infinite; }
+@keyframes hlflash { 0%, 100% { background: var(--hl); box-shadow: 0 0 0 3px var(--hl); } 50% { background: transparent; color: inherit; box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) { mark.hl { animation: none; } }
+.updated { margin: 6px 0 0; display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.8rem; color: var(--ok); }
+.updated span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ok); color: var(--sheet); font-size: 0.7rem; }
 .tabs { display: flex; gap: 4px; border-bottom: 1.5px solid var(--line); }
 .tab { font-family: var(--display); font-weight: 700; font-size: 0.95rem; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1.5px; padding: 8px 14px; color: var(--muted); cursor: pointer; }
 .tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
@@ -109,10 +123,12 @@ h2 { font-family: var(--display); font-size: 1.15rem; margin: 0; }
     <div>
       <h1>Mechanical Aptitude Practice Test</h1>
       <p class="sub">100 questions on gears, levers, mirrors, fluids, heat and electricity. Take a test of any length or study them as flashcards.</p>
+      <p class="updated" id="updated"><span aria-hidden="true">✓</span> Last updated <time id="updated-date" datetime="2026-12-04">Dec 4, 2026</time></p>
     </div>
     <div class="meta" id="timer">00:00</div>
   </header>
   <nav class="tabs" aria-label="Mode"><button class="tab" data-tab="test" aria-selected="true">Practice test</button><button class="tab" data-tab="cards" aria-selected="false">Flashcards</button></nav>
+  <div class="assist"><button class="switch" id="assist" role="switch" aria-checked="false" aria-labelledby="assist-lbl"></button><span id="assist-lbl"><strong>Assisted mode</strong></span><span class="hint">Flashes the words that tell you what the question is really asking.</span></div>
   <div class="bar"><i id="prog" style="width:0%"></i></div>
   <main id="app"></main>
 </div>
@@ -484,14 +500,14 @@ function startTest() {
   if (fresh.length < size) { seen = []; fresh = BANK.map((_, i) => i); }
   const pick = shuffle(fresh).slice(0, size); store.set(seen.concat(pick).slice(-BANK.length));
   state = { qs: pick.map(i => ({ ...BANK[i], order: shuffle([0, 1, 2, 3]) })), i: 0, ans: Array(size).fill(null), start: Date.now(), done: false, time: 0, showIrl: false };
-  clearInterval(tick); tick = setInterval(updTimer, 1000); mode = "test"; render(); window.scrollTo(0, 0);
+  clearInterval(tick); tick = setInterval(updTimer, 1000); mode = "test"; go(render);
 }
 function render() {
   stopAnim(); updTimer();
   const bar = document.getElementById("prog");
   if (mode === "test" || mode === "results") { const n = state.qs.length, done = state.ans.filter(x => x !== null).length; bar.style.width = (state.done ? 100 : done / n * 100) + "%"; }
   else if (mode === "cards") bar.style.width = ((fc.i + 1) / fc.list.length * 100) + "%"; else bar.style.width = "0%";
-  ({ setup: renderSetup, test: renderQ, results: renderResults, cards: renderCards })[mode]();
+  ({ setup: renderSetup, test: renderQ, results: renderResults, cards: renderCards })[mode](); applyEnter();
 }
 
 function renderSetup() {
@@ -520,7 +536,7 @@ function renderQ() {
   app().innerHTML = `
   <section class="sheet">
     <div class="qhead"><span class="num">Question ${i + 1} of ${N}</span><span class="chip">${q.c}</span></div>
-    <p class="qtext">${q.q}</p>
+    <p class="qtext">${emph(q.q)}</p>
     ${q.fig ? `<div class="fig">${FIG[q.fig]}</div>` : ""}
     <div class="opts">${opts}</div>
     ${fb}
@@ -531,9 +547,9 @@ function renderQ() {
   const s = document.getElementById("showirl"); if (s) s.onclick = () => { state.showIrl = true; render(); };
   const cv = document.getElementById("cv"); if (cv) startAnim(cv, q.k);
   document.getElementById("quit").onclick = () => { finish(); };
-  const n = document.getElementById("next"); if (n) n.onclick = () => { state.showIrl = false; if (last) finish(); else { state.i++; render(); window.scrollTo(0, 0); } };
+  const n = document.getElementById("next"); if (n) n.onclick = () => { state.showIrl = false; if (last) go(finish); else go(() => { state.i++; render(); }); };
 }
-function finish() { state.done = true; state.time = Math.floor((Date.now() - state.start) / 1000); clearInterval(tick); mode = "results"; render(); window.scrollTo(0, 0); }
+function finish() { state.done = true; state.time = Math.floor((Date.now() - state.start) / 1000); clearInterval(tick); mode = "results"; render(); }
 
 function renderResults() {
   const N = state.qs.length, tried = state.ans.filter(x => x !== null).length, right = state.qs.filter((q, k) => state.ans[k] === q.a).length, pct = Math.round(right / N * 100);
@@ -549,7 +565,7 @@ function renderResults() {
     <div class="review">${state.qs.map((q, k) => { const a = state.ans[k], ok = a === q.a; return `
       <div class="item ${ok ? "" : "wrong"}">
         <p class="tag ${ok ? "yes" : "no"}">${ok ? "✓ Right" : a === null ? "– Skipped" : "✗ Wrong"} · Q${k + 1} · ${q.c}</p>
-        <p><strong>${q.q}</strong></p>
+        <p><strong>${emph(q.q)}</strong></p>
         <p class="tag">${ok ? "Your answer: " + q.o[q.a] : "Your answer: " + (a === null ? "none" : q.o[a]) + " · Correct: " + q.o[q.a]}</p>
         <p class="why">${q.w}</p>
         ${ok ? "" : `<button class="btn small" data-irl="${k}">Show real-life animation</button><div id="irl-${k}"></div>`}
@@ -569,7 +585,7 @@ function renderCards() {
   <div class="chips" aria-label="Category">${["All", ...CATS].map(c => `<button class="chipbtn" id="cat-${c}" aria-pressed="${fc.cat === c}" data-c="${c}">${c}</button>`).join("")}</div>
   <section class="sheet card ${fc.flipped ? "back" : ""}">
     <div class="qhead"><span class="num">Card ${fc.i + 1} of ${fc.list.length}</span><span class="chip">${q.c}</span><span class="side">${fc.flipped ? "Answer" : "Question"}</span></div>
-    <p class="qtext">${q.q}</p>
+    <p class="qtext">${emph(q.q)}</p>
     ${q.fig ? `<div class="fig">${FIG[q.fig]}</div>` : ""}
     ${fc.flipped ? `<div class="fb" aria-live="polite"><p class="verdict">${q.o[q.a]}</p><p>${q.w}</p>${irlBlock(q.k, "cv")}</div>`
       : `<ul class="olist">${q.o.map(o => `<li>${o}</li>`).join("")}</ul>`}
@@ -584,10 +600,140 @@ function renderCards() {
   document.getElementById("shuf").onclick = () => { fc.list = shuffle(fc.list); fc.i = 0; fc.flipped = false; render(); };
   const cv = document.getElementById("cv"); if (cv) startAnim(cv, q.k);
 }
-function move(d) { const n = fc.i + d; if (n < 0 || n >= fc.list.length) return; fc.i = n; fc.flipped = false; render(); }
+function move(d) { const n = fc.i + d; if (n < 0 || n >= fc.list.length) return; go(() => { fc.i = n; fc.flipped = false; render(); }); }
 document.addEventListener("keydown", e => { if (mode !== "cards" || e.target.closest?.("input,textarea")) return;
   if (e.key === "ArrowRight") move(1); else if (e.key === "ArrowLeft") move(-1);
   else if (e.key === " " && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); fc.flipped = !fc.flipped; render(); } });
+
+/* ---------- assisted mode: flash the words that say what is being asked ---------- */
+const EMPH = [
+ "Which way does gear C turn",
+ "Which way does the fourth turn",
+ "10 teeth|how many turns does B make",
+ "How fast does the 40-tooth gear turn",
+ "How many turns does the small gear make",
+ "same shaft",
+ "the large gear turns",
+ "What does it do",
+ "in a triangle",
+ "How many turns of the worm",
+ "The belt is crossed|Which way does pulley B turn",
+ "Which pulley spins faster",
+ "How fast does the blower spin",
+ "spin faster",
+ "straight (uncrossed)",
+ "squeals and slips",
+ "Which goes farther",
+ "the least force",
+ "closer to the rock",
+ "How far right",
+ "Where must a 100 lb adult sit",
+ "What happens",
+ "easiest to lift",
+ "easiest to loosen",
+ "Why does that help",
+ "the most turning force",
+ "away from the hinges",
+ "thick cardboard",
+ "How much can you lift",
+ "the least pulling force",
+ "single fixed pulley",
+ "2 rope segments|How much pull",
+ "how much rope do you pull",
+ "4 rope segments|how hard must you pull",
+ "main advantage",
+ "3 rope segments|how hard do you pull",
+ "the shortest",
+ "the smallest mirror height",
+ "What do you see now",
+ "Which shows the full body",
+ "At what angle",
+ "It reflects at",
+ "curve outward",
+ "curves inward|your face looks",
+ "curved inward",
+ "written backward",
+ "What does each mirror do",
+ "looks bent",
+ "shoots water out the fastest",
+ "How does pressure at the bottom compare",
+ "built tall",
+ "thicker at the bottom",
+ "Which takes more pressure",
+ "How far does the large one rise",
+ "How much can it lift",
+ "small pump",
+ "gets narrower|the water:",
+ "spray farther",
+ "the most water",
+ "Where does the water settle",
+ "water in the pot|water in the spout",
+ "same height",
+ "What happens to the airflow",
+ "Which moves more air",
+ "which part moves fastest",
+ "carries heat",
+ "stays coolest",
+ "foam insulation",
+ "feel colder",
+ "Which way does heat move",
+ "where is the air usually warmest",
+ "placed high",
+ "through empty space",
+ "Which gets hotter",
+ "hot water over the lid",
+ "expansion joints",
+ "What happens to the pressure",
+ "Its pressure will be",
+ "sweating cool you",
+ "feel cooler",
+ "absorbs heat",
+ "in series (one path)|What happens to the other",
+ "in parallel (separate paths)|What happens to the other",
+ "total voltage",
+ "turned off",
+ "fuse or circuit breaker",
+ "best for electrical wire",
+ "Each bulb becomes",
+ "plastic or rubber",
+ "the least force",
+ "long ramp",
+ "more threads per inch",
+ "zigzag",
+ "how much force",
+ "splits wood more easily",
+ "hardest to tip over",
+ "Why might it tip",
+ "you lean left",
+ "more likely to roll over",
+ "the heaviest items"
+];
+let assisted = (() => { try { return localStorage.getItem("mat-assist") === "1"; } catch { return false; } })();
+function emph(text) {
+  if (!assisted) return text;
+  const i = BANK.findIndex(q => q.q === text); if (i < 0) return text;
+  const lower = text.toLowerCase(), hits = [];
+  EMPH[i].split("|").forEach(ph => { const s = lower.indexOf(ph.toLowerCase()); if (s >= 0 && !hits.some(h => s < h.e && s + ph.length > h.s)) hits.push({ s, e: s + ph.length }); });
+  hits.sort((x, y) => y.s - x.s);
+  for (const h of hits) text = text.slice(0, h.s) + `<mark class="hl">${text.slice(h.s, h.e)}</mark>` + text.slice(h.e);
+  return text;
+}
+const sw = document.getElementById("assist");
+sw.setAttribute("aria-checked", assisted);
+sw.onclick = () => { assisted = !assisted; sw.setAttribute("aria-checked", assisted); try { localStorage.setItem("mat-assist", assisted ? "1" : "0"); } catch {} render(); };
+
+/* gentle transition between questions */
+let enter = false;
+function go(fn) { enter = true; fn(); const top = document.querySelector(".tabs"); if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+function applyEnter() { if (!enter) return; enter = false; const el = app().querySelector(".sheet"); if (el) { el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); } }
+
+/* on the public site, read the real last-change date from GitHub */
+if (location.hostname.endsWith("github.io")) {
+  fetch("https://api.github.com/repos/Yeldor/yeldor.github.io/commits?path=mechanical-aptitude-test.html&per_page=1")
+    .then(r => r.ok ? r.json() : null).then(c => { const d = c && c[0] && c[0].commit.committer.date; if (!d) return;
+      const el = document.getElementById("updated-date"); el.dateTime = d;
+      el.textContent = new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }).catch(() => {});
+}
 
 render();
 </script>
